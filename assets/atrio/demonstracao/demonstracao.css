@@ -8,7 +8,7 @@
        quadrado de accent; forma-se por palavras;
      · intervenção humana registrada: moldura de traço branco e selo
        "Humano"; aparece inteira, como registro.
-   Accents só onde há operação: ATRIO, RATIO e TROIA em #A63A23; o montador
+   Accents só onde há operação: ATRIO, RATIO e TROIA em #D94F2D; o montador
    do ECHO em #FFB627. Tipografia funcional: Cabinet Grotesk (hierarquia),
    Schibsted Grotesk (textos e outputs), Martian Mono (identificadores,
    etapas e registros); Science Gothic só nas marcas.
@@ -17,7 +17,8 @@
   --ld-b:#FCFCFC;
   --ld-s:rgba(252,252,252,.64);
   --ld-l:rgba(252,252,252,.14);
-  --ld-acc:#A63A23;
+  --ld-acc:var(--atrio, #D94F2D);
+  --ld-acc-tint:color-mix(in srgb, var(--ld-acc) 16%, transparent);
   --ld-echo:#FFB627;
   --ld-ink:#2C2C2C;
   --ld-p:max(var(--g, 16px), var(--vu, 16px));
@@ -158,7 +159,7 @@
 .ld-quem--ia i, .ld-eco i{ flex:none; width:7px; height:7px; background:var(--ld-acc); }
 .ld-tag{
   display:inline-block; padding:.08em .42em .04em;
-  background:var(--ld-acc); color:#FCFCFC;
+  background:var(--ld-acc); color:#000;
   font:600 .74em/1.35 var(--ld-mono); letter-spacing:.02em; white-space:nowrap; vertical-align:.04em;
 }
 
@@ -188,7 +189,7 @@
 .ld-pag__txt{ font-size:3cqi; line-height:1.42; }
 .ld-pag__pe{ margin-top:auto; text-align:center; font:500 2.1cqi/1 var(--ld-mono); color:rgba(44,44,44,.5); }
 .ld-d{ flex:none; padding:0 .12em; white-space:nowrap; font-weight:600; transition:background-color .25s ease, box-shadow .25s ease; }
-.ld-d.is-id{ background:rgba(166,58,35,.16); box-shadow:inset 0 -.14em 0 var(--ld-acc); }
+.ld-d.is-id{ background:var(--ld-acc-tint); box-shadow:inset 0 -.14em 0 var(--ld-acc); }
 .ld-d.is-tag{ padding:0; background:none; box-shadow:none; }
 
 /* o dado original fora do documento: um recorte de papel com o traço da identificação */
@@ -317,7 +318,7 @@
 .ld-min:focus-visible{ outline:1px solid var(--ld-b); outline-offset:3px; }
 .ld-min__p{ margin:0 0 .9em; text-align:justify; -webkit-hyphens:auto; hyphens:auto; }
 .ld-min__p.is-ementa{ font-size:.72rem; font-weight:600; letter-spacing:.01em; text-align:left; }
-.ld-mk, .ld-min__trecho.is-ativo{ background:rgba(166,58,35,.16); color:inherit; box-shadow:inset 0 -2px 0 var(--ld-acc); }
+.ld-mk, .ld-min__trecho.is-ativo{ background:var(--ld-acc-tint); color:inherit; box-shadow:inset 0 -2px 0 var(--ld-acc); }
 .ld-min__trecho{ transition:background-color .4s ease, box-shadow .4s ease; }
 .ld-ref__exe{ margin-top:10px; font:600 .46rem/1.5 var(--ld-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ld-s); overflow-wrap:anywhere; }
 
@@ -349,7 +350,7 @@
 .ld-estado{ display:inline-block; margin-top:1.4rem; padding:.36em .6em .3em; font:800 1.45rem/1 var(--ld-disp); letter-spacing:-.005em; }
 .ld-estado:empty{ display:none; }
 .ld-estado[data-estado="resiste"]{ box-shadow:inset 0 0 0 1px var(--ld-b); }
-.ld-estado[data-estado="instavel"]{ background:var(--ld-acc); color:#FCFCFC; }
+.ld-estado[data-estado="instavel"]{ background:var(--ld-acc); color:#000; }
 .ld-estado--min{ margin:0; padding:.4em .6em .34em; font:600 .5rem/1 var(--ld-mono); letter-spacing:.12em; text-transform:uppercase; }
 .ld-est{ width:100%; max-width:40rem; margin:.4rem 0 1.6rem; border-collapse:collapse; }
 .ld-est caption{ margin-bottom:.4rem; text-align:left; }

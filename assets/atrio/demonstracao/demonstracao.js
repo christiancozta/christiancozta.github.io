@@ -23,7 +23,6 @@ import D from "./dados.js?v=20261128-confrontar";
 import { cerne, WM_CERNE } from "./cerne.js?v=20261128-confrontar";
 
 const PARA = Symbol("para");
-const ACC = "#A63A23";
 const EASE = "cubic-bezier(.32,.72,0,1)";
 const EASE_IO = "cubic-bezier(.65,0,.35,1)";
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,7 +62,7 @@ function palavra(w) {
 const solta = (p) => { p?.catch?.(() => {}); };
 const conta = (t) => String(t).split(/\s+/).filter(Boolean).length;
 const dois = (n) => String(n).padStart(2, "0");
-const WM = { atrio: "A<em>T</em>RIO", ratio: "R<em>A</em>TIO", troia: "T<em>R</em>OIA", cerne: WM_CERNE };
+const WM = { atrio: "AT<em>R</em>IO", ratio: "<em>R</em>ATIO", troia: "T<em>R</em>OIA", cerne: WM_CERNE };
 const NOME = { atrio: "ATRIO", ratio: "RATIO", troia: "TROIA", cerne: "CERNE" };
 
 /* ícones dos controles (traço do site, sem ornamento) */

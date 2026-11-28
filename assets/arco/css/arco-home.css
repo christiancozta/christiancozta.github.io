@@ -59,7 +59,6 @@
   --soft:rgba(44,44,44,.66);
   --echo:#FFB627;
   --echo-paper:#F2EFE9;
-  --atrio:#D94F2D;
   --cerne:#4F6BFF;
   background-color:var(--paper);
   background-image:
@@ -1765,10 +1764,10 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 }
 /* marca-texto translúcido, o mesmo nos números e no traço das áreas */
 .hm-fr__ms--echo{ --hl:rgba(255,182,39,.65); }
-.hm-fr__ms--atrio{ --hl:rgba(217,79,45,.55); }
+.hm-fr__ms--atrio, .hm-fr__ms--ratio, .hm-fr__ms--troia{ --hl:color-mix(in srgb, var(--atrio) 55%, transparent); }
 .hm-fr__ms--cerne{ --hl:rgba(79,107,255,.5); }
 .hm-fr--v2 .hm-fr__mk--echo{ --mk:rgba(255,182,39,.65); }
-.hm-fr--v2 .hm-fr__mk--atrio{ --mk:rgba(217,79,45,.55); }
+.hm-fr--v2 .hm-fr__mk--atrio{ --mk:color-mix(in srgb, var(--atrio) 55%, transparent); }
 .hm-fr--v2 .hm-fr__mk--cerne{ --mk:rgba(79,107,255,.5); }
 
 @media (min-width:901px) and (max-width:1180px){
@@ -1794,7 +1793,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    método e números. Sem JS, fica o ATRIO e as distinções descem em lista.
    As tags, em linha, sob a distinção, escolhem o estado: o ATRIO chapado em
    terracota, os módulos em papel com letra e borda terracota; a da vez em
-   opacidade plena. Marca em Science Gothic 600, segunda letra no accent.
+   opacidade plena. Marca em Science Gothic 600, R no accent.
    Números na letra de cada um: Science Gothic (ATRIO, RATIO, TROIA),
    Azonix (CERNE); a Bodoni e a pauta ficam com o ECHO. */
 /* os três estados ocupam a mesma célula: a linha guarda a altura do maior e
@@ -1833,7 +1832,6 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-ds__sel .hm-tag:focus-visible{ outline:1px solid var(--ink); outline-offset:2px; }
 @media (prefers-reduced-motion: reduce){ .hm-ds__sel .hm-tag{ transition:none; } }
 
-.hm-fr__ms--ratio, .hm-fr__ms--troia{ --hl:rgba(217,79,45,.55); }
 .hm .hm-fr__ms:is(.hm-fr__ms--atrio, .hm-fr__ms--ratio, .hm-fr__ms--troia) b{
   font-family:"Science Gothic", var(--f-display); font-weight:600; letter-spacing:-.01em;
 }
