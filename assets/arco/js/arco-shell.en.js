@@ -554,8 +554,8 @@ function arcoDuploDrag(win,doc,rail,fill){
     footer.className = 'arco-unified-footer';
     footer.setAttribute('aria-label','Portfolio closing');
     footer.innerHTML = `
-      <p class="arco-unified-footer__label">Legal intelligence<br>portfolio</p>
-      <p class="arco-unified-footer__seal">ARCO</p>`;
+      <p class="arco-unified-footer__label"><span>Traffic tracked</span> <i aria-hidden="true">|</i> <span>Google&nbsp;Analytics</span></p>
+      <p class="arco-unified-footer__seal">daCosta © <time datetime="2026">2026</time></p>`;
     return footer;
   }
 
@@ -597,9 +597,11 @@ ${embedded ? `
 .arco-unified-footer__label{
   font-size:.468rem;font-weight:400;
   text-align:left;color:rgba(255,255,255,.66)!important;
+  min-width:0;
 }
+.arco-unified-footer__label i{font-style:normal}
 .arco-unified-footer__seal{
-  display:flex;align-items:center;justify-content:flex-end;
+  display:flex;align-items:center;justify-content:flex-end;gap:.35em;flex:none;
   min-width:3.96rem;min-height:1.44rem;
   padding-left:1.035rem;border-left:1px solid rgba(255,255,255,.22);
   font-size:.594rem;font-weight:600;
@@ -607,6 +609,11 @@ ${embedded ? `
 }
 @media(max-width:820px){
   .arco-unified-footer__label,.arco-unified-footer__seal{font-size:.54rem}
+  .arco-unified-footer__label{white-space:normal}
+}
+@media(max-width:380px){
+  .arco-unified-footer__label i{display:none}
+  .arco-unified-footer__label span{display:block}
 }
 
 ${embedded ? 'html[data-arco-embedded="true"] footer.page-footer{display:none!important}' : ''}
