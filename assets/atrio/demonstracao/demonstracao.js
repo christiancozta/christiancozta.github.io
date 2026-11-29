@@ -20,7 +20,7 @@
      de leitura permanecem, e os controles dão acesso a todos os outputs.
    ========================================================================== */
 import D from "./dados.js?v=20261128-confrontar";
-import { cerne, WM_CERNE } from "./cerne.js?v=20261128-confrontar";
+import { cerne, WM_CERNE } from "./cerne.js?v=20261129-cadencia";
 
 const PARA = Symbol("para");
 const EASE = "cubic-bezier(.32,.72,0,1)";
@@ -181,12 +181,12 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
         if (!c.mov) {
           ws.forEach((w, i) => { if (i) el.append(" "); el.append(palavra(w)); });
           if (o.rolar) o.rolar();
-          await c.espera(o.leituraInteira ?? ws.length * 230);
+          await c.espera((o.leituraInteira ?? ws.length * 230) * 1.30);
           return ws.length;
         }
         el.dataset.formando = "";
         el.setAttribute("aria-busy", "true");
-        const base = 1000 / wps;
+        const base = (1000 / wps) * 1.15;
         try {
           for (let i = 0; i < ws.length; i++) {
             if (i) el.append(" ");
@@ -199,7 +199,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
         } finally { delete el.dataset.formando; el.removeAttribute("aria-busy"); }
         return ws.length;
       },
-      leitura(n, min = 900) { return c.espera(Math.min(4200, min + n * 90)); }
+      leitura(n, min = 900) { return c.espera(Math.min(4200, min + n * 90) * 1.40); }
     };
     return c;
   }
@@ -370,7 +370,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       solta(legenda(S, 0, ctx));
       const pgs = [...S.pags.children];
       await Promise.all(pgs.map((p, i) => ctx.anima(p, [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 200 + i * 220, easing: EASE })));
-      await ctx.espera(1400);
+      await ctx.espera(1400 * 1.30);
     },
     /* 2 · identificação: os dados destacados um a um, com a contagem */
     async (S, ctx) => {
@@ -383,7 +383,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
         S.cont.textContent = A.ocorrencias(i + 1, tipos.size);
         if (ctx.anim) await ctx.espera(170);
       }
-      await ctx.espera(1500);
+      await ctx.espera(1500 * 1.30);
     },
     /* 3 · substituição: a etiqueta toma o lugar do dado; o original se ergue sobre a linha */
     async (S, ctx) => {
@@ -411,7 +411,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
           await ctx.espera(240);
         }
       }
-      await ctx.espera(1300);
+      await ctx.espera(1300 * 1.30);
     },
     /* 4 · desprendimento: os originais deixam o documento e ficam à vista, fora dele */
     async (S, ctx) => {
@@ -422,7 +422,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       if (!ctx.voo || !S.voos.length) {
         S.voos.forEach((v) => v.el.remove()); S.voos = [];
         if (ctx.anim) for (const li of itens) { solta(ctx.entra(li, { y: 6 })); await ctx.espera(120); }
-        await ctx.espera(1400);
+        await ctx.espera(1400 * 1.30);
         return;
       }
       itens.forEach((li) => { li.style.opacity = "0"; });
@@ -444,7 +444,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
         v.el.remove();
       })()));
       S.voos = [];
-      await ctx.espera(1500);
+      await ctx.espera(1500 * 1.30);
     },
     /* 5 · o cofre surge */
     async (S, ctx) => {
@@ -453,7 +453,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       S.cofre.classList.add("is-vazio");
       mostra(null, S.cofre, ctx);
       await ctx.anima(S.cofre, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: 700, easing: EASE_IO });
-      await ctx.espera(1300);
+      await ctx.espera(1300 * 1.30);
     },
     /* 6 · custódia: cada original desce ao cofre, e a etiqueta se põe ao lado */
     async (S, ctx) => {
@@ -473,7 +473,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
         }
         S.orig.hidden = true;
         mostra(null, S.cofre, ctx);
-        await ctx.espera(1200);
+        await ctx.espera(1200 * 1.30);
         return;
       }
       trs.forEach((tr) => tr.classList.add("is-espera"));
@@ -494,7 +494,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       }
       await ctx.espera(500);
       await flip(ctx, [S.cofre], () => { S.orig.hidden = true; }, 600);
-      await ctx.espera(1000);
+      await ctx.espera(1000 * 1.30);
     },
     /* 7 · o cofre se fecha */
     async (S, ctx) => {
@@ -506,7 +506,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       S.cofre.classList.add("is-fechado");
       S.estadoCofre.textContent = A.cofreFechado(S.ids.length);
       await ctx.entra(S.estadoCofre, { y: 4, dur: 360 });
-      await ctx.espera(1400);
+      await ctx.espera(1400 * 1.30);
     },
     /* 8 · segregação: a pasta de backend recebe o cofre */
     async (S, ctx) => {
@@ -521,7 +521,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       await ctx.espera(400);
       await flip(ctx, [S.cofre], () => { S.vaga.append(S.cofre); S.pasta.classList.add("is-cheia"); }, 860);
       mostra(null, S.pasta, ctx);
-      await ctx.espera(1500);
+      await ctx.espera(1500 * 1.30);
     },
     /* 9 · liberação: o documento pseudonimizado segue ao RATIO */
     async (S, ctx) => {
@@ -530,7 +530,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       S.root.classList.add("is-liberado");
       if (ctx.anim && getComputedStyle(palco).overflowY === "auto") palco.scrollTo({ top: 0, behavior: ctx.mov ? "smooth" : "instant" });
       await ctx.entra(S.rotDoc, { y: 4, dur: 360 });
-      await ctx.espera(2000);
+      await ctx.espera(2000 * 1.30);
     }
   ];
 
@@ -580,7 +580,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
     mostra(S.main, bloco, ctx);
     await ctx.anima(bloco, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480 });
     const n = conta(bloco.textContent);
-    await ctx.espera(Math.min(5200, 1300 + n * 230));
+    await ctx.espera(Math.min(5200, 1300 + n * 230) * 1.40 + 1500);
   }
   function passoRatio(k) {
     return async (S, ctx) => {
@@ -637,7 +637,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
           const el = h("p", { class: "ld-min__p" + (p.ementa ? " is-ementa" : "") + (p.dispositivo ? " is-disp" : "") });
           S.minTxt.append(el);
           await ctx.palavras(el, p.t, { wps: p.ementa || p.dispositivo ? 8 : 70, leituraInteira: p.ementa || p.dispositivo ? 2400 : 400, rolar: () => { S.minTxt.scrollTop = S.minTxt.scrollHeight; } });
-          if (ctx.anim) await ctx.espera(p.ementa || p.dispositivo ? 700 : 160);
+          if (ctx.anim) await ctx.espera(p.ementa || p.dispositivo ? 700 * 1.40 : 160);
         }
         S.minR.textContent = R.minuta;
         if (ctx.anim) S.minTxt.scrollTo({ top: 0, behavior: ctx.mov ? "smooth" : "instant" });
@@ -658,7 +658,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
           const m = alvos[i] && marca(alvos[i], D.minuta[i ? 10 : 0].marca);
           if (m) mostra(S.minTxt, m, ctx, 60);
           await ctx.entra(li, { y: 6, dur: 320 });
-          await ctx.espera(1300);
+          await ctx.espera(1300 * 1.40);
         }
         const ok = h("p", { class: "ld-conf__ok" }, R.coerente);
         iaBox.append(ok);
@@ -738,11 +738,11 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       await ctx.espera(400);
       /* a tese contraposta se forma; a minuta responde com o próprio texto */
       const n = await ctx.palavras(contra, l.contra);
-      await ctx.espera(600);
+      await ctx.espera(600 * 1.40);
       const duB = fase.querySelector(".ld-duelo__b");
       duB.classList.add("is-on");
       await ctx.anima(duB, [{ opacity: 0, transform: "translateX(12px)" }, { opacity: 1, transform: "none" }], { duration: 520 });
-      await ctx.espera(Math.min(4200, 1200 + conta(D.trechos[l.id]) * 70));
+      await ctx.espera(Math.min(4200, 1200 + conta(D.trechos[l.id]) * 70) * 1.40);
       /* adjudicação alternada: julgador 1, julgador 2, rodada a rodada */
       const jg = fase.querySelector(".ld-jg");
       jg.classList.add("is-on");
@@ -769,6 +769,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
       S.lis[k].dataset.estado = l.estado;
       marcaIndice(S.lis, k, S.resumos, true);
       await ctx.leitura(n, 2200);
+      await ctx.espera(1500);
     };
   }
   async function passoEncaminha(S, ctx) {
@@ -799,7 +800,7 @@ export function cria({ raiz, sup, en, inicio, fecha, troca }) {
     const n = await ctx.palavras(ia, E.ia);
     await ctx.leitura(n, 600);
     await ctx.entra(dist, { y: 6, dur: 420 });
-    await ctx.espera(1100);
+    await ctx.espera(1100 * 1.30);
     if (ctx.anim) anuncia(U.humano + ": " + E.humano);
     await humano(S, ctx, blocoHumano(E.humano), fase);
   }
