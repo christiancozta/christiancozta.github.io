@@ -264,7 +264,7 @@ export function cerne({ h, en, mostra }) {
     lampada(S, 0, "feita");
     visor(S, [V.adm, V.admitida, ""], "on");
     segue(S, ctx);
-    await ctx.espera(900);
+    await ctx.espera(900 * 1.30);
   }
   async function segmentacao(S, ctx) {
     lampada(S, 1, "on");
@@ -276,7 +276,7 @@ export function cerne({ h, en, mostra }) {
     await ctx.entra(S.segH, { y: 0, dur: 500 });
     lampada(S, 1, "feita");
     visor(S, [V.seg, n + " " + L.paragrafos, V.hash], "on");
-    await ctx.espera(1100);
+    await ctx.espera(1100 * 1.30);
   }
   async function formacao(S, ctx) {
     lampada(S, 2, "on");
@@ -296,7 +296,7 @@ export function cerne({ h, en, mostra }) {
     }
     lampada(S, 2, "feita");
     visor(S, [V.form, f(V.unidade, { k: T, t: T }), f(V.candidatos, { n: S.cand })], "on");
-    await ctx.espera(900);
+    await ctx.espera(900 * 1.30);
   }
   async function tribunal(S, ctx) {
     lampada(S, 3, "on");
@@ -310,9 +310,9 @@ export function cerne({ h, en, mostra }) {
       toks[i].className = "lc-tok cur";
       S.agora.textContent = f(L.agoraConfronto, { u: sigla(d.u), onde: onde(d.p) });
       visor(S, [V.trib, f(V.decididos, { d: i, n }), sigla(d.u) + " · " + onde(d.p)], "on");
-      await ctx.espera(560);
+      await ctx.espera(560 * 1.40);
       S.agora.textContent = f(L.agoraDecisor, { u: sigla(d.u) });
-      await ctx.espera(340);
+      await ctx.espera(340 * 1.40);
       toks[i].className = "lc-tok achado";
       const mk = en && C.en.marcadores[d.m] ? C.en.marcadores[d.m] : d.m;
       const li = h("li", null, h("b", null, sigla(d.u)), h("span", null, onde(d.p) + " · " + mk), h("i", null, L.achado));
@@ -322,11 +322,11 @@ export function cerne({ h, en, mostra }) {
       visor(S, [V.trib, f(V.decididos, { d: i + 1, n }), pl(S.achados, [L.achado.toLowerCase(), L.cont.achados.toLowerCase()]) + " · 0 " + L.cont.afastados.toLowerCase()], "on");
       await ctx.entra(li, { y: -6, dur: 500 });
       segue(S, ctx);
-      await ctx.espera(180);
+      await ctx.espera(180 * 1.40);
     }
     S.agora.textContent = "";
     lampada(S, 3, "feita");
-    await ctx.espera(900);
+    await ctx.espera(900 * 1.30);
   }
   async function consolidacao(S, ctx) {
     lampada(S, 4, "on");
@@ -343,7 +343,7 @@ export function cerne({ h, en, mostra }) {
     }
     lampada(S, 4, "feita");
     visor(S, [V.cons, f(V.perguntas, { n: C.perguntas.length }), V.porTrecho], "on");
-    await ctx.espera(1000);
+    await ctx.espera(1000 * 1.30);
   }
   async function saida(S, ctx) {
     S.imp.classList.remove("ativo");
@@ -360,7 +360,7 @@ export function cerne({ h, en, mostra }) {
     S.dist.classList.add("on");
     await ctx.entra(S.dist, { y: 8, dur: 620 });
     mostra(S.col, S.dist, ctx, 32);
-    await ctx.espera(1400);
+    await ctx.espera(1400 * 1.40 + 1500);
   }
 
   return {
