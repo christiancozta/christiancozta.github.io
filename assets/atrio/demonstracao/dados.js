@@ -272,7 +272,7 @@ export default {
         nome: "Encaminhamento",
         ia: "A legalidade resiste. A divisão em metade fica instável. A TROIA contraria a minuta, mas não a decide: a conclusão é do julgador humano.",
         humano: "Encaminha a minuta ao CERNE, para auditoria.",
-        distincao: "Confrontar ≠ auditar."
+        distincao: "confrontar ≠ auditar"
       },
       fim: {
         titulo: "Fim da reprodução",
@@ -425,7 +425,7 @@ export default {
         nome: "Referral",
         ia: "Legality holds. The half split is unstable. TROIA contests the draft, but does not decide it: the conclusion belongs to the human judge.",
         humano: "Sends the draft to CERNE, for audit.",
-        distincao: "Confront ≠ audit."
+        distincao: "confront ≠ audit"
       },
       fim: {
         titulo: "End of the replay",
