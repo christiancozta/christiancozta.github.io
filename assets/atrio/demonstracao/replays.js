@@ -11022,7 +11022,20 @@ function Pt({ r: e, sys: t, ia: n, humano: r, nota: i, children: a }) {
 		]
 	})] });
 }
-function Ft({ text: e, cta: t, onClick: n }) {
+function Ft({ text: e, cta: t, onClick: n, autoAdvance: auto = false }) {
+	const advanceRef = (0, l.useRef)(n);
+	const advancedRef = (0, l.useRef)(false);
+	advanceRef.current = n;
+	const advance = () => {
+		if (advancedRef.current) return;
+		advancedRef.current = true;
+		advanceRef.current();
+	};
+	(0, l.useEffect)(() => {
+		if (!auto) return;
+		const timer = window.setTimeout(advance, 30000);
+		return () => window.clearTimeout(timer);
+	}, [auto]);
 	return /* @__PURE__ */ (0, L.jsxs)("div", {
 		className: "mt-[2px] flex flex-wrap items-center gap-3 bg-paper/[0.06] p-4 @3xl:p-5",
 		children: [/* @__PURE__ */ (0, L.jsx)("p", {
@@ -11030,7 +11043,7 @@ function Ft({ text: e, cta: t, onClick: n }) {
 			children: e
 		}), /* @__PURE__ */ (0, L.jsxs)("button", {
 			type: "button",
-			onClick: n,
+			onClick: advance,
 			className: "min-h-8 border border-atrio px-3 font-mono text-[0.56rem] tracking-[0.1em] text-atrio hover:bg-atrio hover:text-paper",
 			children: [
 				t,
@@ -11238,6 +11251,7 @@ function Ut({ onChapter: e, onClose: t }) {
 		}), i.fim && /* @__PURE__ */ (0, L.jsx)(Ft, {
 			text: n.aNext,
 			cta: n.aCta,
+			autoAdvance: true,
 			onClick: () => e?.("RATIO")
 		})] })
 	});
@@ -11382,6 +11396,7 @@ function Kt({ onChapter: e, onClose: t }) {
 			a.fim && /* @__PURE__ */ (0, L.jsx)(Ft, {
 				text: n.rNext,
 				cta: n.rCta,
+				autoAdvance: true,
 				onClick: () => e?.("TROIA")
 			})
 		] })

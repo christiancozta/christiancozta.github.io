@@ -4,8 +4,8 @@
    shadow root), em português e em inglês (o.en). O CERNE segue no motor
    anterior (demonstracao-classico.js), inalterado.
    ========================================================================== */
-import * as classico from "./demonstracao-classico.js?v=20261130-r1-mobile";
-import * as replays from "./replays.js?v=20261130-r1-mobile";
+import * as classico from "./demonstracao-classico.js?v=20261130-auto30";
+import * as replays from "./replays.js?v=20261130-auto30";
 
 export function cria(o) {
   const ini = String(o.inicio || "");
