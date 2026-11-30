@@ -52,7 +52,7 @@
      menor (--grid-min) dizem as duas escalas sem que uma governe a outra. */
   --vu:calc(var(--cell) / 5);
   --grid-min:rgba(44,44,44,.06);
-  /* a linha maior é desenhada sobre a menor: o acréscimo (--grid-mais) é o
+  /* no SVG do hero, a linha maior é desenhada sobre a menor: o acréscimo (--grid-mais) é o
      que leva os 6% da menor aos 9% de --grid (1 − 0,91 / 0,94 ≈ 0,031915) */
   --grid-mais:rgba(44,44,44,.0319148936170213);
   --rule:rgba(44,44,44,.2);
@@ -61,12 +61,11 @@
   --echo-paper:#F2EFE9;
   --cerne:#4F6BFF;
   background-color:var(--paper);
-  background-image:
-    linear-gradient(to right, var(--grid-mais) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-mais) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-min) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-min) 1px, transparent 1px);
-  background-size:var(--cell) var(--cell), var(--cell) var(--cell), var(--vu) var(--vu), var(--vu) var(--vu);
+  /* Um SVG de largura integral, com traços exclusivos nas duas escalas.
+     Apenas o eixo vertical repete; não há duas malhas rasterizadas separadamente. */
+  background-image:var(--hm-grid-svg, none);
+  background-size:100% var(--cell);
+  background-repeat:repeat-y;
   /* a origem da retícula desce até a base do hero (--ret-y, arco-home.js):
      ali o hero termina numa linha, e os painéis seguintes, em quadrados
      inteiros, seguem alinhados a ela. A linha menor parte da mesma origem:

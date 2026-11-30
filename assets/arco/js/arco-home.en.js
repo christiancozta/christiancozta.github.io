@@ -546,6 +546,26 @@
     };
   })();
 
+  /* Retícula visual: 40 colunas e 5 fileiras por faixa, com uma única
+     coordenada por traço. A largura integral mantém a costura com o hero.
+     O SVG é fundo decorativo: não altera a grade nem recebe eventos. */
+  let gridWidth = 0;
+  function paintGrid(w){
+    if (w === gridWidth) return;
+    const c = w / 8, v = w / 40;
+    const paths = { majorX: [], minorX: [], majorY: [], minorY: [] };
+    const f = n => Number(n.toFixed(8));
+    for (let j = 0; j < 40; j++){
+      paths[j % 5 === 0 ? "majorX" : "minorX"].push(`M${f(j*v)} 0h1V${f(c)}h-1Z`);
+    }
+    for (let j = 0; j < 5; j++){
+      paths[j === 0 ? "majorY" : "minorY"].push(`M0 ${f(j*v)}H${f(w)}v1H0Z`);
+    }
+    const path = (key, opacity) => `<path fill-opacity="${opacity}" d="${paths[key].join("")}"/>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${f(w)}" height="${f(c)}" viewBox="0 0 ${f(w)} ${f(c)}" preserveAspectRatio="none" fill="#2C2C2C">${path("minorX", .06)}${path("majorX", .09)}${path("minorY", .06)}${path("majorY", .09)}</svg>`;
+    home.style.setProperty("--hm-grid-svg", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    gridWidth = w;
+  }
   let raf = 0, lastWidth = 0, lastRow = 0;
   function layout(force = false){
     raf = 0;
@@ -553,6 +573,7 @@
     if (!(w > 0)) return;
     const unit = `${w / 8}px`;
     home.style.setProperty("--hm-shared-cell", unit);
+    paintGrid(w);
     heroRoot?.style.setProperty("--hm-shared-cell", unit);
     const r = rowPx();
     if (!force && w === lastWidth && r === lastRow && Math.abs(heroH() - lastHero) < .5) return;
