@@ -10766,7 +10766,7 @@ function Nt(e) {
 	}, []);
 	let f = "inline-flex min-h-8 items-center gap-1.5 px-2 font-mono text-[0.58rem] font-medium tracking-[0.1em] text-(--ink)/70 hover:text-(--ink) focus-visible:outline-1 focus-visible:outline-atrio", p = r[n.k], m = (e) => r[e].num ?? String(e + 1).padStart(2, "0");
 	return /* @__PURE__ */ (0, L.jsxs)("div", {
-		className: "@container relative flex min-h-[720px] flex-col bg-graphite text-paper",
+		className: "arco-replay-shell @container relative flex min-h-[720px] flex-col bg-graphite text-paper",
 		onKeyDown: (e) => {
 			e.key === "ArrowRight" && n.go(n.k + 1, !0), e.key === "ArrowLeft" && n.go(n.k - 1, !0);
 		},
@@ -10886,14 +10886,14 @@ function Nt(e) {
 							type: "button",
 							onClick: () => s((e) => !e),
 							"aria-pressed": o,
-							className: I("mb-1 ml-auto shrink-0 border px-2 py-1 @3xl:hidden", o ? "border-atrio bg-atrio text-paper" : "border-(--ink)/30 text-(--ink)/80"),
+							className: I("arco-replay-doc-toggle mb-1 ml-auto shrink-0 border px-2 py-1 @3xl:hidden", o ? "border-atrio bg-atrio text-paper" : "border-(--ink)/30 text-(--ink)/80"),
 							children: o ? a.closeDoc : i.button
 						})
 					]
 				})]
 			}),
 			/* @__PURE__ */ (0, L.jsxs)("div", {
-				className: I("relative grid flex-1 grid-cols-1 content-start gap-6 px-4 py-5 @3xl:px-8 @3xl:py-6", i ? e.docWide ? "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_minmax(0,27rem)]" : "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_minmax(0,21rem)]" : "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)]"),
+				className: I("arco-replay-workspace relative grid flex-1 grid-cols-1 content-start gap-6 px-4 py-5 @3xl:px-8 @3xl:py-6", i ? e.docWide ? "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_minmax(0,27rem)]" : "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_minmax(0,21rem)]" : "@3xl:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)]"),
 				children: [
 					/* @__PURE__ */ (0, L.jsx)("ol", {
 						"aria-label": a.stepsOf(t),
@@ -10941,7 +10941,7 @@ function Nt(e) {
 						]
 					}),
 					i && /* @__PURE__ */ (0, L.jsxs)("aside", {
-						className: "hidden min-w-0 @3xl:block",
+						className: "arco-replay-document hidden min-w-0 @3xl:block",
 						children: [
 							/* @__PURE__ */ (0, L.jsx)(jt, {
 								className: "mb-2.5",
@@ -10958,7 +10958,7 @@ function Nt(e) {
 						]
 					}),
 					i && o && /* @__PURE__ */ (0, L.jsx)("div", {
-						className: "absolute inset-0 z-20 overflow-y-auto bg-graphite/80 p-3 @3xl:hidden",
+						className: "arco-replay-doc-overlay absolute inset-0 z-20 overflow-y-auto bg-graphite/80 p-3 @3xl:hidden",
 						children: i.node
 					})
 				]
@@ -11573,10 +11573,11 @@ function tn() {
 function nn({ sup: e, inicio: t, fecha: n, troca: r, en: i }) {
 	tn();
 	let a = document.createElement("div");
-	a.style.cssText = "display:block;width:100%", e.replaceChildren(a);
+	a.style.cssText = "display:block;width:100%;height:100%", e.replaceChildren(a);
 	let o = a.attachShadow({ mode: "open" }), s = document.createElement("style");
-	s.textContent = d.replace(/:root/g, ":host");
+	s.textContent = d.replace(/:root/g, ":host") + "/* ARCO mobile R1: document visible in the existing replay; no timing changes. */\n:host { display:block; height:100%; container-type:inline-size; }\n@container (width < 48rem) {\n  .arco-replay-shell { height:100%; min-height:0; overflow:hidden; }\n  .arco-replay-shell > header { position:relative; top:auto; flex:none; padding-top:12px; }\n  .arco-replay-shell > header > div > div:first-child { justify-self:start; }\n  .arco-replay-shell > header nav { flex-wrap:wrap; overflow:visible; gap:0; }\n  .arco-replay-shell > header button { min-height:36px; }\n  .arco-replay-shell > header button:focus-visible { outline:1px solid var(--atrio); outline-offset:2px; }\n  .arco-replay-workspace { min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; align-content:start; gap:12px; padding-top:12px; padding-bottom:16px; }\n  .arco-replay-workspace > ol { order:-2; }\n  .arco-replay-workspace > ol button { height:24px; background-clip:content-box; padding-block:9px; }\n  .arco-replay-document { display:block; order:-1; min-width:0; }\n  .arco-replay-document > div { max-height:clamp(112px,30dvh,260px); overflow:auto; overscroll-behavior:contain; }\n  .arco-replay-document article { overflow-wrap:anywhere; }\n  .arco-replay-doc-toggle, .arco-replay-doc-overlay { display:none !important; }\n  .arco-replay-workspace main { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-workspace main dl { max-width:100%; }\n  .arco-replay-workspace main dl > * { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-shell > footer { position:relative; bottom:auto; flex:none; gap:8px; }\n  .arco-replay-shell > footer > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; }\n}\n";
 	let c = document.createElement("div");
+	c.style.height = "100%";
 	o.append(s, c);
 	let l = (0, u.createRoot)(c), f = i || (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "pt";
 	return l.render(/* @__PURE__ */ (0, L.jsx)(ft.Provider, {
