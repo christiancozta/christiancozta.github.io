@@ -16,7 +16,7 @@
    ========================================================================== */
 import { inicioCerne, preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261201-amostra";
 
-const V = "20261201-amostra";
+const V = "20261201-papel";
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
   cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-menu] summary") }
@@ -129,6 +129,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       gatilho.setAttribute("aria-expanded", "true");
     }
 
+    raiz.toggleAttribute("data-historico", Boolean(id));
     raiz.hidden = false;
     raiz.setAttribute("aria-label", TXT[seg]);
     sup = document.createElement("div");
@@ -211,6 +212,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       { duration: instante ? 0 : 800, easing: EASE, fill: "forwards" });
     try { await sobe.finished; } catch (_) { /* cancelada */ }
     raiz.hidden = true;
+    raiz.removeAttribute("data-historico");
     raiz.replaceChildren();
     raiz.style.height = "";
     sobe.cancel();

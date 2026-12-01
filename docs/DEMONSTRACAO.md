@@ -84,4 +84,4 @@ A mesma superfície, com linguagem própria e sem ligação no menu: o percurso 
 
 ## Rodadas históricas no ARCO
 
-As quatro amostras estão em `assets/cerne/casos/`, derivadas da mesa pública 5.0.0. Cada registro preserva ato, perguntas, contagens, identificação e comparação pós-embargos. O acionador carrega apenas o registro selecionado e entrega a prévia à lente. `cerne-historicos.js` reproduz os dados agregados na impressora do CERNE. O relatório em `relatorio-cerne.html` cobre os 17 casos públicos e liga à mesa completa.
+As quatro amostras estão em `assets/cerne/casos/`, derivadas da mesa pública 5.0.0. Cada registro preserva ato, perguntas, contagens, identificação e comparação pós-embargos. O acionador carrega apenas o registro selecionado e entrega a prévia à lente. `cerne-historicos.js` reproduz os dados agregados com a folha, o painel e a cadência da mesa pública de 5.0.0. A interface bilíngue está em `assets/cerne/reproducao.html` e no estilo isolado `cerne-historico.css`. O relatório em `relatorio-cerne.html` cobre os 17 casos públicos e liga à mesa completa.

@@ -1,0 +1,364 @@
+<!-- Estrutura da impressora e do leitor de cerne.html e en/cerne.html, sem dados de casos. -->
+<template data-lang="pt-BR">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="wm-cerne" viewBox="164 -1414 9346 1428"><path fill="currentColor" d="M164 -1111Q164 -1284 259 -1349Q354 -1414 540 -1414H1239Q1426 -1414 1521.5 -1349Q1617 -1284 1617 -1111V-926L1204 -850V-1064Q1204 -1064 1204 -1064Q1204 -1064 1204 -1064H577Q577 -1064 577 -1064Q577 -1064 577 -1064V-336Q577 -336 577 -336Q577 -336 577 -336H1211Q1211 -336 1211 -336Q1211 -336 1211 -336V-576L1624 -495V-301Q1624 -120 1531.5 -53Q1439 14 1246 14H540Q347 14 255.5 -53.5Q164 -121 164 -301ZM4023 0V-1400H5056Q5226 -1400 5330 -1341.5Q5434 -1283 5434 -1097V-794Q5434 -651 5356.5 -582.5Q5279 -514 5131 -504H5086L5559 0H5046L4610 -475H4436V0ZM4436 -804H4938Q4982 -804 5004 -822.5Q5026 -841 5026 -885V-981Q5026 -1021 5004 -1041.5Q4982 -1062 4938 -1062H4436ZM5979 0V-1400H6288L7162 -592V-1400H7544V0H7234L6362 -800V0ZM8125 0V-1400H9490V-1069H8538V-864H9104V-559H8538V-331H9510V0Z"/><path style="fill:var(--wm-d,#4F6BFF)" d="M2136 0V-1400H3501V-1069H2549V-864H3115V-559H2549V-331H3521V0Z"/></symbol></svg>
+<div class="op mx" id="op" hidden>
+  <div class="mx-row op-row">
+    <div class="mx-c op-lado">
+      <div class="op-painel" id="painel" tabindex="-1" aria-label="Rodada em reprodução">
+        <p class="ind">Rodada</p>
+        <p class="op-ato" id="opAto"></p>
+        <p class="op-meta" id="opMeta"></p>
+        <ol class="op-etapas" aria-hidden="true">
+          <li><span class="lamp"></span><b>I. Mineração</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>II. Crivo</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>III. Consolidação</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>Saída</b><span class="op-l"></span></li>
+        </ol>
+        <div class="op-ctl">
+          <button class="btn" id="btnPause" type="button" aria-pressed="false" aria-label="Pausar">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><g class="ic-pause"><rect x="3" y="2.5" width="3.4" height="11" rx="1.2" fill="currentColor"/><rect x="9.6" y="2.5" width="3.4" height="11" rx="1.2" fill="currentColor"/></g><path class="ic-play" d="M4.5 2.8 L13 8 L4.5 13.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Pausar</span>
+          </button>
+          <button class="btn" id="btnSkip" type="button" aria-label="Imprimir tudo">
+            <svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M2.5 3 L8.5 8 L2.5 13 Z M9 3 L15 8 L9 13 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Imprimir tudo</span>
+          </button>
+          <button class="btn" id="btnPlay" type="button" aria-label="Reproduzir de novo" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8 L13 8 L4.5 13.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Reproduzir de novo</span>
+          </button>
+          <button class="btn op-x" id="btnFechar" type="button" aria-label="Fechar a rodada">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+            <span>Fechar</span>
+          </button>
+          <button type="button" class="btn" id="btnAto" aria-label="Ler o ato"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h8l2 2v10H3zm7 0v3h3M5 7h6M5 10h6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Ler o ato</span></button>
+        </div>
+      </div>
+      <p class="sr" id="vzLive" aria-live="polite"></p>
+    </div>
+
+    <!-- a folha sai da impressora -->
+    <div class="mx-c folha-col">
+     <div class="imp-wrap">
+      <div class="imp" id="imp" aria-hidden="true">
+        <i class="imp-tampa"></i>
+        <i class="imp-corpo"></i>
+        <i class="imp-faixa"></i>
+        <i class="imp-cabeca"></i>
+        <i class="imp-leds"></i>
+        <i class="imp-led"></i>
+        <i class="imp-lado"></i>
+        <i class="imp-fenda"></i>
+      </div>
+    <div class="folha" id="folha">
+      <div class="feeds" id="feeds">
+
+        <div class="feed" data-f="head"><div class="fi fi-head">
+          <p class="selo" style="margin:0"><svg class="wm" viewBox="0 0 9346 1428" aria-hidden="true"><use href="#wm-cerne"/></svg><span id="headTx"></span></p>
+        </div></div>
+
+        <div class="feed" data-f="s1"><section class="fi etapa" id="et1" aria-labelledby="et1t">
+          <h2 id="et1t"><span class="lamp" aria-hidden="true"></span>I. Mineração</h2>
+          <p class="frase">O ato passa por várias lentes, cada uma com sua fronteira. Toda dúvida aponta um trecho que existe no texto.</p>
+          <div class="prog" aria-hidden="true">
+            <div class="prog-num"><b id="progN">00</b><span>dúvidas formadas</span></div>
+            <ol class="prog-barra" id="progBarra"></ol>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="s2"><section class="fi etapa" id="et2" aria-labelledby="et2t">
+          <h2 id="et2t"><span class="lamp" aria-hidden="true"></span>II. Crivo</h2>
+          <p class="frase">Cada dúvida enfrenta a objeção antes de seguir. Quem acusa não julga.</p>
+          <div class="crivo-vis" aria-hidden="true">
+            <div class="malha"></div>
+            <ol class="toks" id="toks"></ol>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="s3"><section class="fi etapa" id="et3" aria-labelledby="et3t">
+          <h2 id="et3t"><span class="lamp" aria-hidden="true"></span>III. Consolidação</h2>
+          <p class="frase">O que resiste vira pergunta, presa ao trecho de origem.</p>
+          <ol class="paras" id="paras" aria-hidden="true"></ol>
+        </section></div>
+
+        
+
+        <div class="feed" data-f="o0"><div class="fi fi-o0">
+          <h2 class="out-tit">O que ficou de pé?</h2>
+        </div></div>
+
+        
+
+        
+
+        
+
+        
+
+        <div class="feed" data-f="oe"><section class="fi sec" aria-labelledby="oeT">
+          <h3 class="sr" id="oeT">Perguntas a quem responde pelo ato</h3>
+          <ol class="pqs" id="pqs"></ol>
+        </section></div>
+
+        <div class="feed" data-f="od"><section class="fi sec" aria-labelledby="odT">
+          <h3 class="sr" id="odT">Como ler os estados</h3>
+          <div class="cont">
+            <div class="cnt a"><span class="k"><i aria-hidden="true"></i>Achados</span><span class="v" id="cA">0</span></div>
+            <div class="cnt f"><span class="k"><i aria-hidden="true"></i>Afastados</span><span class="v" id="cF">0</span></div>
+          </div>
+          <ul class="legenda">
+            <li><b>Achado</b><span>a dúvida resistiu ao crivo e virou pergunta, presa ao trecho de origem. Pede leitura, explicação ou correção. Não é veto ao ato.</span></li>
+            <li><b>Afastado</b><span>a dúvida não resistiu ao crivo. Fica registrada, com o argumento que a afastou.</span></li>
+            <li><span></span><span class="nota-c">Achado não mede gravidade nem julga o ato: indica uma pergunta que precisa de resposta. O CERNE classifica perguntas, nunca o ato.</span></li>
+            <li><span></span><span>Quem responde pelo ato lê a pergunta, confere o trecho e escolhe: explicar, corrigir, pesquisar ou manter a posição sob a própria assinatura. O CERNE não preenche essa escolha. Impede que ela passe despercebida.</span></li>
+            <li><span></span><span>Uma rodada pode terminar sem achados, porque nenhuma dúvida se formou ou porque todas foram afastadas. É resultado, não aval: isso não certifica a correção do ato.</span></li>
+          </ul>
+        </section></div>
+
+        <div class="feed" data-f="of"><section class="fi sec" aria-labelledby="ofT">
+          <h3 class="rub" id="ofT"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="2"/><path d="M11 6 V11 L14.5 13" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Depois dos embargos</h3>
+          <p class="linha" id="dLinha"></p>
+          <div class="vs">
+            <div class="vs-c"><p class="k" id="dQk">Pergunta 1</p><p class="q" id="dQ"></p></div>
+            <span class="carimbo-c" id="dSelo"></span>
+            <div class="vs-c"><p class="k" id="dEk"></p><blockquote id="dE"></blockquote></div>
+          </div>
+          <p class="conf" id="dConf"></p>
+          <p class="conf mut" id="dOut"></p>
+          <p class="conf mut" id="dVis" hidden></p>
+          <p class="conf mut" id="dNota" hidden></p>
+          <div class="proc">
+            <span class="pn">Processo: <span id="dProc"></span></span>
+            <button class="btn" type="button" id="btnCopy">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="2" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="1.8"/><path d="M3 10.5 V3.5 a1.5 1.5 0 0 1 1.5 -1.5 H10" fill="none" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Copiar número</span>
+            </button>
+            <a class="btn" id="btnPortal" href="https://portal.tjpr.jus.br/jurisprudencia/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="1.8"/><path d="M10.4 10.4 L14 14" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="dPortal"></span>
+            </a>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="og"><div class="serrilha" role="separator" aria-hidden="true">
+          <span class="lin"></span>
+          <svg width="40" height="32" viewBox="0 0 40 32"><g fill="#FCFCFC" stroke="#2C2C2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 L36 6"/><path d="M14 16 L36 26"/><circle cx="8" cy="9" r="5"/><circle cx="8" cy="23" r="5"/><path d="M12.4 11.4 L17 16 L12.4 20.6"/></g></svg>
+        </div></div>
+
+      </div>
+    </div>
+     </div>
+    </div>
+  </div>
+</div>
+<dialog class="doc" id="dlgDoc" aria-labelledby="docT">
+  <div class="doc-casca">
+    <div class="doc-cab">
+      <div class="doc-id">
+        <p class="doc-k">Ato examinado</p>
+        <h2 class="doc-t" id="docT"></h2>
+        <p class="doc-m" id="docM"></p>
+      </div>
+      <div class="doc-ctl">
+        <button class="btn doc-tudo" type="button" id="docTudo" aria-pressed="false">
+          <svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M2.5 3 L8.5 8 L2.5 13 Z M9 3 L15 8 L9 13 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>Mostrar tudo</span>
+        </button>
+        <button class="mv-x" type="button" id="docFechar" aria-label="Fechar o ato"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      </div>
+    </div>
+    <div class="doc-vp" id="docVp">
+      <div class="doc-pg" aria-hidden="true"><span class="doc-cor"></span><span class="doc-np"></span></div>
+      <div class="doc-pg" aria-hidden="true"><span class="doc-cor"></span><span class="doc-np"></span></div>
+      <div class="doc-fluxo" id="docFluxo" tabindex="0" aria-label="Texto do ato"></div>
+    </div>
+    <div class="doc-rod">
+      <button class="btn doc-nav" type="button" id="docAnt" aria-label="Páginas anteriores"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      <p class="doc-pp" id="docPp" aria-live="polite"></p>
+      <button class="btn doc-nav" type="button" id="docProx" aria-label="Próximas páginas"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</template>
+
+<template data-lang="en">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="wm-cerne" viewBox="164 -1414 9346 1428"><path fill="currentColor" d="M164 -1111Q164 -1284 259 -1349Q354 -1414 540 -1414H1239Q1426 -1414 1521.5 -1349Q1617 -1284 1617 -1111V-926L1204 -850V-1064Q1204 -1064 1204 -1064Q1204 -1064 1204 -1064H577Q577 -1064 577 -1064Q577 -1064 577 -1064V-336Q577 -336 577 -336Q577 -336 577 -336H1211Q1211 -336 1211 -336Q1211 -336 1211 -336V-576L1624 -495V-301Q1624 -120 1531.5 -53Q1439 14 1246 14H540Q347 14 255.5 -53.5Q164 -121 164 -301ZM4023 0V-1400H5056Q5226 -1400 5330 -1341.5Q5434 -1283 5434 -1097V-794Q5434 -651 5356.5 -582.5Q5279 -514 5131 -504H5086L5559 0H5046L4610 -475H4436V0ZM4436 -804H4938Q4982 -804 5004 -822.5Q5026 -841 5026 -885V-981Q5026 -1021 5004 -1041.5Q4982 -1062 4938 -1062H4436ZM5979 0V-1400H6288L7162 -592V-1400H7544V0H7234L6362 -800V0ZM8125 0V-1400H9490V-1069H8538V-864H9104V-559H8538V-331H9510V0Z"/><path style="fill:var(--wm-d,#4F6BFF)" d="M2136 0V-1400H3501V-1069H2549V-864H3115V-559H2549V-331H3521V0Z"/></symbol></svg>
+<div class="op mx" id="op" hidden>
+  <div class="mx-row op-row">
+    <div class="mx-c op-lado">
+      <div class="op-painel" id="painel" tabindex="-1" aria-label="Round in replay">
+        <p class="ind">Round</p>
+        <p class="op-ato" id="opAto"></p>
+        <p class="op-meta" id="opMeta"></p>
+        <ol class="op-etapas" aria-hidden="true">
+          <li><span class="lamp"></span><b>I. Mining</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>II. Screening</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>III. Consolidation</b><span class="op-l"></span></li>
+          <li><span class="lamp"></span><b>Output</b><span class="op-l"></span></li>
+        </ol>
+        <div class="op-ctl">
+          <button class="btn" id="btnPause" type="button" aria-pressed="false" aria-label="Pause">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><g class="ic-pause"><rect x="3" y="2.5" width="3.4" height="11" rx="1.2" fill="currentColor"/><rect x="9.6" y="2.5" width="3.4" height="11" rx="1.2" fill="currentColor"/></g><path class="ic-play" d="M4.5 2.8 L13 8 L4.5 13.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Pause</span>
+          </button>
+          <button class="btn" id="btnSkip" type="button" aria-label="Print all">
+            <svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M2.5 3 L8.5 8 L2.5 13 Z M9 3 L15 8 L9 13 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Print all</span>
+          </button>
+          <button class="btn" id="btnPlay" type="button" aria-label="Replay again" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8 L13 8 L4.5 13.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Replay again</span>
+          </button>
+          <button class="btn op-x" id="btnFechar" type="button" aria-label="Close the round">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+            <span>Close</span>
+          </button>
+          <button type="button" class="btn" id="btnAto" aria-label="Read the ruling"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h8l2 2v10H3zm7 0v3h3M5 7h6M5 10h6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Read the ruling</span></button>
+        </div>
+      </div>
+      <p class="sr" id="vzLive" aria-live="polite"></p>
+    </div>
+
+    <!-- a folha sai da impressora -->
+    <div class="mx-c folha-col">
+     <div class="imp-wrap">
+      <div class="imp" id="imp" aria-hidden="true">
+        <i class="imp-tampa"></i>
+        <i class="imp-corpo"></i>
+        <i class="imp-faixa"></i>
+        <i class="imp-cabeca"></i>
+        <i class="imp-leds"></i>
+        <i class="imp-led"></i>
+        <i class="imp-lado"></i>
+        <i class="imp-fenda"></i>
+      </div>
+    <div class="folha" id="folha">
+      <div class="feeds" id="feeds">
+
+        <div class="feed" data-f="head"><div class="fi fi-head">
+          <p class="selo" style="margin:0"><svg class="wm" viewBox="0 0 9346 1428" aria-hidden="true"><use href="#wm-cerne"/></svg><span id="headTx"></span></p>
+        </div></div>
+
+        <div class="feed" data-f="s1"><section class="fi etapa" id="et1" aria-labelledby="et1t">
+          <h2 id="et1t"><span class="lamp" aria-hidden="true"></span>I. Mining</h2>
+          <p class="frase">The ruling passes through several lenses, each with its own boundary. Every doubt points to a passage that exists in the text.</p>
+          <div class="prog" aria-hidden="true">
+            <div class="prog-num"><b id="progN">00</b><span>doubts formed</span></div>
+            <ol class="prog-barra" id="progBarra"></ol>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="s2"><section class="fi etapa" id="et2" aria-labelledby="et2t">
+          <h2 id="et2t"><span class="lamp" aria-hidden="true"></span>II. Screening</h2>
+          <p class="frase">Each doubt faces the objection before moving on. Whoever accuses does not judge.</p>
+          <div class="crivo-vis" aria-hidden="true">
+            <div class="malha"></div>
+            <ol class="toks" id="toks"></ol>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="s3"><section class="fi etapa" id="et3" aria-labelledby="et3t">
+          <h2 id="et3t"><span class="lamp" aria-hidden="true"></span>III. Consolidation</h2>
+          <p class="frase">What holds becomes a question, tied to the passage it came from.</p>
+          <ol class="paras" id="paras" aria-hidden="true"></ol>
+        </section></div>
+
+        
+
+        <div class="feed" data-f="o0"><div class="fi fi-o0">
+          <h2 class="out-tit">What was left standing?</h2>
+        </div></div>
+
+        
+
+        
+
+        
+
+        
+
+        <div class="feed" data-f="oe"><section class="fi sec" aria-labelledby="oeT">
+          <h3 class="sr" id="oeT">Questions for whoever answers for the ruling</h3>
+          <ol class="pqs" id="pqs"></ol>
+        </section></div>
+
+        <div class="feed" data-f="od"><section class="fi sec" aria-labelledby="odT">
+          <h3 class="sr" id="odT">How to read the states</h3>
+          <div class="cont">
+            <div class="cnt a"><span class="k"><i aria-hidden="true"></i>Findings</span><span class="v" id="cA">0</span></div>
+            <div class="cnt f"><span class="k"><i aria-hidden="true"></i>Dismissed</span><span class="v" id="cF">0</span></div>
+          </div>
+          <ul class="legenda">
+            <li><b>Finding</b><span>the doubt withstood screening and became a question, tied to the passage it came from. It calls for reading, explanation, or correction. It is not a veto of the ruling.</span></li>
+            <li><b>Dismissed</b><span>the doubt did not withstand screening. It stays on record, with the argument that dismissed it.</span></li>
+            <li><span></span><span class="nota-c">A finding does not measure severity or judge the ruling: it points to a question that needs an answer. CERNE classifies questions, never the ruling.</span></li>
+            <li><span></span><span>Whoever answers for the ruling reads the question, checks the passage, and chooses: explain, correct, research, or keep the position under their own signature. CERNE does not make that choice. It prevents it from going unnoticed.</span></li>
+            <li><span></span><span>A round may end with no findings, because no doubt formed or because all were dismissed. That is a result, not an endorsement: it does not certify that the ruling is correct.</span></li>
+          </ul>
+        </section></div>
+
+        <div class="feed" data-f="of"><section class="fi sec" aria-labelledby="ofT">
+          <h3 class="rub" id="ofT"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="2"/><path d="M11 6 V11 L14.5 13" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>After the motions</h3>
+          <p class="linha" id="dLinha"></p>
+          <div class="vs">
+            <div class="vs-c"><p class="k" id="dQk">Question 1</p><p class="q" id="dQ" lang="pt-BR"></p></div>
+            <span class="carimbo-c" id="dSelo"></span>
+            <div class="vs-c"><p class="k" id="dEk"></p><blockquote id="dE" lang="pt-BR"></blockquote></div>
+          </div>
+          <p class="conf" id="dConf"></p>
+          <p class="conf mut" id="dOut"></p>
+          <p class="conf mut" id="dVis" hidden></p>
+          <p class="conf mut" id="dNota" hidden></p>
+          <div class="proc">
+            <span class="pn">Case no.: <span id="dProc"></span></span>
+            <button class="btn" type="button" id="btnCopy">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="9" rx="2" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="1.8"/><path d="M3 10.5 V3.5 a1.5 1.5 0 0 1 1.5 -1.5 H10" fill="none" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Copy number</span>
+            </button>
+            <a class="btn" id="btnPortal" href="https://portal.tjpr.jus.br/jurisprudencia/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="#FCFCFC" stroke="#2C2C2C" stroke-width="1.8"/><path d="M10.4 10.4 L14 14" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="dPortal"></span>
+            </a>
+          </div>
+        </section></div>
+
+        <div class="feed" data-f="og"><div class="serrilha" role="separator" aria-hidden="true">
+          <span class="lin"></span>
+          <svg width="40" height="32" viewBox="0 0 40 32"><g fill="#FCFCFC" stroke="#2C2C2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 L36 6"/><path d="M14 16 L36 26"/><circle cx="8" cy="9" r="5"/><circle cx="8" cy="23" r="5"/><path d="M12.4 11.4 L17 16 L12.4 20.6"/></g></svg>
+        </div></div>
+
+      </div>
+    </div>
+     </div>
+    </div>
+  </div>
+</div>
+<dialog class="doc" id="dlgDoc" aria-labelledby="docT">
+  <div class="doc-casca">
+    <div class="doc-cab">
+      <div class="doc-id">
+        <p class="doc-k">Ruling examined</p>
+        <h2 class="doc-t" id="docT"></h2>
+        <p class="doc-m" id="docM"></p>
+      </div>
+      <div class="doc-ctl">
+        <button class="btn doc-tudo" type="button" id="docTudo" aria-pressed="false">
+          <svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M2.5 3 L8.5 8 L2.5 13 Z M9 3 L15 8 L9 13 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>Show all</span>
+        </button>
+        <button class="mv-x" type="button" id="docFechar" aria-label="Close the ruling"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      </div>
+    </div>
+    <div class="doc-vp" id="docVp" lang="pt-BR">
+      <div class="doc-pg" aria-hidden="true"><span class="doc-cor"></span><span class="doc-np"></span></div>
+      <div class="doc-pg" aria-hidden="true"><span class="doc-cor"></span><span class="doc-np"></span></div>
+      <div class="doc-fluxo" id="docFluxo" tabindex="0" aria-label="Text of the ruling"></div>
+    </div>
+    <div class="doc-rod">
+      <button class="btn doc-nav" type="button" id="docAnt" aria-label="Previous pages"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      <p class="doc-pp" id="docPp" aria-live="polite"></p>
+      <button class="btn doc-nav" type="button" id="docProx" aria-label="Next pages"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</template>
