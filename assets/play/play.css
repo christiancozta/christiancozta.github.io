@@ -1385,3 +1385,42 @@ html.vitrine .rosto-sub { display: none; }
 .echo-dupla .tlist button { min-width: 0; padding: 4px 6px; }
 .echo-dupla .tlist .tid { font-size: 10px; letter-spacing: 0; }
 .echo-dupla .tlist .small { display: block; font-size: 11px; line-height: 1.25; }
+
+/* Página dupla (01/12/2026): as duas folhas trazem as mesmas pautas. Os
+   cabeçalhos têm a mesma altura, para que cada linha da folha 1 (I a III)
+   continue, na mesma altura, na folha 2 (IV e V). "ver | baixar" e a barra
+   final ficam só na folha 2, como no fim da linha de uma partitura. */
+.echo-dupla .echo-leitura > .rosto,
+.echo-dupla .echo-comandos { box-sizing: border-box; height: 44px; margin: 0 0 4px; overflow: visible; }
+.echo-dupla .echo-folha:first-child .voz > .pt { visibility: hidden; }
+.echo-dupla .echo-folha .cab { box-sizing: border-box; min-height: 64px; }
+.echo-dupla .voz, .echo-dupla .pauta-s { height: 17px; }
+.echo-dupla .naipe { padding-block: 0; }
+.echo-dupla .naipe + .naipe { margin-top: 2px; }
+.echo-dupla .voz .nm b { font-size: 11.5px; line-height: 1.1; }
+.echo-dupla .eco-virada { position: absolute; top: 100%; right: 0; min-height: 0; padding-block: 2px; }
+.echo-dupla .rodape { margin-top: 2px; padding-top: 3px; }
+.echo-dupla .epigrafe { font-size: 12.5px; line-height: 1.2; }
+.echo-dupla .echo-comandos { height: 34px; margin-bottom: 14px; }
+.echo-dupla .echo-comandos :is(.carimbos, .selo) { width: 34px; height: 34px; }
+.echo-dupla .echo-leitura > .rosto { height: 34px; margin-bottom: 14px; }
+.echo-dupla .rodape { margin-top: 0; padding-top: 2px; }
+.echo-dupla .voz, .echo-dupla .pauta-s { height: 16.25px; }
+.echo-dupla .echo-comandos { margin-bottom: 18px; }
+.echo-dupla .chave .nome-n { font-size: 5px; letter-spacing: 0; }
+/* No modal do ARCO, as abas viram a página: a virada interna sai de cena. */
+.echo-dupla .eco-virada { display: none; }
+.echo-dupla .epigrafe { line-height: 1.05; }
+
+/* Nomes dos instrumentos na página dupla (01/12/2026): Martian Mono,
+   semiexpandida, no menor corpo legível, numa linha só. A coluna dos nomes
+   tem a largura do nome mais longo ("Controle de Produtividade") e o
+   restante passa às pautas. */
+.echo-dupla .voz .nm b {
+  font: 400 6.5px/1.15 "Martian Mono", ui-monospace, monospace;
+  font-stretch: 112.5%; letter-spacing: 0; white-space: nowrap;
+}
+.echo-dupla .sistema { --nomes: 134px; }
+/* Tempos dentro do compasso (página dupla) e pausa de semínima. */
+.echo-dupla .pauta-s .tempo { stroke: currentColor; stroke-width: .5; stroke-dasharray: 1 1.6; opacity: .35; }
+.echo-dupla .pauta-s .rq { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; opacity: .7; }

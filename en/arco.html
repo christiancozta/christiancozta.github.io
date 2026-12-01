@@ -107,13 +107,13 @@
 <script src="../assets/arco/js/arco-analytics.js?v=20261113-a" defer></script>
 <script src="../assets/arco/js/arco-shell.en.js?v=20261201-instrumentos" defer></script>
 <script src="../assets/arco/js/arco-rail-final.js?v=20261118-kit" defer></script>
-<link rel="stylesheet" href="../assets/arco/css/arco-home.css?v=20261201-estante-autoral">
+<link rel="stylesheet" href="../assets/arco/css/arco-home.css?v=20261201-estante-modal">
 <script src="../assets/arco/js/arco-home.en.js?v=20261201-feixes" defer></script>
 <link rel="stylesheet" href="../assets/atrio/demonstracao/repouso.css?v=20261201-instrumentos">
 <script type="module" src="../assets/atrio/demonstracao/gatilho.js?v=20261201-instrumentos"></script>
 <link rel="stylesheet" href="../assets/cerne/css/cerne-lentes.css?v=20261201-instrumentos">
 <script src="../assets/arco/js/arco-origem.js?v=20261127-resultado" defer></script>
-<script src="../assets/arco/js/arco-partitura.js?v=20261201-instrumentos" defer></script>
+<script src="../assets/arco/js/arco-partitura.js?v=20261201-estante-modal" defer></script>
 </head>
 <body>
 
@@ -371,15 +371,28 @@
               <div class="hm-ficha__b"><h3>What remained</h3><p>The model was handed over to the incoming chambers. Every figure in this section has a declared source or calculation in the <a href="#rastro" data-hm-go>trace</a>.</p></div>
           </div>
           <div class="hm-part" data-hm-partitura>
-            <div class="hm-part__top">
-              <div class="hm-tabs" role="tablist" aria-label="ECHO Playbook">
+            <!-- Em repouso: só a gravura com a folha dupla, em imagem. O clique abre o modal;
+                 só então o PLAY (play.html?estante) é carregado. assets/arco/js/arco-partitura.js -->
+            <button class="hm-part__gatilho" type="button" aria-haspopup="dialog" aria-controls="echo-modal" data-hm-part-abre>
+              <img class="hm-part__miniatura" src="../assets/arco/showcase/partitura-repouso.webp" alt="ECHO score on the music stand, as a two-page spread" width="1760" height="1246" loading="lazy" decoding="async">
+              <span class="hm-part__rotulo">Start the demonstration</span>
+            </button>
+            <dialog class="hm-part-modal" id="echo-modal" aria-labelledby="echo-tab-partitura">
+              <div class="hm-part-modal__palco">
+                <div class="hm-part__top">
+                  <div class="hm-tabs" role="tablist" aria-label="ECHO Playbook">
                 <button type="button" role="tab" id="echo-tab-partitura" aria-controls="echo-playbook" aria-selected="true" data-vista="partitura">Score</button>
                 <button type="button" role="tab" id="echo-tab-montador" aria-controls="echo-playbook" aria-selected="false" tabindex="-1" data-vista="montador">Template builder</button>
               </div>
-            </div>
-            <div class="hm-part__q" id="echo-playbook" role="tabpanel" aria-labelledby="echo-tab-partitura">
-              <iframe class="hm-part__frame" src="play.html?estante" allow="clipboard-write" title="ECHO: methodology playbook" loading="lazy"></iframe>
-            </div>
+                  <button type="button" class="hm-part-modal__x" data-hm-part-fecha>Close</button>
+                </div>
+                <div class="hm-part__caixa">
+                  <div class="hm-part__q" id="echo-playbook" role="tabpanel" aria-labelledby="echo-tab-partitura">
+                    <iframe class="hm-part__frame" data-src="play.html?estante" allow="clipboard-write" title="ECHO: methodology playbook"></iframe>
+                  </div>
+                </div>
+              </div>
+            </dialog>
           </div>
           <!-- Resultado: o número é do ARCO (sem accent); a citação fecha a origem,
                que se abre no modal (#origem-echo). -->
