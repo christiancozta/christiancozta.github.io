@@ -120,14 +120,31 @@
     const elo = linha && linha.querySelector(".hm-fr__elo");
     const eloTag = elo && elo.querySelector(".hm-chip--mod");
     const estados = linha ? [...linha.querySelectorAll(".hm-st")] : [];
-    let atual = 0, timer = 0, volta = 0, escolhido = false, sobre = false;
-    const mostra = k => {
+    const demanda = linha?.closest(".hm-fr__beam")?.querySelector(".hm-demand");
+    const perguntas = demanda ? [...demanda.querySelectorAll(".hm-demand__q[data-proj]")] : [];
+    const porProjeto = itens.map(el => perguntas.filter(q => q.dataset.proj === el.dataset.proj));
+    const sincroniza = perguntas.length > 0 && porProjeto.every(p => p.length > 0);
+    const proxima = itens.map(() => 0);
+    let atual = 0, timer = 0, volta = 0, escolhido = false, sobre = false, foco = false;
+    const mostra = (k, pergunta) => {
       atual = k;
       const proj = itens[k].dataset.proj || "";
       ds.dataset.proj = proj;
       itens.forEach((el, n) => el.classList.toggle("is-on", n === k));
       botoes.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
       estados.forEach(el => el.classList.toggle("is-on", el.dataset.proj === proj));
+      if (sincroniza){
+        const grupo = porProjeto[k];
+        const q = pergunta || grupo[proxima[k] % grupo.length];
+        proxima[k] = (grupo.indexOf(q) + 1) % grupo.length;
+        perguntas.forEach(el => {
+          const on = el === q;
+          el.classList.toggle("is-current", on);
+          el.setAttribute("aria-hidden", String(!on));
+        });
+        demanda.setAttribute("aria-label", q.textContent);
+        demanda.dispatchEvent(new CustomEvent("arco:demanda"));
+      }
       if (elo){
         const mod = MODULOS[proj];
         if (mod) eloTag.textContent = mod;
@@ -137,8 +154,11 @@
     const para = () => { clearInterval(timer); timer = 0; };
     const roda = () => {
       para();
-      if (reduce || escolhido || sobre || document.hidden) return;
-      timer = setInterval(() => mostra((atual + 1) % itens.length), 3500);
+      if (reduce || escolhido || sobre || foco || document.hidden) return;
+      timer = setInterval(() => {
+        if (demanda?.getAttribute("aria-expanded") === "true") return;
+        mostra((atual + 1) % itens.length);
+      }, sincroniza ? 9000 : 3500);
     };
     botoes.forEach((b, n) => b.addEventListener("click", () => {
       escolhido = true; para(); mostra(n);
@@ -147,11 +167,28 @@
     }));
     /* a pausa vale para a linha inteira da frente: ler a área ou o elo não
        deixa a distinção trocar */
-    const alvo = linha || ds;
-    alvo.addEventListener("pointerenter", () => { sobre = true; para(); });
-    alvo.addEventListener("pointerleave", () => { sobre = false; roda(); });
-    alvo.addEventListener("focusin", () => { sobre = true; para(); });
-    alvo.addEventListener("focusout", () => { sobre = false; roda(); });
+    const alvo = sincroniza ? linha.closest(".hm-fr__beam") : (linha || ds);
+    alvo.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch") return;
+      sobre = true; para();
+    });
+    alvo.addEventListener("pointerleave", e => {
+      if (e.pointerType === "touch") return;
+      sobre = false; roda();
+    });
+    alvo.addEventListener("focusin", e => {
+      foco = e.target.matches(":focus-visible"); if (foco) para();
+    });
+    alvo.addEventListener("focusout", e => {
+      if (alvo.contains(e.relatedTarget)) return;
+      foco = false; roda();
+    });
+    if (sincroniza) demanda.addEventListener("arco:demanda-avanca", e => {
+      const i = perguntas.findIndex(q => q.classList.contains("is-current"));
+      const q = perguntas[(i + e.detail + perguntas.length) % perguntas.length];
+      const k = itens.findIndex(el => el.dataset.proj === q.dataset.proj);
+      if (k >= 0) mostra(k, q);
+    });
     document.addEventListener("visibilitychange", roda);
     ds.classList.add("is-alt");
     sel.hidden = false;
@@ -1103,8 +1140,18 @@
   document.body.append(flag);
   let owner = null, mode = "", x = 0, y = 0, turn = 0;
   const states = buttons.map(button => ({
-    button, items:[...button.querySelectorAll(".hm-demand__q")], index:0
+    button, items:[...button.querySelectorAll(".hm-demand__q")], index:0,
+    sincronizada: !!button.querySelector(".hm-demand__q[data-proj]")
   }));
+  states.forEach(s => {
+    if (!s.sincronizada) return;
+    const atualiza = () => {
+      s.index = Math.max(0,s.items.findIndex(q=>q.classList.contains("is-current")));
+      if(owner===s){flag.textContent=active(s).dataset.answer;position();}
+    };
+    s.button.addEventListener("arco:demanda",atualiza);
+    atualiza();
+  });
   function active(s){ return s.items[s.index]; }
   function close(){
     if(owner){
@@ -1140,6 +1187,10 @@
     position();
   }
   function next(s,step=1){
+    if(s.sincronizada){
+      s.button.dispatchEvent(new CustomEvent("arco:demanda-avanca",{detail:step}));
+      return;
+    }
     s.index=(s.index+step+s.items.length)%s.items.length;
     s.items.forEach((item,i)=>{
       item.classList.toggle("is-current",i===s.index);
@@ -1190,6 +1241,6 @@
   setInterval(()=>{
     if(reduced.matches || document.hidden || !buttons[0].getClientRects().length) return;
     const s=states[turn++%states.length];
-    if(owner!==s && !s.button.matches(":focus-visible"))next(s);
+    if(!s.sincronizada && owner!==s && !s.button.matches(":focus-visible"))next(s);
   },3000);
 })();

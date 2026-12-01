@@ -2132,3 +2132,18 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 }
 .hm-demand-flag[hidden]{ display:none!important; }
 @media (prefers-reduced-motion:reduce){ .hm-demand__q{ transition:none; } }
+
+/* Legal Engineering: pergunta e estado material entram juntos, sem a
+   defasagem de opacidade das antigas distinções isoladas. */
+.hm-fr__r--atrio .hm-st,
+.hm-fr__r--atrio .hm-st:not(.is-on),
+.hm-fr--v2 .hm-fr__r--atrio .hm-ds.is-alt .hm-d,
+.hm-fr--v2 .hm-fr__r--atrio .hm-ds.is-alt .hm-d.is-on{
+  transition:opacity .28s ease, visibility 0s;
+}
+@media (prefers-reduced-motion:reduce){
+  .hm-fr__r--atrio .hm-st,
+  .hm-fr__r--atrio .hm-st:not(.is-on),
+  .hm-fr--v2 .hm-fr__r--atrio .hm-ds.is-alt .hm-d,
+  .hm-fr--v2 .hm-fr__r--atrio .hm-ds.is-alt .hm-d.is-on{ transition:none; }
+}
