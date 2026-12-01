@@ -104,7 +104,11 @@
         try { playFrame.contentWindow?.postMessage({ type: "ARCO_VIEW_ACTIVE", active: false }, location.origin); } catch {}
       }
     }
-    views.forEach(v => v.dataset.active = String(v.dataset.view === view));
+    for (const section of views) {
+      const active = section.dataset.view === view;
+      section.dataset.active = String(active);
+      section.inert = !active;
+    }
     railLinks.forEach(l => l.setAttribute("aria-current", String(l.dataset.view === view)));
 
     const frame = document.querySelector('.view[data-active="true"] iframe');
