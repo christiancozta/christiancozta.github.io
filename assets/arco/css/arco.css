@@ -2466,3 +2466,40 @@ body{
   .rail__end .arco-lang [aria-current="page"]{ color:var(--paper); }
   .rail__end .arco-lang__sep{ color:var(--pp-58); }
 }
+
+/* Cordão do portfólio: competências visíveis, sistemas na legenda contextual.
+   Os módulos RATIO e TROIA continuam dentro do ATRIO, no segundo feixe.
+   Um filete separa as áreas de atuação das seções de comprovação. */
+.rail--competencias .rail__link--proof{
+  --tone:var(--paper); --tone-ink:var(--ink);
+}
+.rail--competencias .rail__nav > .rail__link--proof-first::before{
+  content:""; position:absolute; z-index:-2; top:50%;
+  right:calc(100% + var(--nav-gap) / 2); width:1px; height:1rem;
+  background:var(--hair-inv); transform:translate(50%,-50%);
+  pointer-events:none;
+}
+.rail.rail--competencias .rail__nav .rail__link:focus-visible{
+  color:var(--tone-ink, var(--ink));
+}
+.rail.rail--competencias .rail__nav .rail__link:focus-visible::after{ opacity:1; }
+
+@media (min-width:821px){
+  .rail.rail--competencias:has(.rail__nav > [data-proj="echo"]:is(:hover,:focus-visible)) .rail__kicker::before{ content:"ECHO"; }
+  .rail.rail--competencias:has(.rail__nav > [data-proj="atrio"]:is(:hover,:focus-visible)) .rail__kicker::before{ content:"ATRIO"; }
+  .rail.rail--competencias:has(.rail__nav > [data-proj="cerne"]:is(:hover,:focus-visible)) .rail__kicker::before{ content:"CERNE"; }
+}
+@media (min-width:821px) and (max-width:1100px){
+  .rail.rail--competencias{ --nav-gap:1.2rem; column-gap:1rem; }
+  .rail--competencias .rail__id{ gap:.65rem; }
+  .rail--competencias .rail__kicker{ padding-left:.65rem; }
+}
+@media (max-width:820px){
+  .rail.rail--competencias{ --nav-gap:clamp(.42rem,2vw,.9rem); --nav-project-gap:0px; gap:.55rem; }
+  .rail--competencias .rail__nav > :is([data-proj="atrio"],[data-proj="cerne"])::before{ display:none; }
+  .rail--competencias .rail__nav > .rail__link--proof-first::before{ height:.8rem; }
+}
+@media (max-width:359px){
+  .rail.rail--competencias{ --nav-gap:.35rem; gap:.4rem; padding-inline:max(.6rem,env(safe-area-inset-left,0px)) max(.6rem,env(safe-area-inset-right,0px)); }
+  .rail.rail--competencias .rail__link{ --nav-fs:.594rem; letter-spacing:.02em; padding-inline:1px; }
+}
