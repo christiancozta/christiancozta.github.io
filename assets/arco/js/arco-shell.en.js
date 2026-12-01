@@ -279,7 +279,7 @@
   const rail = document.querySelector(".rail");
   /* mede sempre; quem decide se usa é o CSS (só a media query do mobile lê) */
   const setRailH = () => document.documentElement.style.setProperty(
-    "--rail-h", rail.offsetHeight + "px");
+    "--rail-h", rail.getBoundingClientRect().height + "px");
   if ("ResizeObserver" in window) new ResizeObserver(setRailH).observe(rail);
   addEventListener("resize", setRailH);
   setRailH();

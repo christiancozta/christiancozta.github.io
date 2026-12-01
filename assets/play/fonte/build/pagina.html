@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Acesso só pelo ARCO (24/11/2026): a visita direta vai à âncora do ARCO; dentro do quadro do ARCO, a página segue. -->
+<script>(function(a,v){if(window.top!==window.self)return;var h=location.hash.slice(1);try{if(v&&h)sessionStorage.setItem('arco:alvo:'+v,h)}catch(e){}location.replace('arco.html#'+a)})('play','play');</script>
+<meta name="robots" content="noindex">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD0Q3Z4KQ9"></script>
 <script>
@@ -8,21 +11,24 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-GD0Q3Z4KQ9');
+  /* na home do ARCO (vitrine ou partitura inteira) a folha à vista não é visita */
+  if (!/[?&](vitrine|inteira|estante)\b/.test(location.search)) gtag('config', 'G-GD0Q3Z4KQ9');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PLAY | Playbook ECHO</title>
-<meta name="description" content="PLAY: Playbook da metodologia ECHO. Manuais, SOPs e instrumentos para gabinete judicial, apresentados como partitura de regência: cada material é uma pauta, e os compassos são a ordem de utilização.">
-<meta property="og:title" content="PLAY | Playbook ECHO">
+<title>ECHO | Playbook</title>
+<meta name="description" content="ECHO: o playbook da metodologia. Manuais, SOPs e instrumentos para gabinete judicial, apresentados como partitura de regência: cada material é uma pauta, e os compassos são a ordem de utilização.">
+<meta property="og:title" content="ECHO | Playbook">
 <meta property="og:description" content="Manuais, SOPs e instrumentos para gabinete judicial. Showcase do acervo instrumental da metodologia de operações jurídicas ECHO.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://christiancozta.github.io/play.html">
 <meta name="theme-color" content="#2C2C2C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Shantell+Sans:wght@300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/play/play.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Shantell+Sans:wght@300&display=swap" rel="stylesheet">
+<script>if(/[?&]partitura\b/.test(location.search))document.documentElement.classList.add('so-partitura');if(/[?&]empilha\b/.test(location.search))document.documentElement.classList.add('empilha');if(/[?&]vitrine\b/.test(location.search))document.documentElement.classList.add('vitrine')</script>
+<link rel="stylesheet" href="assets/arco/css/fonts.css?v=20261201-instrumentos" media="not all" id="eco-fontes">
+<link rel="stylesheet" href="assets/play/play.css?v=20261201-estante-autoral">
 <link rel="icon" href="assets/play/favicon.svg" type="image/svg+xml">
 </head>
 <body class="partitura">
@@ -39,26 +45,21 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
 <svg class="sr" aria-hidden="true" focusable="false"><filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -.62" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
 <div class="maco">
-  <a class="clipe" href="arco.html#echo" aria-label="Playbook ECHO: abrir a página-mãe">
-    <svg class="clipe-svg" viewBox="0 0 132 152" aria-hidden="true" focusable="false">
+  <a class="clipe" href="arco.html#echo" target="_top" aria-label="Playbook ECHO: abrir a página-mãe">
+    <!-- Grampo de grampeador: a coroa de aço deitada sobre a folha, no canto, e as duas marcas onde as pernas atravessam o papel. -->
+    <svg class="clipe-svg" viewBox="0 0 72 20" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="clipe-aco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E949B"/><stop offset=".22" stop-color="#E8EBEE"/><stop offset=".5" stop-color="#A3A9B0"/><stop offset=".78" stop-color="#EEF0F2"/><stop offset="1" stop-color="#868C93"/></linearGradient>
-        <linearGradient id="clipe-laca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3A"/><stop offset=".12" stop-color="#232323"/><stop offset=".55" stop-color="#2C2C2C"/><stop offset="1" stop-color="#0F0F0F"/></linearGradient>
-        <linearGradient id="clipe-brilho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="grampo-aco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F3F5"/><stop offset=".42" stop-color="#B4BAC1"/><stop offset="1" stop-color="#6F757C"/></linearGradient>
       </defs>
-      <path class="clipe-arame" d="M15 56C15 74 39 84 43 98C46 109 31 120 34 134C37 148 95 148 98 134C101 120 86 109 89 98C93 84 117 74 117 56"/>
-      <rect x="1" y="0" width="130" height="62" rx="3.5" fill="url(#clipe-laca)"/>
-      <rect x="6" y="2" width="120" height="3" rx="1.5" fill="url(#clipe-brilho)"/>
-      <rect x="1.5" y="0.5" width="129" height="61" rx="3" fill="none" stroke="#fff" stroke-opacity=".07"/>
-      <rect x="9" y="54" width="14" height="9" rx="3" fill="#2A2A2A"/><rect x="109" y="54" width="14" height="9" rx="3" fill="#2A2A2A"/>
-      <circle cx="15" cy="58.5" r="2.2" fill="url(#clipe-aco)"/><circle cx="117" cy="58.5" r="2.2" fill="url(#clipe-aco)"/>
+      <ellipse class="grampo-furo" cx="7.2" cy="10" rx="2.1" ry="2.6"/><ellipse class="grampo-furo" cx="64.8" cy="10" rx="2.1" ry="2.6"/>
+      <rect x="6.4" y="7.7" width="59.2" height="4.6" rx="2.3" fill="url(#grampo-aco)"/>
+      <rect x="9" y="8.3" width="54" height="1.1" rx=".55" fill="#fff" fill-opacity=".6"/>
     </svg>
-    <span class="clipe-t"><b>Playbook</b><b>ECHO</b></span>
   </a>
 
 <div class="a4">
   <div class="carimbos">
-    <button class="carimbo busca" type="button" id="searchbtn" aria-label="Buscar no PLAY (Ctrl K)" title="Buscar (Ctrl K)">
+    <button class="carimbo busca" type="button" id="searchbtn" aria-label="Buscar no playbook (Ctrl K)" title="Buscar (Ctrl K)">
       <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
         <defs><path id="carimbo-arco" d="M80 80m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs>
         <g filter="url(#tinta)">
@@ -72,21 +73,36 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
     </button>
   </div>
   <!-- Som: selo seco, em relevo no próprio papel, sob o prendedor. -->
-  <button class="selo so-b" type="button" id="b-som" aria-pressed="false" aria-label="Ouvir os compassos" title="Ouvir os compassos">
+  <button class="selo so-b" type="button" id="b-som" data-som="repouso" aria-pressed="false" aria-label="Ouvir os compassos" title="Ouvir os compassos">
     <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
       <defs><path id="selo-arco" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
-      <circle class="s-anel" cx="80" cy="80" r="75"/>
-      <circle class="s-fio" cx="80" cy="80" r="69.5"/>
-      <text class="s-txt"><textPath href="#selo-arco" textLength="355" lengthAdjust="spacing">OUVIR OS COMPASSOS · PLAY · ECHO ·</textPath></text>
-      <circle class="s-fio" cx="80" cy="80" r="46"/>
-      <g class="s-ic" transform="translate(47.5 47) scale(2.95)"><path d="M8.5 17.5V5.5l10-2.5v12"/><path d="M8.5 9l10-2.5"/><ellipse cx="6.2" cy="17.6" rx="2.6" ry="2" transform="rotate(-20 6.2 17.6)" fill="currentColor" stroke="none"/><ellipse cx="16.2" cy="15.1" rx="2.6" ry="2" transform="rotate(-20 16.2 15.1)" fill="currentColor" stroke="none"/></g>
+      <g class="s-disco">
+        <circle class="s-anel" cx="80" cy="80" r="75"/>
+        <circle class="s-fio" cx="80" cy="80" r="69.5"/>
+        <text class="s-txt"><textPath href="#selo-arco" textLength="355" lengthAdjust="spacing">OUVIR OS COMPASSOS · PLAY · ECHO ·</textPath></text>
+        <circle class="s-fio" cx="80" cy="80" r="46"/>
+      </g>
+      <g class="s-ic s-ic--play"><path d="M67 56 L108 80 L67 104 Z"/></g>
+      <g class="s-ic s-ic--pause"><path d="M65 57 V103 M94 57 V103" stroke-width="8"/></g>
+      <g class="s-ic s-ic--next"><path d="M55 60 L83 80 L55 100 Z M85 60 L113 80 L85 100 Z"/></g>
     </svg>
   </button>
 <div class="pag">
   <section class="rosto" aria-label="Folha de rosto">
-    <h1>PLAY</h1>
+    <h1>ECHO</h1>
     <p class="rosto-sub">Showcase do playbook da metodologia ECHO para operações jurídicas</p>
+    <!-- Vitrine: no lugar do subtítulo, a definição. -->
+    <div class="vit-def"><p class="vit-def-t"><span>Metodologia de operações jurídicas</span></p><p class="vit-def-x">voltada a ambientes de alto volume, sob prazos e consistência. Organiza o trabalho jurídico em fluxos, critérios e procedimentos comuns.</p></div>
   </section>
+
+  <!-- Vitrine (play.html?vitrine): os números do ECHO e o pé onde play-vitrine.js põe o Explorar. -->
+  <dl class="vit-nums" aria-label="O ECHO em números">
+    <div class="vit-n"><dt>Ementário</dt><dd><b><span class="vit-mk">2.758</span></b><span class="vit-l">assuntos catalogados</span></dd></div>
+    <div class="vit-n"><dt>Acervo triado</dt><dd><b><span class="vit-mk">1.192</span></b><span class="vit-l">processos triados</span></dd></div>
+    <div class="vit-n"><dt>Taxonomia</dt><dd><b><span class="vit-mk">90,2%</span></b><span class="vit-l">102 assuntos em 10 categorias</span></dd></div>
+    <div class="vit-n"><dt>Precedentes</dt><dd><b><span class="vit-mk">631</span></b><span class="vit-l">temas catalogados</span></dd></div>
+  </dl>
+  <div class="vit-pe" id="vit-pe"></div>
 
   <section class="sistema" id="sistema" tabindex="-1" aria-label="Partitura do acervo">
     <div class="coluna" id="coluna" aria-hidden="true"></div>
@@ -95,18 +111,11 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
       <div class="andamento" aria-hidden="true"></div>
       <div class="marcas" id="marcas"></div>
     </div>
-    <div id="naipes"></div>
+    <div class="naipes" id="naipes"></div>
   </section>
 
   <footer class="rodape">
     <p class="epigrafe">Harmonia é <mark>coordenação</mark> de diferenças.</p>
-    <a class="assina" href="arco.html">
-      <svg class="assina-marca" viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0,0 H120 V120 H0 Z M22,30 L60,60 L22,90 Z M98,30 L60,60 L98,90 Z"/></svg>
-      <span class="assina-txt">
-        <span class="assina-nome">Christian da Costa</span>
-        <span class="assina-tag">LAW <i aria-hidden="true">|</i> OPS <i aria-hidden="true">|</i> TECH <i aria-hidden="true">|</i> AI</span>
-      </span>
-    </a>
   </footer>
 </div>
 </div>
@@ -216,10 +225,10 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
 </div>
 
 <div class="overlay" id="sov" hidden>
-  <div class="sdlg" role="dialog" aria-modal="true" aria-label="Buscar no PLAY">
+  <div class="sdlg" role="dialog" aria-modal="true" aria-label="Buscar no playbook">
     <div class="qrow">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      <label class="sr" for="sq">Buscar</label><input id="sq" placeholder="Buscar em todo o PLAY" autocomplete="off">
+      <label class="sr" for="sq">Buscar</label><input id="sq" placeholder="Buscar em todo o playbook" autocomplete="off">
       <button class="kbd" id="sx" type="button">Esc</button>
     </div>
     <div class="frow2"><div class="segc" id="sf" role="group" aria-label="Filtrar resultados"></div><span class="small" id="ssyn"></span></div>
@@ -246,7 +255,12 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
 
 <div class="sr" id="anuncio" role="status" aria-live="polite"></div>
 
-<script src="assets/play/play-dados.js"></script>
-<script src="assets/play/play.js"></script>
+<script src="assets/play/play-dados.js?v=20261120-echo"></script>
+<div id="eco-virada" hidden>
+  <button type="button" class="eco-virada" data-eco-virar>Virar para o Montador →</button>
+  <button type="button" class="eco-virada" data-eco-voltar>← Voltar à Partitura</button>
+</div>
+<script src="assets/play/play.js?v=20261201-estante"></script>
+<script src="assets/play/play-vitrine.js?v=20261124-marca"></script>
 </body>
 </html>

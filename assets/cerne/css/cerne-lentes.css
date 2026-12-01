@@ -49,8 +49,13 @@
   font:500 .625rem/1.35 var(--f-micro,"Martian Mono",monospace);
 }
 .cl__inst{
-  position:relative; width:100%; max-width:860px; margin:0 auto;
-  aspect-ratio:3 / 2; container-type:inline-size;
+  /* A gravura de 1200 × 800 tem 760px de altura visível. */
+  --cl-h:calc(var(--instrument-anchor-h) * var(--cerne-optical-scale));
+  position:relative; width:min(100%, var(--cl-h) * 3 / 2); margin:0 auto;
+  height:var(--cl-h); aspect-ratio:3 / 2; container-type:inline-size;
+}
+@media (max-width:900px){
+  .cl__inst{ height:auto; }
 }
 .cl__corpo{
   position:absolute; inset:0; width:100%; height:100%; display:block;

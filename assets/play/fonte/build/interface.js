@@ -10,6 +10,7 @@ const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const BASE = location.href.split('#')[0];
 const AS = 'assets/play/';
+const ESTANTE = new URLSearchParams(location.search).has('estante') && window.parent !== window;
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
 const ICON = {
   volta: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 8 12l6 6"/></svg>',
@@ -124,7 +125,7 @@ BK.forEach((m) => { m.tipo = 'anexo'; });
 const MBY = {}; WH.concat(BK).forEach((m) => { MBY[m.id] = m; });
 const fmtKB = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : kb + ' KB');
 const nTxt = (n, s, p) => n.toLocaleString('pt-BR') + ' ' + (n === 1 ? s : p);
-const TITULO = 'PLAY | Playbook ECHO';
+const TITULO = 'ECHO | Playbook';
 
 /* Altura na pauta (clave de sol): 28 Mi4, 25.5 Fá4, 23 Sol4, 20.5 Lá4, 18 Si4, 15.5 Dó5, 13 Ré5, 10.5 Mi5.
    As Regras sustentam um pedal de Dó. I abre em Dó maior com os manuais: Notas Introdutórias (Mi4), que acolhe,
@@ -142,10 +143,18 @@ const MARCAS = [
   ['IV', 'Resultados', 'para de~fi~nir an~tes da mon~ta~gem da de~ci~são (“Tem~pla~tes”).'],
   ['V', 'Coda', 'para re~fi~nar e ade~quar a de~ci~são de acor~do com cri~té~rios de~fi~ni~dos.']
 ];
+/* ECHO, 20/11/2026: a partitura fica só com documentos do método.
+   Intro guarda o Roteiro de Entrevistas, ad lib.: o diagnóstico veio antes do método e
+   soa fora do compasso. Índice e Memória passam ao rosto; as ferramentas ficam no ECHO,
+   fora da partitura, abrindo pelos endereços próprios (#calendario, #fundamentos...).
+   Harmonia mantida: I e III em Dó maior, II em Lá menor (a Matriz de Papéis devolve o Lá:
+   a admissibilidade é o portão supervisionado), IV suspende (Fá, Sol, Dó: o Fá agora é da
+   Matriz de Competências) e a coda resolve em Dó, com o Controle de Produtividade no Mi
+   grave que abriu o sistema: a memória volta à entrada. Localizadores soa o Sol do Mapa
+   Temático, porque os dois classificam; Precedentes herda o Sol dos Fundamentos. */
 const NAIPES = [
   { n: 'Intro', chave: 'colchete', vozes: [
-    { id: 'indice', sub: 'Abertura', marca: 'ad lib.', pdf: 'pdf-indice' },
-    { id: 'memoria', sub: 'Registro', marca: 'ad lib.', pdf: 'pdf-memoria' }] },
+    { id: 'roteiro', sub: 'Diagnóstico', marca: 'ad lib.', pdf: 'roteiro' }] },
   { n: 'Coleção', chave: 'chaveta', vozes: [
     { id: 'vol-01', notas: [[1, 28]], pdf: 'vol-01' },
     { id: 'vol-02', notas: [[1, 23]], pdf: 'vol-02' },
@@ -154,16 +163,30 @@ const NAIPES = [
   { n: 'Governança', chave: 'colchete', vozes: [
     { id: 'regras', sub: 'SOP', notas: [[1, 15.5], [2, 15.5], [3, 15.5], [4, 15.5], [5, 15.5]], pdf: 'pdf-regras' },
     { id: 'criterios', sub: 'SOP', notas: [[5, 10.5]], pdf: 'pdf-criterios' }] },
-  { n: 'Ferramenta', chave: 'colchete', vozes: [
-    { id: 'calendario', nome: 'Calendário Jurídico', sub: nTxt(D.cal.length, 'dia', 'dias'), notas: [[2, 20.5]], ferr: true },
-    { id: 'fundamentos', nome: 'Fundamentos', sub: nTxt(N.fun, 'registro', 'registros'), notas: [[3, 23]], ferr: true },
-    { id: 'ementario', nome: 'Ementário', sub: nTxt(N.eme, 'assunto', 'assuntos'), notas: [[3, 10.5]], ferr: true },
-    { id: 'templates', nome: 'Templates', sub: nTxt(D.tpl.length, 'modelo', 'modelos'), notas: [[4, 25.5]], ferr: true }] }
+  { n: 'Consulta', chave: 'colchete', vozes: [
+    { id: 'localizadores', sub: 'Categorias', notas: [[1, 23]], pdf: 'localizadores' },
+    { id: 'precedentes', sub: '631 temas', notas: [[3, 23]], pdf: 'precedentes' }] },
+  { n: 'Gestão', chave: 'colchete', vozes: [
+    { id: 'papeis', sub: 'Matriz', notas: [[2, 20.5]], pdf: 'papeis' },
+    { id: 'competencias', sub: 'Matriz', notas: [[3, 10.5], [4, 25.5]], pdf: 'competencias' },
+    { id: 'controle', sub: 'Planilha', notas: [[5, 28]], pdf: 'controle' }] }
+];
+/* Fora da partitura, mas com endereço: o rosto aponta para Índice e Memória, e as
+   ferramentas, que permanecem no ECHO, abrem pelos links já publicados. */
+const FORA = [
+  { n: 'Intro', vozes: [
+    { id: 'indice', sub: 'Abertura', marca: 'ad lib.', pdf: 'pdf-indice' },
+    { id: 'memoria', sub: 'Registro', marca: 'ad lib.', pdf: 'pdf-memoria' }] },
+  { n: 'Ferramenta', vozes: [
+    { id: 'calendario', nome: 'Calendário Jurídico', sub: nTxt(D.cal.length, 'dia', 'dias'), notas: [], ferr: true },
+    { id: 'fundamentos', nome: 'Fundamentos', sub: nTxt(N.fun, 'registro', 'registros'), notas: [], ferr: true },
+    { id: 'ementario', nome: 'Ementário', sub: nTxt(N.eme, 'assunto', 'assuntos'), notas: [], ferr: true },
+    { id: 'templates', nome: 'Templates', sub: nTxt(D.tpl.length, 'modelo', 'modelos'), notas: [], ferr: true }] }
 ];
 /* Os três primeiros manuais abrem numa gaveta sob a própria pauta, com a página dupla. */
 const GAV = new Set(['vol-01', 'vol-02', 'vol-03']);
 const VOZ = {};
-NAIPES.forEach((g) => g.vozes.forEach((v) => {
+NAIPES.concat(FORA).forEach((g) => g.vozes.forEach((v) => {
   const m = MBY[v.id];
   if (!v.nome) v.nome = m.nome;
   if (!v.sub) v.sub = m.tipo === 'manual' ? 'vol. ' + m.curto : '';
@@ -178,19 +201,31 @@ function vozDesc(v) {
 }
 
 const SIS = $('#sistema');
-const COL = $('#coluna');
-const BAT = $('#batuta');
+const sistemas = [{ folha: SIS, inicio: 1, fim: ESTANTE ? 3 : 5 }];
+if (ESTANTE) {
+  const folha = SIS.cloneNode(true);
+  folha.removeAttribute('id');
+  folha.removeAttribute('tabindex');
+  $$('[id]', folha).forEach((el) => el.removeAttribute('id'));
+  SIS.after(folha);
+  sistemas.push({ folha, inicio: 4, fim: 5 });
+}
 const MQS = window.matchMedia('(max-width: 700px)');
 /* PDF: "ver" abre o leitor na própria página, em duas páginas; "baixar" baixa o arquivo. */
-const verBaixar = (m, nome, cls) => `<span class="${cls || 'pt'}"><button type="button" data-ver="${m.id}" aria-label="Ver ${esc(nome)} em PDF">ver</button><i aria-hidden="true">|</i><a href="${AS + m.arquivo}" download aria-label="Baixar ${esc(nome)} em PDF">baixar</a></span>`;
-function montaPartitura() {
-  $('#marcas').innerHTML = MARCAS.map(([r, t, x], i) => `<button type="button" data-m="${i + 1}"><span class="mt" lang="pt-BR"><span class="mh"><span class="ensaio">${r}</span><b>${t}</b></span><span class="mx">${esc(x).replace(/~/g, '\u00AD')}</span></span></button>`).join('');
-  $('#naipes').innerHTML = NAIPES.map((g) => `<div class="naipe"><div class="chave" aria-hidden="true"><span class="nome-n">${g.n}</span>${g.chave === 'colchete' ? '<span class="colchete"></span>' : '<svg viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M12 1 C3 4 9 30 2 50 C9 70 3 96 12 99" vector-effect="non-scaling-stroke"/></svg>'}</div>` +
-    g.vozes.map((v) => {
+const verBaixar = (m, nome, cls) => `<span class="${cls || 'pt'}"><button type="button" data-ver="${m.id}" aria-label="Ver ${esc(nome)} em PDF">ver</button><i aria-hidden="true">|</i><a href="${AS + (m.baixa || m.arquivo)}" download aria-label="Baixar ${esc(nome)} em ${m.formatoBaixa || 'PDF'}">baixar</a></span>`;
+function montaPartitura({ folha, inicio, fim }) {
+  $('.marcas', folha).innerHTML = MARCAS.slice(inicio - 1, fim).map(([r, t, x], i) => `<button type="button" data-m="${i + inicio}"><span class="mt" lang="pt-BR"><span class="mh"><span class="ensaio">${r}</span><b>${t}</b></span><span class="mx">${esc(x).replace(/~/g, '\u00AD')}</span></span></button>`).join('');
+  $('.naipes', folha).innerHTML = NAIPES.map((g) => {
+    const vozes = ESTANTE ? g.vozes.filter((v) =>
+      v.marca ? inicio === 1 : v.notas.some(([m]) => m >= inicio && m <= fim)) : g.vozes;
+    if (!vozes.length) return '';
+    return `<div class="naipe"><div class="chave" aria-hidden="true"><span class="nome-n">${g.n}</span>${g.chave === 'colchete' ? '<span class="colchete"></span>' : '<svg viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M12 1 C3 4 9 30 2 50 C9 70 3 96 12 99" vector-effect="non-scaling-stroke"/></svg>'}</div>` +
+    vozes.map((v) => {
       const p = v.pdf ? MBY[v.pdf] : null;
       const gav = GAV.has(v.id);
       return `<div class="linha voz" data-id="${v.id}"><span></span><a class="nm" href="#${v.id}"${gav ? ` aria-controls="gav-${v.id}" aria-expanded="false"` : ''} aria-label="${esc(v.nome)}, ${esc(g.n)}, ${vozDesc(v)}"><b>${esc(v.nome)}</b><small>${esc(v.sub)}</small></a><svg class="pauta-s" data-v="${v.id}" aria-hidden="true"></svg>${p ? verBaixar(p, v.nome) : '<span></span>'}</div>` + (gav ? gavetaHTML(MBY[v.id]) : '');
-    }).join('') + '</div>').join('');
+    }).join('') + '</div>';
+  }).join('');
 }
 
 /* Gaveta: desce sob a pauta e empurra o resto; a página dupla abre o leitor em tela inteira. */
@@ -222,7 +257,7 @@ function abreGaveta(id) {
   g.inert = false; g.classList.add('on'); gavAberta = id;
   const nm = $(`.voz[data-id="${id}"] .nm`); if (nm) nm.setAttribute('aria-expanded', 'true');
   marcaVoz(id);
-  document.title = MBY[id].nome + ' | PLAY';
+  document.title = MBY[id].nome + ' | ECHO';
   $('#anuncio').textContent = 'Aberto sob a pauta: ' + MBY[id].nome;
   setTimeout(() => {
     const r = g.getBoundingClientRect();
@@ -250,23 +285,25 @@ function alterna(id) {
 
 /* Cada pauta é um SVG do tamanho real da coluna: cinco linhas, barras de compasso,
    pausas onde o material não entra, notas onde entra, ligadura no Guia sustentado. */
-const sg = { x: 0, mw: 0 };
-function desenha() {
-  const svgs = $$('svg.pauta-s');
+function desenha() { sistemas.forEach(desenhaSistema); }
+function desenhaSistema(sistema) {
+  const { folha, inicio, fim } = sistema;
+  const total = fim - inicio + 1;
+  const svgs = $$('svg.pauta-s', folha);
   if (!svgs.length) return;
   const W = svgs[0].getBoundingClientRect().width; if (!W) return;
-  const mw = W / 5;
+  const mw = W / total;
   svgs.forEach((s) => {
     const v = VOZ[s.dataset.v]; let o = '';
-    for (let i = 0; i < 5; i++) o += `<rect class="fx" data-mf="${i + 1}" x="${i * mw}" y="3" width="${mw}" height="30"/>`;
+    for (let i = 0; i < total; i++) o += `<rect class="fx" data-mf="${i + inicio}" x="${i * mw}" y="3" width="${mw}" height="30"/>`;
     [8, 13, 18, 23, 28].forEach((y) => { o += `<line class="l" x1="0" x2="${W}" y1="${y}" y2="${y}"/>`; });
-    for (let i = 0; i < 5; i++) o += `<line class="bar" x1="${i * mw + 0.5}" x2="${i * mw + 0.5}" y1="8" y2="28"/>`;
-    o += `<line class="fim" x1="${W - 5}" x2="${W - 5}" y1="8" y2="28" stroke-width="1"/><line class="fim" x1="${W - 1.5}" x2="${W - 1.5}" y1="8" y2="28" stroke-width="3"/>`;
+    for (let i = 0; i < total; i++) o += `<line class="bar" x1="${i * mw + 0.5}" x2="${i * mw + 0.5}" y1="8" y2="28"/>`;
+    if (fim === MARCAS.length) o += `<line class="fim" x1="${W - 5}" x2="${W - 5}" y1="8" y2="28" stroke-width="1"/><line class="fim" x1="${W - 1.5}" x2="${W - 1.5}" y1="8" y2="28" stroke-width="3"/>`;
     if (v.marca) o += `<text x="${Math.min(mw * 0.5, 78)}" y="22.5" text-anchor="middle">${v.marca}</text>`;
     else {
       const tem = {}; v.notas.forEach((n) => { tem[n[0]] = n; });
-      for (let m = 1; m <= 5; m++) {
-        const cx = (m - 1) * mw + mw * 0.42; const n = tem[m];
+      for (let m = inicio; m <= fim; m++) {
+        const cx = (m - inicio) * mw + mw * 0.42; const n = tem[m];
         if (!n) { o += `<rect class="r" data-m="${m}" x="${cx - 5}" y="13" width="10" height="3.2"/>`; continue; }
         const y = n[1];
         if (n[2] === 'w') o += `<ellipse class="h" data-m="${m}" cx="${cx}" cy="${y}" rx="5.2" ry="3.3" transform="rotate(-18 ${cx} ${y})"/>`;
@@ -275,51 +312,65 @@ function desenha() {
           o += `<g data-m="${m}"><ellipse class="n" cx="${cx}" cy="${y}" rx="4.6" ry="3.2" transform="rotate(-22 ${cx} ${y})"/><line class="st" x1="${sx}" x2="${sx}" y1="${y}" y2="${sy}"/></g>`;
         }
       }
-      if (v.liga) {
-        const a = (v.liga[0] - 1) * mw + mw * 0.42; const b = (v.liga[1] - 1) * mw + mw * 0.42; const yy = tem[v.liga[0]][1];
+      if (v.liga && v.liga[0] >= inicio && v.liga[1] <= fim) {
+        const a = (v.liga[0] - inicio) * mw + mw * 0.42; const b = (v.liga[1] - inicio) * mw + mw * 0.42; const yy = tem[v.liga[0]][1];
         o += `<path class="tie" data-m="${v.liga[1]}" d="M${a + 6} ${yy + 5} Q${(a + b) / 2} ${yy + 13} ${b - 6} ${yy + 5}"/>`;
       }
     }
+    if (ESTANTE) s.setAttribute('preserveAspectRatio', 'none');
     s.setAttribute('viewBox', `0 0 ${W} 40`); s.innerHTML = o;
   });
-  sg.x = svgs[0].getBoundingClientRect().left - SIS.getBoundingClientRect().left; sg.mw = mw;
+  sistema.x = svgs[0].getBoundingClientRect().left - folha.getBoundingClientRect().left;
+  sistema.mw = mw;
 }
 
 /* Compasso em foco: a coluna acende, o resto esmaece e, com som, o compasso soa como acorde. */
 let mAtual = 0;
 function acende(m) {
-  $$('#marcas button').forEach((b) => b.classList.toggle('on', +b.dataset.m === m));
-  if (!m) { SIS.removeAttribute('data-m'); return; }
-  SIS.setAttribute('data-m', m);
-  COL.style.width = sg.mw + 'px'; COL.style.transform = `translateX(${sg.x + (m - 1) * sg.mw}px)`;
+  sistemas.forEach(({ folha, inicio, fim, x, mw }) => {
+    $$('.marcas button', folha).forEach((b) => b.classList.toggle('on', +b.dataset.m === m));
+    if (m < inicio || m > fim) { folha.removeAttribute('data-m'); return; }
+    folha.setAttribute('data-m', m);
+    const coluna = $('.coluna', folha);
+    coluna.style.width = mw + 'px';
+    coluna.style.transform = `translateX(${x + (m - inicio) * mw}px)`;
+  });
 }
 function marcaCompasso(m) {
   if (m === mAtual) return; mAtual = m;
   acende(m);
   if (m) acorde(m);
 }
-SIS.addEventListener('pointermove', (e) => {
-  if (MQS.matches || e.pointerType !== 'mouse') return;
-  if (e.target.closest('.gaveta')) { if (!regencia) marcaCompasso(0); SIS.classList.remove('foco-voz'); $$('.voz.quente', SIS).forEach((el) => el.classList.remove('quente')); return; }
-  /* Durante a regência, a coluna segue a música; o realce da voz sob o cursor continua. */
-  if (!regencia) {
-    const x = e.clientX - SIS.getBoundingClientRect().left - sg.x;
-    marcaCompasso(x < 0 || x > sg.mw * 5 ? 0 : Math.min(5, Math.floor(x / sg.mw) + 1));
+sistemas.forEach((sistema) => {
+  const { folha, inicio, fim } = sistema;
+  function realcaVoz(voz) {
+    folha.classList.toggle('foco-voz', !!voz);
+    $$('.voz', folha).forEach((el) => el.classList.toggle('quente', el === voz));
   }
-  const voz = e.target.closest('.voz');
-  SIS.classList.toggle('foco-voz', !!voz);
-  $$('.voz', SIS).forEach((el) => el.classList.toggle('quente', el === voz));
+  folha.addEventListener('pointermove', (e) => {
+    if ((!ESTANTE && MQS.matches) || e.pointerType !== 'mouse') return;
+    const gaveta = e.target.closest('.gaveta');
+    /* Na regência, a coluna segue a música e o cursor continua a realçar a voz. */
+    if (!regencia) {
+      const { x, mw } = sistema;
+      const pauta = e.target.closest('.pauta-s');
+      const pos = e.clientX - folha.getBoundingClientRect().left - x;
+      const m = Math.floor(pos / mw) + inicio;
+      if (!ESTANTE || pauta || gaveta) marcaCompasso(gaveta || m < inicio || m > fim ? 0 : m);
+    }
+    realcaVoz(gaveta ? null : e.target.closest('.voz'));
+  });
+  folha.addEventListener('pointerleave', () => { realcaVoz(null); if (!regencia) marcaCompasso(0); });
+  folha.addEventListener('click', (e) => {
+    const mb = e.target.closest('.marcas button'); if (mb) { mAtual = 0; marcaCompasso(+mb.dataset.m); return; }
+    if (e.target.closest('[data-fecha-gav]')) { saiGaveta(); return; }
+    const nm = e.target.closest('.voz .nm'); if (nm && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) { e.preventDefault(); alterna(nm.closest('.voz').dataset.id); return; }
+    if (e.target.closest('a, button')) return;
+    const voz = e.target.closest('.voz'); if (voz) alterna(voz.dataset.id);
+  });
+  $('.marcas', folha).addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b) marcaCompasso(+b.dataset.m); });
+  $('.marcas', folha).addEventListener('focusout', (e) => { if (!regencia && !e.relatedTarget?.closest?.('.marcas')) marcaCompasso(0); });
 });
-SIS.addEventListener('pointerleave', () => { SIS.classList.remove('foco-voz'); $$('.voz.quente', SIS).forEach((el) => el.classList.remove('quente')); if (!regencia) marcaCompasso(0); });
-SIS.addEventListener('click', (e) => {
-  const mb = e.target.closest('#marcas button'); if (mb) { mAtual = 0; marcaCompasso(+mb.dataset.m); return; }
-  if (e.target.closest('[data-fecha-gav]')) { saiGaveta(); return; }
-  const nm = e.target.closest('.voz .nm'); if (nm && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button)) { e.preventDefault(); alterna(nm.closest('.voz').dataset.id); return; }
-  if (e.target.closest('a, button')) return;
-  const voz = e.target.closest('.voz'); if (voz) alterna(voz.dataset.id);
-});
-$('#marcas').addEventListener('focusin', (e) => { const b = e.target.closest('button'); if (b) marcaCompasso(+b.dataset.m); });
-$('#marcas').addEventListener('focusout', (e) => { if (regencia) return; if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('#marcas')) marcaCompasso(0); });
 
 /* =====================================================================
    SOM
@@ -337,25 +388,34 @@ $('#marcas').addEventListener('focusout', (e) => { if (regencia) return; if (!e.
    convertidos em cifra na tonalidade da seção. */
 const MUSICAS = [
   /* refrão, Si bemol mixolídio */
-  { nome: 'Bargain', autor: 'The Who', bpm: 133, tempos: 4, fim: 'Bb', acordes: ['Gb', 'Ab', 'Eb', 'Eb(add9)', 'Bb', 'Bb11', 'Gb', 'Db', 'Ab', 'Eb', 'Bb11', 'Bb'] },
+  { nome: 'Bargain', autor: 'The Who', bpm: 133, tempos: 4, fim: 'Bb', trecho: ['Gb', 'Ab', 'Eb', 'Eb(add9)', 'Bb', 'Bb11', 'Bb'], acordes: ['Gb', 'Ab', 'Eb', 'Eb(add9)', 'Bb', 'Bb11', 'Gb', 'Db', 'Ab', 'Eb', 'Bb11', 'Bb'] },
   /* verso, Ré maior */
-  { nome: 'Dreaming', autor: 'Blondie', bpm: 162, tempos: 4, fim: 'D', acordes: ['D', 'G', 'D', 'G', 'D', 'A', 'Em', 'G', 'A', 'D', 'G', 'D', 'G'] },
+  { nome: 'Dreaming', autor: 'Blondie', bpm: 162, tempos: 4, fim: 'D', trecho: ['D', 'G', 'D', 'G', 'D', 'A', 'Em', 'G', 'D'], acordes: ['D', 'G', 'D', 'G', 'D', 'A', 'Em', 'G', 'A', 'D', 'G', 'D', 'G'] },
   /* refrão, Lá bemol maior */
-  { nome: 'Viva La Vida', autor: 'Coldplay', bpm: 138, tempos: 4, fim: 'Ab', acordes: ['Dbmaj7', 'Eb7sus4', 'Ab', 'Fm11', 'Dbmaj7', 'Eb7sus4', 'Ab', 'Fm11', 'Dbmaj7', 'Eb7(add11)', 'Ab/C', 'Fm11', 'Dbmaj7', 'Eb7', 'Abmaj9', 'Fm'] },
+  { nome: 'Viva La Vida', autor: 'Coldplay', bpm: 138, tempos: 4, fim: 'Ab', trecho: ['Dbmaj7', 'Eb7sus4', 'Ab', 'Fm11', 'Dbmaj7', 'Eb7sus4', 'Ab'], acordes: ['Dbmaj7', 'Eb7sus4', 'Ab', 'Fm11', 'Dbmaj7', 'Eb7sus4', 'Ab', 'Fm11', 'Dbmaj7', 'Eb7(add11)', 'Ab/C', 'Fm11', 'Dbmaj7', 'Eb7', 'Abmaj9', 'Fm'] },
   /* refrão (primeiro ciclo), Si bemol maior */
-  { nome: 'Life On Mars?', autor: 'David Bowie', bpm: 120, tempos: 4, fim: 'Bb', acordes: ['Bb', 'Eb', 'Gm7', 'Gbaug', 'F', 'Fm', 'E', 'Eb', 'Dm', 'Cm7', 'Ebmaj7/D', 'Ebmmaj7'] },
+  { nome: 'Life On Mars?', autor: 'David Bowie', bpm: 120, tempos: 4, fim: 'Bb', trecho: ['Bb', 'Eb', 'Gm7', 'Gbaug', 'F', 'Fm', 'Bb'], acordes: ['Bb', 'Eb', 'Gm7', 'Gbaug', 'F', 'Fm', 'E', 'Eb', 'Dm', 'Cm7', 'Ebmaj7/D', 'Ebmmaj7'] },
   /* refrão (ciclo e final), Fá maior */
-  { nome: 'Weekend Wars', autor: 'MGMT', bpm: 77, tempos: 4, fim: 'Dm', acordes: ['A/Db', 'Dm', 'C/E', 'F', 'A', 'Bb', 'Gm', 'Am', 'Bb', 'G7/B', 'C', 'C7/Bb', 'Am7', 'A7/Db'] },
+  { nome: 'Weekend Wars', autor: 'MGMT', bpm: 77, tempos: 4, fim: 'Dm', trecho: ['A/Db', 'Dm', 'C/E', 'F', 'Dm'], acordes: ['A/Db', 'Dm', 'C/E', 'F', 'A', 'Bb', 'Gm', 'Am', 'Bb', 'G7/B', 'C', 'C7/Bb', 'Am7', 'A7/Db'] },
   /* refrão, Si maior */
-  { nome: 'Blue Ridge Mountains', autor: 'Fleet Foxes', bpm: 98, tempos: 4, fim: 'B6', acordes: ['E', 'F#', 'E', 'B', 'E6', 'F#', 'E6', 'B6'] },
+  { nome: 'Blue Ridge Mountains', autor: 'Fleet Foxes', bpm: 98, tempos: 4, fim: 'B6', trecho: ['E', 'F#', 'E', 'B', 'E6', 'B6'], acordes: ['E', 'F#', 'E', 'B', 'E6', 'F#', 'E6', 'B6'] },
   /* refrão, Dó sustenido menor */
-  { nome: 'Cloudbusting', autor: 'Kate Bush', bpm: 113, tempos: 4, fim: 'C#m7', acordes: ['C#m7', 'B', 'A(add9)', 'B', 'C#m7', 'B(add9)', 'A(add9)', 'B', 'C#m7', 'B', 'F#m(add9)/A', 'A(add9)', 'B'] },
+  { nome: 'Cloudbusting', autor: 'Kate Bush', bpm: 113, tempos: 4, fim: 'C#m7', trecho: ['C#m7', 'B', 'A(add9)', 'B', 'C#m7', 'C#m7'], acordes: ['C#m7', 'B', 'A(add9)', 'B', 'C#m7', 'B(add9)', 'A(add9)', 'B', 'C#m7', 'B', 'F#m(add9)/A', 'A(add9)', 'B'] },
   /* verso e refrão, Dó sustenido menor, em 6 */
-  { nome: 'Nude', autor: 'Radiohead', bpm: 128, tempos: 6, fim: 'C#m7', acordes: ['A(add9)', 'C#m7', 'A(add9)', 'Emaj7/G#', 'G#m7', 'A(add9)', 'G#m7', 'A(add9)', 'C#m7', 'A(add9)'] },
+  { nome: 'Nude', autor: 'Radiohead', bpm: 128, tempos: 6, fim: 'C#m7', trecho: ['A(add9)', 'C#m7', 'A(add9)', 'Emaj7/G#', 'C#m7'], acordes: ['A(add9)', 'C#m7', 'A(add9)', 'Emaj7/G#', 'G#m7', 'A(add9)', 'G#m7', 'A(add9)', 'C#m7', 'A(add9)'] },
   /* refrão, Sol maior (repousa no vi) */
-  { nome: 'Your Protector', autor: 'Fleet Foxes', bpm: 100, tempos: 4, fim: 'Em', acordes: ['C', 'G', 'D', 'Em', 'A', 'G', 'D', 'Em'] }
+  { nome: 'Your Protector', autor: 'Fleet Foxes', bpm: 100, tempos: 4, fim: 'Em', trecho: ['C', 'G', 'D', 'Em', 'A', 'G'], acordes: ['C', 'G', 'D', 'Em', 'A', 'G', 'D', 'Em'] }
 ];
 let musica = Math.floor(Math.random() * MUSICAS.length);
+
+/* Cada assinatura ocupa no máximo duas passagens pelas cinco colunas e 15 segundos.
+   Os trechos são escolhidos individualmente para terminar num repouso harmônico.
+   A margem final reserva espaço para a cauda e a ambiência; não se corta um acorde. */
+const MAX_COMPASSOS = 10;
+const MAX_SEGUNDOS = 15;
+const SUSTENTO_FINAL = 1.35;
+const SOLTURA_FINAL = 0.35;
+const MARGEM_AMBIENCIA = 0.65;
 
 /* Cifra → alturas. Qualidades por ordem de comprimento, para "m7b5" não ser lido como "m". */
 const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -414,16 +474,33 @@ function grave(c) {
 }
 /* A música em compassos já vozeados: [{grave, alto}], com o repouso no fim. */
 function compassos(mu) {
-  const cs = mu.acordes.slice();
-  const fim = mu.fim || mu.acordes[0];
-  if (cs[cs.length - 1] !== fim) cs.push(fim);
+  const cs = (mu.trecho || mu.acordes).slice(0, MAX_COMPASSOS);
+  const B = barraDe(mu);
+  while (cs.length > 1 && (cs.length - 1) * B + SUSTENTO_FINAL + SOLTURA_FINAL + MARGEM_AMBIENCIA > MAX_SEGUNDOS) cs.pop();
   let antes = null;
-  return cs.map((s) => { const c = cifra(s); const alto = vozes(c, antes); antes = alto; return { grave: grave(c), alto }; });
+  return cs.map((s) => {
+    const c = cifra(s);
+    const alto = vozes(c, antes);
+    antes = alto;
+    return { grave: grave(c), alto };
+  });
 }
 const barraDe = (mu) => Math.min(3, Math.max(1.3, ((mu.tempos || 4) * 60) / (mu.bpm || 120)));
 
 const SELO = $('#b-som');
 let actx = null; let saida = null; let eco = null; let onda = null; let somOn = false; let regencia = null;
+let estadoSom = 'repouso'; // repouso → tocando → pausa → fim
+let pedidoSom = 0;
+function mostraSelo(estado) {
+  estadoSom = estado;
+  somOn = estado === 'tocando';
+  const nomes = { repouso: 'Ouvir os compassos', tocando: 'Pausar os compassos', pausa: 'Retomar os compassos', fim: 'Ouvir a próxima música' };
+  SELO.dataset.som = estado;
+  SELO.setAttribute('aria-pressed', String(estado === 'tocando'));
+  SELO.setAttribute('aria-label', nomes[estado]);
+  SELO.title = nomes[estado];
+}
+mostraSelo('repouso');
 const soando = new Set();
 const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
 function ligaSom() {
@@ -484,8 +561,8 @@ function solta(tau) {
 const ROLA = 0.022;   /* arpejo do ataque: breve, para o acorde cair junto com o tempo */
 const CAUDA = 0.14;   /* soltura entre acordes na regência */
 function soaCompasso(cp, t, B, rege, fermata, tempos) {
-  const d = rege ? (fermata ? B * 2.6 : B - 0.03) : 1.3;
-  const c = rege && !fermata ? CAUDA : 1.1;
+  const d = rege ? (fermata ? SUSTENTO_FINAL : B - 0.03) : 1.3;
+  const c = rege ? (fermata ? SOLTURA_FINAL : CAUDA) : 1.1;
   cp.grave.forEach((n, i) => nota(n, t + i * 0.008, d, i ? 0.1 : 0.15, c));
   const a = cp.alto;
   a.forEach((n, i) => nota(n, t + 0.012 + i * ROLA, d - 0.012 - i * ROLA, i === a.length - 1 ? 0.12 : 0.08, c));
@@ -509,84 +586,123 @@ function acorde(m) {
   clearTimeout(retomada); retomada = setTimeout(() => { if (somOn && !regencia && !document.hidden) rege(); }, 2600);
 }
 let retomada = 0;
-/* Regência: a música inteira em tempo e, enquanto o som estiver ligado, de novo 2s depois do fim (fermata
-   incluída), com a batuta. O que se vê segue o que se ouve: um laço de quadros lê o relógio do áudio,
-   descontada a latência de saída (em fones sem fio passa de 0,15s), e no instante em que o acorde soa
-   acende o compasso, pulsa o selo e lança a batuta; os cinco compassos da partitura recomeçam em I
-   quando a música é mais longa. */
-const PAUSA = 2;
+/* Regência da miniatura: até dez compassos, até quinze segundos, sem loop.
+   A Web Audio API é suspensa para uma pausa verdadeira: a retomada preserva
+   o ponto exato, inclusive o acorde e a batuta. Ao final, o selo oferece a próxima. */
 function rege() {
-  if (!somOn) return;
+  if (!somOn || !actx || actx.state !== 'running') return;
   clearTimeout(retomada);
   paraRegencia(); solta(0.05);
   const mu = MUSICAS[musica];
   regencia = { mu, cs: compassos(mu), B: barraDe(mu), raf: 0, k: -1 };
-  ciclo(actx.currentTime + 0.15);
+  const r = regencia, t0 = actx.currentTime + 0.15;
+  r.cs.forEach((cp, k) => soaCompasso(cp, t0 + k * r.B, r.B, true, k === r.cs.length - 1, mu.tempos));
+  r.t0 = t0;
+  r.fim = t0 + (r.cs.length - 1) * r.B + SUSTENTO_FINAL + SOLTURA_FINAL;
   SELO.classList.add('toca');
-  regencia.raf = requestAnimationFrame(acompanha);
-}
-function ciclo(t0) {
-  const r = regencia; const n = r.cs.length;
-  r.cs.forEach((cp, k) => soaCompasso(cp, t0 + k * r.B, r.B, true, k === n - 1, r.mu.tempos));
-  r.t0 = t0; r.k = -1;
-  r.fim = t0 + (n - 1) * r.B + r.B * 2.6;
-  r.proximo = r.fim + PAUSA;
+  r.raf = requestAnimationFrame(acompanha);
 }
 function acompanha() {
-  const r = regencia; if (!r) return;
+  const r = regencia;
+  if (!r || estadoSom !== 'tocando') return;
   const ouvido = actx.currentTime - (actx.outputLatency || actx.baseLatency || 0);
-  const n = r.cs.length;
+  if (ouvido >= r.fim) {
+    paraRegencia();
+    mostraSelo('fim');
+    return;
+  }
   const k = Math.floor((ouvido - r.t0) / r.B);
-  if (ouvido >= r.t0 && k < n && k !== r.k) {
+  if (ouvido >= r.t0 && k >= 0 && k < r.cs.length && k !== r.k) {
     r.k = k; const col = (k % 5) + 1; mAtual = col; acende(col); pulsa();
-    if (k % 5 === 0) gesto(r.B * Math.min(5, n - k), true, Math.min(5, n - k));
-  } else if (ouvido >= r.fim && r.k !== n) { r.k = n; mAtual = 0; acende(0); }
-  if (actx.currentTime >= r.proximo - 0.25) ciclo(r.proximo);
+    if (k % 5 === 0) gesto(r.B * Math.min(5, r.cs.length - k), true, Math.min(5, r.cs.length - k));
+  }
   r.raf = requestAnimationFrame(acompanha);
 }
 function pulsa() { SELO.classList.remove('bate'); void SELO.offsetWidth; SELO.classList.add('bate'); }
-/* manter: quem interrompe já acendeu o seu compasso; não apagar. */
 function paraRegencia(manter) {
   if (!regencia) return;
   cancelAnimationFrame(regencia.raf); regencia = null;
-  SELO.classList.remove('toca');
-  BAT.classList.remove('vai', 'rege');
+  SELO.classList.remove('toca', 'bate');
+  sistemas.forEach(({ folha }) => $('.batuta', folha).classList.remove('vai', 'rege'));
   if (!manter) { mAtual = 0; acende(0); }
 }
 function desligaSom() {
-  somOn = false; $('#b-som').setAttribute('aria-pressed', 'false');
-  clearTimeout(retomada); paraRegencia(); solta(0.12);
+  pedidoSom++;
+  mostraSelo('repouso');
+  clearTimeout(retomada);
+  paraRegencia();
+  solta(0.12);
 }
-$('#b-som').addEventListener('click', (e) => {
-  if (somOn) { desligaSom(); return; }
-  if (!ligaSom()) return;
-  somOn = true; e.currentTarget.setAttribute('aria-pressed', 'true');
-  if (actx.state === 'running') rege();
-  else actx.resume().then(rege, () => { desligaSom(); toast('O navegador não liberou o som.'); });
+function pausaSom() {
+  if (estadoSom !== 'tocando') return;
+  pedidoSom++;
+  clearTimeout(retomada);
+  if (regencia) { cancelAnimationFrame(regencia.raf); regencia.raf = 0; }
+  mostraSelo('pausa');
+  SELO.classList.remove('toca', 'bate');
+  if (actx && actx.state === 'running') actx.suspend().catch(() => {});
+}
+function retomaSom() {
+  if (estadoSom !== 'pausa' || !actx) return;
+  const pedido = ++pedidoSom;
+  actx.resume().then(() => {
+    if (pedido !== pedidoSom || estadoSom !== 'pausa' || document.hidden) return;
+    mostraSelo('tocando');
+    if (regencia) { SELO.classList.add('toca'); regencia.raf = requestAnimationFrame(acompanha); }
+    else rege(); // se uma prévia manual havia interrompido o andamento
+  }, () => { desligaSom(); toast('O navegador não liberou o som.'); });
+}
+function iniciaSom() {
+  if (!ligaSom()) { toast('Áudio indisponível neste navegador.'); return; }
+  const pedido = ++pedidoSom;
+  const inicia = () => {
+    if (pedido !== pedidoSom || document.hidden) return;
+    mostraSelo('tocando');
+    rege();
+  };
+  if (actx.state === 'running') inicia();
+  else actx.resume().then(inicia, () => { desligaSom(); toast('O navegador não liberou o som.'); });
+}
+SELO.addEventListener('click', () => {
+  if (estadoSom === 'tocando') { pausaSom(); return; }
+  if (estadoSom === 'pausa') { retomaSom(); return; }
+  if (estadoSom === 'fim') musica = (musica + 1) % MUSICAS.length;
+  iniciaSom();
 });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { clearTimeout(retomada); paraRegencia(); solta(0.05); } else if (somOn && actx && !regencia) rege();
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausaSom(); });
+/* O shell do ARCO oculta o iframe ao mudar de módulo sem disparar visibilitychange. */
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.source !== window.parent) return;
+  if (e.data?.type === 'ARCO_VIEW_ACTIVE' && e.data.active === false) pausaSom();
 });
 
-/* A dobra da folha, no alto à direita, troca a música. Sem marca nem rótulo visível. */
+/* A dobra da folha continua sendo um segredo: alterna o repertório sem UI adicional. */
 const dobra = document.createElement('button');
 dobra.type = 'button'; dobra.className = 'dobra'; dobra.tabIndex = -1; dobra.setAttribute('aria-label', 'Trocar a música');
 $('.a4').appendChild(dobra);
 dobra.addEventListener('click', () => {
-  if (MUSICAS.length < 2) { toast('Só há uma música.'); return; }
   musica = (musica + 1) % MUSICAS.length;
   const mu = MUSICAS[musica];
   toast('Música: ' + mu.nome + (mu.autor ? ', ' + mu.autor : ''));
-  if (somOn) rege();
+  if (estadoSom !== 'repouso') iniciaSom();
 });
 
 /* A batuta: um gesto da primeira à última barra. Abre a página, volta de tempos em tempos enquanto a
    partitura está à vista e ninguém a percorre, e rege em tempo quando o som toca. */
 function gesto(dur, emTempo, ate) {
-  if (RM.matches || MQS.matches || !sg.mw) return;
-  BAT.style.setProperty('--a', sg.x + 'px'); BAT.style.setProperty('--b', (sg.x + sg.mw * (ate || 5)) + 'px');
-  BAT.style.setProperty('--dur', (dur || 3.4) + 's');
-  BAT.classList.remove('vai', 'rege'); void BAT.offsetWidth; BAT.classList.add(emTempo ? 'rege' : 'vai');
+  if (RM.matches || (!ESTANTE && MQS.matches)) return;
+  const total = ate || MARCAS.length;
+  const tempo = (dur || 3.4) / total;
+  sistemas.forEach(({ folha, inicio, fim, x, mw }) => {
+    const n = Math.min(fim, total) - inicio + 1;
+    if (!mw || n < 1) return;
+    const batuta = $('.batuta', folha);
+    batuta.style.setProperty('--a', x + 'px');
+    batuta.style.setProperty('--b', (x + mw * n) + 'px');
+    batuta.style.setProperty('--dur', tempo * n + 's');
+    batuta.style.animationDelay = tempo * (inicio - 1) + 's';
+    batuta.classList.remove('vai', 'rege'); void batuta.offsetWidth; batuta.classList.add(emTempo ? 'rege' : 'vai');
+  });
 }
 /* À vista: ao menos 35% da tela (ou do próprio sistema, se for menor) ocupados pela partitura. */
 let sisVisivel = true;
@@ -702,7 +818,7 @@ function situa(key) {
   ROT.textContent = rotulo(key);
   marcaVoz(vozDe(key));
   const t = tituloFolha(key);
-  document.title = t ? t + ' | PLAY' : TITULO;
+  document.title = t ? t + ' | ECHO' : TITULO;
   $('#anuncio').textContent = 'Aberto sobre a partitura: ' + t;
 }
 function mostraFerr(id) {
@@ -764,19 +880,19 @@ function docSheet(k, m) {
 }
 
 function fichaHTML(m) {
-  const url = AS + m.arquivo; const arq = m.arquivo.split('/').pop();
+  const url = AS + (m.baixa || m.arquivo); const arq = (m.baixa || m.arquivo).split('/').pop();
   let rel = '';
   if (m.le) rel = `<p class="fpdf-rel">Versão diagramada do documento que se lê na tela: <a href="#${m.le}">${esc(MBY[m.le].nome)}</a>.</p>`;
   else if (m.ferramenta === 'templates') rel = '<p class="fpdf-rel">Os seis modelos também se montam no <a href="#templates">montador de Templates</a>, em tela inteira.</p>';
   return `<div class="fpdf">
-    <button type="button" class="fpdf-capa" data-ver="${m.id}" aria-label="Ver o PDF ${esc(m.nome)}"><img src="${AS + m.capa}" width="560" height="793" alt="Primeira página do PDF ${esc(m.nome)}" decoding="async"></button>
+    <button type="button" class="fpdf-capa" data-ver="${m.id}" aria-label="Ver o PDF ${esc(m.nome)}"><img src="${AS + m.capa}" width="560" height="${m.paisagem ? 396 : 793}"${m.paisagem ? ' style="aspect-ratio:auto"' : ''} alt="Primeira página do PDF ${esc(m.nome)}" decoding="async"></button>
     <div class="fpdf-txt">
       <h1 class="ft">${esc(m.nome)}</h1>
       ${m.tipo === 'manual' ? `<p class="fpdf-sub"><strong>${m.volume}</strong> | ${esc(m.sub)}</p>` : `<p class="fpdf-lead">${esc(m.lead)}</p>`}
       <div class="pauta" aria-hidden="true"></div>
       <div class="deft narrow">
-        <div class="row"><div class="dt">Natureza</div><div class="dd">${m.tipo === 'manual' ? 'Manual da coleção da Turma Recursal do TJPR' : 'Anexo do Playbook, camada ' + esc(m.camada)}</div></div>
-        <div class="row"><div class="dt">Formato</div><div class="dd">PDF, ${fmtKB(m.kb)}</div></div>
+        <div class="row"><div class="dt">Natureza</div><div class="dd">${m.tipo === 'manual' ? 'Manual da coleção da Turma Recursal do TJPR' : m.acervo ? 'Documento do acervo ECHO, naipe ' + esc(m.camada) : 'Anexo do Playbook, camada ' + esc(m.camada)}</div></div>
+        <div class="row"><div class="dt">Formato</div><div class="dd">${m.baixa ? m.formatoBaixa + ', ' + fmtKB(m.kbBaixa) + ' (prévia em PDF)' : 'PDF, ' + fmtKB(m.kb)}</div></div>
         <div class="row"><div class="dt">Arquivo</div><div class="dd">${esc(arq)}</div></div>
       </div>
       <div class="acoes"><button type="button" class="btn pri" data-ver="${m.id}">Abrir o PDF</button><a class="btn ghost" href="${url}" download>Baixar${ICON.baixa}</a></div>
@@ -838,7 +954,10 @@ function abreCamada(sub) {
     camVolta = document.activeElement;
     CAM.hidden = false; document.body.classList.add('com-camada');
     if (!inited.tpl) { inited.tpl = true; initTpl(); }
-    setTimeout(() => $('#camada-x').focus(), 40);
+    if (ESTANTE) {
+      if (document.hasFocus()) $('#camada-t').focus({ preventScroll: true });
+      window.dispatchEvent(new Event('play:estante'));
+    } else setTimeout(() => $('#camada-x').focus(), 40);
   }
   tplSub(sub);
 }
@@ -846,7 +965,8 @@ function fechaCamada(semHistorico) {
   if (CAM.hidden) return;
   CAM.hidden = true; document.body.classList.remove('com-camada');
   if (!semHistorico && location.hash.startsWith('#templates')) history.replaceState(null, '', ultimaFolha ? '#' + ultimaFolha : location.pathname + location.search);
-  if (camVolta && camVolta.focus && document.contains(camVolta)) camVolta.focus();
+  if (camVolta && camVolta.focus && document.contains(camVolta)) camVolta.focus({ preventScroll: ESTANTE });
+  if (ESTANTE) window.dispatchEvent(new Event('play:estante'));
 }
 function tplSub(sub) {
   if (!sub) return;
@@ -856,7 +976,7 @@ function tplSub(sub) {
 }
 $('#camada-x').addEventListener('click', () => fechaCamada());
 CAM.addEventListener('keydown', (e) => {
-  if (e.key !== 'Tab') return;
+  if (ESTANTE || e.key !== 'Tab') return;
   const f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', CAM).filter((el) => !el.disabled && el.offsetParent !== null);
   if (!f.length) return;
   if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -930,7 +1050,7 @@ async function abreLeitor(m) {
   if (LEI.hidden) lei.volta = document.activeElement;
   const url = AS + m.arquivo;
   $('#leitor-t').textContent = m.nome;
-  const bx = $('#leitor-baixa'); bx.href = url; bx.setAttribute('download', m.arquivo.split('/').pop());
+  const bx = $('#leitor-baixa'); bx.href = AS + (m.baixa || m.arquivo); bx.setAttribute('download', (m.baixa || m.arquivo).split('/').pop());
   $('#leitor-n').textContent = '…'; $('#leitor-st').textContent = 'Carregando o PDF';
   $('#leitor-ant').disabled = true; $('#leitor-prox').disabled = true;
   if (lei.url !== url) PGS.forEach((cv) => { cv.hidden = true; });
@@ -1011,7 +1131,7 @@ function lazyDocs(scope) { $$('[data-doc]', scope).forEach((el) => { if (el.tagN
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const parts = h.split('/'); const v = parts[0]; const sub = parts.slice(1).join('/') || null;
-  if (v === 'templates') { fechaGaveta(); abreCamada(sub); return; }
+  if (v === 'templates') { fechaGaveta(); if (ESTANTE) fechaParte(); abreCamada(sub); return; }
   fechaCamada(true);
   ultimaFolha = h;
   if (GAV.has(v)) { fechaParte(); abreGaveta(v); return; }
@@ -1661,7 +1781,7 @@ function runSearch() {
   $('#sf').innerHTML = [['all', 'Tudo', total]].concat(keys.map((k) => [k, k, out[k].length])).map(([k, l, n]) => `<button type="button" data-f="${k}" aria-pressed="${sfilter === k}">${l}${P.terms.length ? ' ' + n : ''}</button>`).join('');
   $('#ssyn').innerHTML = P.syn.length ? 'Também: ' + P.syn.slice(0, 4).map((s) => `<strong style="color: var(--ink);">${esc(s)}</strong>`).join(', ') : '';
   const L = $('#sl');
-  if (!P.terms.length) { L.innerHTML = `<div style="padding: 18px 0; display: flex; flex-direction: column; gap: 10px;"><p class="small">Busque em todo o PLAY: seções dos documentos, ${N.fun} fundamentos, ${N.eme.toLocaleString('pt-BR')} registros do Ementário e os ${D.tpl.length} modelos.</p><div style="display: flex; flex-wrap: wrap; gap: 6px;">` + ['gratuidade', 'negativação', 'dialeticidade', 'ementa resultado', 'tempestividade', 'RI-CONJUNTO', '6226'].map((s) => `<button type="button" class="chip" data-try="${s}">${s}</button>`).join('') + '</div></div>'; return; }
+  if (!P.terms.length) { L.innerHTML = `<div style="padding: 18px 0; display: flex; flex-direction: column; gap: 10px;"><p class="small">Busque em todo o playbook: seções dos documentos, ${N.fun} fundamentos, ${N.eme.toLocaleString('pt-BR')} registros do Ementário e os ${D.tpl.length} modelos.</p><div style="display: flex; flex-wrap: wrap; gap: 6px;">` + ['gratuidade', 'negativação', 'dialeticidade', 'ementa resultado', 'tempestividade', 'RI-CONJUNTO', '6226'].map((s) => `<button type="button" class="chip" data-try="${s}">${s}</button>`).join('') + '</div></div>'; return; }
   const aviso = faltam ? '<p class="small sespera" role="status">Consultando também Fundamentos e Ementário</p>' : '';
   if (!total) { L.innerHTML = aviso || '<p class="small" style="padding: 18px 0;">Nenhum resultado. Tente um termo mais geral.</p>'; return; }
   L.innerHTML = aviso + keys.filter((k) => (sfilter === 'all' || sfilter === k) && out[k].length).map((k) => `<div class="sgrp"><span class="lbl">${k}</span><span class="small">${out[k].length}</span></div>` + out[k].slice(0, sfilter === 'all' ? (k === 'Ementário' ? 6 : 5) : 60).map((r) => r.html).join('')).join('');
@@ -1691,21 +1811,75 @@ document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if ($('#sov').hidden) openSearch(); else closeSearch(); return; }
   if (e.key === 'Escape') {
     if (!$('#sov').hidden) { closeSearch(); return; }
-    if (!CAM.hidden) { fechaCamada(); return; }
+    if (!CAM.hidden) { if (ESTANTE) e.preventDefault(); fechaCamada(); return; }
     if (PARTE.classList.contains('on')) { sai(); return; }
     if (gavAberta) { saiGaveta(); return; }
   }
   if (e.key === '/' && $('#sov').hidden && CAM.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
 });
 
+/* O ARCO usa os mesmos componentes do PLAY, distribuídos pelas duas folhas. */
+function montaEstante() {
+  $('#eco-fontes').media = 'all';
+  document.documentElement.classList.add('echo-embutido');
+  const virada = $('#eco-virada');
+  const avancar = $('[data-eco-virar]', virada);
+  const voltar = $('[data-eco-voltar]', virada);
+
+  function folha() {
+    const pagina = document.createElement('div');
+    pagina.className = 'echo-folha';
+    const leitura = document.createElement('div');
+    leitura.className = 'echo-leitura';
+    pagina.append(leitura);
+    return { pagina, leitura };
+  }
+  const partitura = $('.pag');
+  const esquerda = folha();
+  const direita = folha();
+  const comandos = document.createElement('div');
+  comandos.className = 'echo-comandos';
+  comandos.append($('#b-som'), $('.carimbos'));
+  esquerda.leitura.append($('.rosto'), SIS);
+  direita.leitura.append(comandos, sistemas[1].folha, $('.rodape'));
+  direita.pagina.append(avancar);
+  partitura.classList.add('echo-abertura');
+  partitura.replaceChildren(esquerda.pagina, direita.pagina);
+
+  const modelos = folha();
+  const minuta = folha();
+  const titulo = $('#camada-t');
+  const opcoes = $('.side');
+  const acoes = document.createElement('div');
+  acoes.className = 'status-a';
+  acoes.append($('#t-ghost'), $('#t-clear'));
+  opcoes.firstElementChild.after(acoes);
+  $('#t-status').setAttribute('aria-live', 'polite');
+  titulo.tabIndex = -1;
+  modelos.leitura.append(titulo, $('#t-tabs'), opcoes);
+  minuta.leitura.classList.add('camada-c');
+  minuta.leitura.append($('#t-m'), $('#t-a'), $('#t-t'));
+  minuta.pagina.append(voltar);
+  CAM.classList.add('echo-abertura');
+  CAM.removeAttribute('aria-modal');
+  CAM.setAttribute('role', 'region');
+  CAM.replaceChildren(modelos.pagina, minuta.pagina);
+
+  avancar.addEventListener('click', () => navigate('#templates'));
+  voltar.addEventListener('click', () => fechaCamada());
+}
+
 /* =====================================================================
    INÍCIO
    ===================================================================== */
-montaPartitura();
+if (ESTANTE) montaEstante();
+sistemas.forEach(montaPartitura);
 desenha();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenha);
 let largSis = 0;
-if ('ResizeObserver' in window) new ResizeObserver(() => { if (SIS.clientWidth !== largSis) { largSis = SIS.clientWidth; desenha(); } }).observe(SIS);
+if ('ResizeObserver' in window) new ResizeObserver(() => {
+  if (SIS.clientWidth !== largSis) { largSis = SIS.clientWidth; desenha(); }
+}).observe(ESTANTE ? $('.echo-abertura') : SIS);
 else window.addEventListener('resize', desenha);
 initCal();
 gstat('fundamentos', `${N.fun} registros em ${N.funCat} categorias`);

@@ -1,24 +1,3 @@
-/* Mozilla Text — corpo da home. Hospedada no repositório (OFL, em
-   assets/fonts/licencas), variável de 200 a 700, em dois recortes como as
-   demais fontes da casa. Sem itálico próprio: o navegador o inclina, como
-   já fazia quando a fonte vinha do Google Fonts. */
-@font-face{
-  font-family:"Mozilla Text";
-  src:url("../../fonts/mozilla-text-latin.woff2") format("woff2");
-  font-style:normal;
-  font-weight:200 700;
-  font-display:swap;
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+2260,U+FEFF,U+FFFD;
-}
-@font-face{
-  font-family:"Mozilla Text";
-  src:url("../../fonts/mozilla-text-latin-ext.woff2") format("woff2");
-  font-style:normal;
-  font-weight:200 700;
-  font-display:swap;
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-
 /* ==========================================================================
    ARCO — home
    --------------------------------------------------------------------------
@@ -2032,17 +2011,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* sem trava de rolagem: esconder a barra mudaria a largura da retícula
    (--sbw) e deslocaria a página por baixo do modal */
 
-/* ==========================================================================
-   LEGAL OPERATIONS: ficha em três colunas e o playbook inteiro (27/11/2026)
-   --------------------------------------------------------------------------
-   A ficha segue as demais seções: três blocos lado a lado (colunas 2 a 7).
-   Abaixo, em coluna única, o playbook oficial (play.html?inteira), com duas
-   abas no estilo das do rastro: Partitura e Montador (arco-partitura.js).
-   Medida: a mesma da demonstração ATRIO, RATIO e TROIA (repouso.css, .ld e
-   .ld-sup): colunas 2 a 7 (uma célula de margem de cada lado; no celular, a
-   folga --g) e a altura útil da tela, abaixo do cordão, contando as abas.
-   A folha rola dentro do quadro, como a demonstração.
-   ========================================================================== */
+/* ECHO: ficha editorial e o playbook incorporado, em duas folhas A4. */
 .hm-proj--echo{ grid-template-rows:repeat(5, minmax(var(--row), auto)); }
 .hm-proj--echo::after{ content:none; }
 @media (min-width:901px){
@@ -2052,23 +2021,50 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
     column-gap:calc(var(--g) * 2); row-gap:calc(var(--u) * 2.25);
     padding:var(--g); background:none;
   }
-  .hm-proj--echo .hm-part{ grid-column:1 / -1; grid-row:4; }
+  .hm-proj--echo .hm-part{ grid-column:2 / 8; grid-row:4; }
 }
-.hm-part{ --part-abas:44px; min-width:0; padding-top:calc(var(--u) * 4); }
+.hm-part{
+  --part-abas:44px;
+  --part-largura:calc(var(--stage-max-h) * 1.414);
+  min-width:0; padding:calc(var(--u) * 4) var(--g) 0;
+}
 .hm-part__top{
+  position:sticky; top:var(--nav-h); z-index:3;
   display:flex; align-items:flex-end; min-height:var(--part-abas);
-  margin:0 var(--cell); border-bottom:1px solid #2C2C2C;
-  scroll-margin-top:var(--rail-h, 0px);
+  width:min(100%, var(--part-largura)); max-width:var(--stage-max-w); margin-inline:auto;
+  border-bottom:1px solid var(--ink); background:var(--paper);
+  scroll-margin-top:var(--nav-h);
 }
-.hm-part__q{ position:relative; margin:0 var(--cell); background:#2C2C2C; }
-.hm-part__frame{
-  display:block; width:100%; border:0; background:#2C2C2C;
-  height:calc(100vh - var(--rail-h, 0px) - var(--part-abas) - 1px);
-  height:calc(100dvh - var(--rail-h, 0px) - var(--part-abas) - 1px);
+.hm-part__q{
+  position:relative; width:min(100%, var(--part-largura)); max-width:var(--stage-max-w); margin-inline:auto;
+  aspect-ratio:1.414 / 1; max-height:var(--stage-max-h);
 }
-@media (max-width:900px){
-  .hm-part{ padding-top:calc(var(--u) * 2); }
-  .hm-part__top, .hm-part__q{ margin:0 var(--g); }
+.hm-part__frame{ display:block; width:100%; height:100%; border:0; color-scheme:light; }
+@media (width >= 960px){
+  .hm-part__q::before, .hm-part__q::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+  }
+  /* O papel opaco acompanha as bordas internas da gravura; a retícula segue
+     visível ao redor da estante. A geometria do iframe fica independente. */
+  .hm-part__q::before{
+    background:#fff;
+    clip-path:polygon(6.53% 18.34%, 93.16% 18.34%, 95.86% 94.1%, 4.13% 94.1%);
+  }
+  /* A gravura original tem 1491 × 1055. A barra de apoio termina em y=977.
+     A camada opaca cobre apenas a faixa onde estavam as pautas desenhadas. */
+  .hm-part__q::after{
+    background:
+      linear-gradient(90deg, transparent 6.5%, #fafafa 6.9% 47.03%, transparent 47.4% 52.5%,
+        #fafafa 52.9% 93.07%, transparent 93.45%) center / 100% 53.55% no-repeat,
+      url("../showcase/estante.webp") center top / 100% calc(100% * 1055 / 977) no-repeat;
+    mix-blend-mode:multiply;
+  }
+  .hm-part__frame{ position:relative; z-index:1; }
+}
+@media (width < 960px){
+  .hm-part{ --part-largura:var(--stage-max-w); padding-top:calc(var(--u) * 2); }
+  .hm-part__q{ aspect-ratio:auto; max-height:none; }
+  .hm-part__frame{ height:calc(100dvh - var(--nav-h) - var(--part-abas)); }
   .hm-part__top .hm-tabs{ flex:1 1 auto; }
 }
 

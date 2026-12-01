@@ -92,14 +92,10 @@ input, textarea { caret-color: var(--tinta); }
 .a4::after { bottom: 0; left: 0; background: linear-gradient(45deg, transparent 50%, #DCD8CF 50%, #ECE9E3 64%, #F7F5F1); box-shadow: 4px -4px 7px -4px rgba(44, 44, 44, .2); }
 
 /* Prendedor: laca preta presa à borda de cima, hastes de aço deitadas sobre a folha. */
-.clipe { position: absolute; z-index: 3; top: -12px; left: clamp(20px, 5vw, 92px); width: 132px; transform: rotate(-2.4deg); transform-origin: 50% 0; text-decoration: none; transition: transform .6s var(--mola); }
-.clipe-svg { display: block; width: 132px; height: 152px; overflow: visible; filter: drop-shadow(0 7px 9px rgba(44, 44, 44, .2)) drop-shadow(0 1px 1.5px rgba(44, 44, 44, .32)); transition: filter .6s var(--mola); }
-.clipe-arame { fill: none; stroke: url(#clipe-aco); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
-.clipe-t { position: absolute; left: 0; top: 0; width: 132px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-top: 6px; color: var(--ambar); pointer-events: none; }
-.clipe-t b { margin-right: -.1em; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.clipe-t b + b { margin-right: -.1em; font-size: 15px; font-weight: 700; letter-spacing: .1em; }
-.clipe:hover, .clipe:focus-visible { transform: translateY(-2px) rotate(-2.4deg); }
-.clipe:hover .clipe-svg { filter: drop-shadow(0 10px 12px rgba(44, 44, 44, .22)) drop-shadow(0 2px 2px rgba(44, 44, 44, .3)); }
+/* Grampo de grampeador: deitado na diagonal sobre o canto de cima, à esquerda, rente ao papel (sombra curta). */
+.clipe { position: absolute; z-index: 3; top: 30px; left: clamp(22px, 4.2vw, 64px); width: 72px; transform: rotate(-34deg); transform-origin: 50% 50%; text-decoration: none; }
+.clipe-svg { display: block; width: 72px; height: 20px; overflow: visible; filter: drop-shadow(0 .8px .5px rgba(44, 44, 44, .42)) drop-shadow(0 1.5px 1.5px rgba(44, 44, 44, .12)); }
+.grampo-furo { fill: rgba(44, 44, 44, .32); }
 .clipe:focus-visible { outline: 1.5px solid var(--ambar); outline-offset: 4px; }
 
 /* Carimbo da busca: redondo, de cartório (anel grosso, filete, texto em volta, lupa ao centro), em tinta,
@@ -155,7 +151,14 @@ input, textarea { caret-color: var(--tinta); }
 .selo .s-fio { fill: none; stroke: currentColor; stroke-width: 1.3; }
 .selo .s-txt { fill: currentColor; font: 800 11.5px var(--mono); }
 .selo .s-ic { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.selo .s-ic ellipse { fill: currentColor; }
+/* Glifos discretos gravados no relevo: um único controle, sem player visível. */
+.selo .s-ic--play, .selo .s-ic--pause, .selo .s-ic--next { opacity: 0; transition: opacity .18s ease; }
+.selo[data-som="repouso"] .s-ic--play,
+.selo[data-som="pausa"] .s-ic--play,
+.selo[data-som="tocando"] .s-ic--pause,
+.selo[data-som="fim"] .s-ic--next { opacity: 1; }
+.selo .s-ic--pause { stroke-linecap: square; }
+.selo .s-ic--next { stroke-linejoin: round; }
 .selo:hover { filter: drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(2px 2.6px 1.1px rgba(44, 44, 44, .38)) drop-shadow(4px 7px 10px rgba(44, 44, 44, .13)); }
 .selo:active { transform: scale(.985); }
 /* Som ligado: o selo fica afundado (luz e sombra invertidas) enquanto toca. */
@@ -164,7 +167,7 @@ input, textarea { caret-color: var(--tinta); }
 /* Tocando: o selo gira devagar, como um disco, e pulsa a cada acorde, em qualquer tela (a luz do relevo fica
    parada, porque a sombra é do botão e só o desenho gira). */
 @media (prefers-reduced-motion: no-preference) {
-  .selo.toca svg { animation: gira 16s linear infinite; }
+  .selo.toca .s-disco { transform-box: view-box; transform-origin: center; animation: gira 16s linear infinite; }
   .selo.bate { animation: bate .36s var(--mola); }
 }
 @keyframes gira { to { transform: rotate(360deg); } }
@@ -200,6 +203,8 @@ input, textarea { caret-color: var(--tinta); }
 .marcas .mt { display: block; font: 400 11.5px/1.5 var(--f-text); color: var(--grafite); transition: color .4s var(--mola); }
 .marcas .mh { display: flex; align-items: center; white-space: nowrap; }
 .marcas .mh b { font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta); }
+/* folha estreita (no quadro do ARCO, colunas 2 a 7): o rótulo mais longo (Admissibilidade) cabe no compasso */
+@media (max-width: 1180px) { .marcas .mh b { font-size: 8.8px; letter-spacing: .02em; } }
 .marcas .mx { display: block; margin-top: 6px; font-family: 'Shantell Sans', var(--f-text); font-weight: 300; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
 .ensaio { display: inline-block; min-width: 22px; margin-right: 7px; padding: 2px 5px 1px; border: 1px solid var(--tinta); font: 700 12px/1 var(--serif); text-align: center; vertical-align: 1px; transition: background .4s var(--mola); }
 .marcas button:hover .ensaio, .marcas button.on .ensaio { background: var(--ambar); }
@@ -701,8 +706,7 @@ details.corr .ci { margin-top: 10px; padding: 10px 14px; background: var(--surfa
   .gav-c { flex-direction: column; align-items: flex-start; gap: 20px; margin-left: var(--chave); padding: 20px 16px 22px; }
   .gav-pgs img { width: min(30vw, 120px); }
   .gav-txt { padding-right: 0; }
-  .clipe { top: -8px; left: 14px; transform: rotate(-2.4deg) scale(.62); transform-origin: 0 0; }
-  .clipe:hover, .clipe:focus-visible { transform: translateY(-2px) rotate(-2.4deg) scale(.62); }
+  .clipe { top: 18px; left: 12px; transform: rotate(-34deg) scale(.8); }
   /* Celular: prendedor, selo e carimbo numa faixa só, acima do título: o selo ao lado do prendedor, o carimbo à direita. */
   :root { --carimbo: 78px; --selo-topo: 16px; }
   .carimbos { top: calc(var(--selo-topo) + (var(--selo) - var(--carimbo)) / 2); right: calc(var(--orelha) + 10px); }
@@ -749,3 +753,318 @@ details.corr .ci { margin-top: 10px; padding: 10px 14px; background: var(--surfa
   html.com-parte { overflow: visible; }
   .parte { position: static; width: auto; transform: none; box-shadow: none; }
 }
+
+/* ==========================================================================
+   Só a partitura (?partitura): a home exibe o sistema dentro do painel do ECHO,
+   depois da folha de rosto. Sai o que é da folha (prendedor, carimbo, selo,
+   título, rodapé, maço e orelhas); o sistema fica no papel, sem rolagem.
+   ========================================================================== */
+html.so-partitura, html.so-partitura body { background: var(--papel); }
+html.so-partitura body { padding: 0; overflow: hidden; }
+html.so-partitura :is(.clipe, .carimbos, .selo, .rosto, .rodape) { display: none; }
+html.so-partitura .maco::before, html.so-partitura .maco::after,
+html.so-partitura .a4::before, html.so-partitura .a4::after { display: none; }
+html.so-partitura .a4 { min-height: 0; clip-path: none; }
+html.so-partitura .pag { padding-top: 10px; padding-bottom: 12px; }
+
+/* ==========================================================================
+   Partitura em coluna (play.html?partitura&empilha): o ARCO a põe ao lado do
+   texto, num quadro mais estreito que a folha. Vale o desenho empilhado do
+   celular (nome sobre a pauta, cabeçalhos em lista) qualquer que seja a
+   largura, e o quadro rola por dentro: tem a altura da tela, não a da folha,
+   para que leitor, parte e montador abram sempre à vista.
+   ========================================================================== */
+html.so-partitura.empilha { --nomes: 0px; --chave: 18px; --parte-l: 0px; scrollbar-width: thin; }
+html.so-partitura.empilha body { overflow: visible; }
+html.so-partitura.empilha .voz { height: auto; grid-template-rows: auto 40px; padding-top: 6px; }
+html.so-partitura.empilha .voz .nm { grid-column: 2 / 4; grid-row: 1; justify-self: start; padding: 0; text-align: left; }
+html.so-partitura.empilha .voz .nm small { display: inline; margin-left: 8px; }
+html.so-partitura.empilha .voz .pt { display: none; }
+html.so-partitura.empilha .pauta-s { grid-row: 2; }
+html.so-partitura.empilha .andamento { grid-column: 1 / 4; grid-row: 1; }
+html.so-partitura.empilha .cab { height: auto; grid-template-rows: auto auto; row-gap: 10px; }
+html.so-partitura.empilha .marcas { grid-column: 2 / 4; grid-row: 2; grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+html.so-partitura.empilha .marcas button { padding: 0 8px 0 0; }
+html.so-partitura.empilha .marcas .mt { font-size: 12.5px; }
+html.so-partitura.empilha .marcas .mx { margin-top: 4px; }
+html.so-partitura.empilha .gav-c { flex-direction: column; align-items: flex-start; gap: 20px; margin-left: var(--chave); padding: 20px 16px 22px; }
+html.so-partitura.empilha .gav-pgs img { width: min(30vw, 120px); }
+html.so-partitura.empilha .gav-txt { padding-right: 0; }
+html.so-partitura.empilha :is(.coluna, .batuta) { display: none; }
+html.so-partitura.empilha .sistema[data-m="1"] .pauta-s .fx[data-mf="1"], html.so-partitura.empilha .sistema[data-m="2"] .pauta-s .fx[data-mf="2"],
+html.so-partitura.empilha .sistema[data-m="3"] .pauta-s .fx[data-mf="3"], html.so-partitura.empilha .sistema[data-m="4"] .pauta-s .fx[data-mf="4"],
+html.so-partitura.empilha .sistema[data-m="5"] .pauta-s .fx[data-mf="5"] { opacity: 1; }
+
+/* ==========================================================================
+   Vitrine (play.html?vitrine): o ECHO no ARCO. O quadro mostra a folha de
+   rosto do playbook com os números do ECHO e um único botão, Explorar,
+   posto por play-vitrine.js (só com JS, só com a partitura montada).
+   Explorar acrescenta so-partitura + empilha: sai a folha, fica a partitura
+   em coluna, como acima. Fora da vitrine, nada disto aparece.
+   ========================================================================== */
+html:not(.vitrine) :is(.vit-nums, .vit-pe, .vit-volta, .vit-def, .vit-topo, .vit-carimbo) { display: none; }
+html.vitrine.so-partitura :is(.vit-nums, .vit-pe, .vit-carimbo) { display: none; }
+html.vitrine:not(.so-partitura) :is(.carimbos, .selo, .sistema, .rodape) { display: none; }
+html.vitrine:not(.so-partitura) body { overflow: hidden; }
+/* a folha ocupa o quadro inteiro; o pé do convite desce até a base */
+html.vitrine:not(.so-partitura) .a4 { display: flex; flex-direction: column; }
+html.vitrine:not(.so-partitura) .pag { flex: 1; display: flex; flex-direction: column; width: 100%; padding-bottom: 20px; }
+html.vitrine .clipe { pointer-events: none; }
+/* o título sobe até a altura do prendedor, ao lado dele; onde a folha é estreita
+   e os dois se cruzariam, desce só o necessário */
+html.vitrine .rosto { min-height: 0; padding: 52px 0 0; }
+@media (max-width: 480px) { html.vitrine .rosto { padding-top: 96px; } }
+
+/* os números do ECHO: quatro compassos em dois sistemas, cada um na sua pauta;
+   o segundo de cada sistema fecha com barra dupla; o âmbar só marca */
+.vit-nums {
+  --pauta: clamp(32px, calc((100vw - 2 * var(--borda) - 2 * var(--g)) / 2 * .19), 60px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px;
+  margin: auto 0 0; padding-top: 28px;
+}
+.vit-n { position: relative; min-width: 0; padding: 0 clamp(10px, 2.6vw, 22px); }
+.vit-n::before { content: ""; position: absolute; left: 0; top: calc(1.9rem + var(--pauta) * .14); width: 1px; height: calc(var(--pauta) + 1px); background: var(--tinta); }
+.vit-n::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(1.9rem + var(--pauta) * .14); height: var(--pauta); pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(44, 44, 44, .16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
+}
+.vit-n:nth-child(2n)::after {
+  height: calc(var(--pauta) + 1px); border-right: 3px solid var(--tinta);
+  background:
+    linear-gradient(to left, transparent 3px, var(--tinta) 3px 4px, transparent 4px),
+    repeating-linear-gradient(to bottom, rgba(44, 44, 44, .16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
+}
+.vit-nums dt { height: 1.9rem; display: flex; align-items: flex-start; font: 700 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tinta); }
+.vit-nums dd { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.vit-nums b {
+  position: relative; z-index: 1; display: block; white-space: nowrap;
+  font: 900 calc(var(--pauta) * 1.12)/1.04 var(--serif); letter-spacing: -.01em; color: var(--tinta);
+  font-variant-numeric: lining-nums; font-optical-sizing: none; font-variation-settings: "opsz" 14;
+}
+.vit-mk { padding: 0 .05em; background: linear-gradient(transparent 58%, rgba(255, 182, 39, .82) 58%, rgba(255, 182, 39, .82) 76%, transparent 76%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.vit-l { font: italic 400 clamp(14px, 3.4vw, 18px)/1.3 var(--serif); color: var(--tinta); }
+
+/* o convite: o único botão da folha, em âmbar, a luz do playbook */
+.vit-pe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--fio-2); }
+.vit-pe:empty { display: none; }
+.pil.vit-explorar { height: 48px; gap: 14px; padding: 0 6px 0 24px; background: var(--ambar); box-shadow: none; font: 600 15px/1 var(--f-text); letter-spacing: .01em; color: var(--tinta); }
+.pil.vit-explorar:hover { background: #FFC24D; }
+.pil.vit-explorar .b { width: 36px; height: 36px; background: var(--tinta); color: var(--ambar); }
+.pil.vit-explorar .b .ic { width: 15px; height: 15px; stroke-width: 1.6; }
+.pil.vit-explorar:hover .b { transform: translateX(3px) scale(1.04); background: var(--tinta); color: var(--ambar); }
+.pil.vit-explorar:focus-visible { outline: 1.5px solid var(--tinta); outline-offset: 3px; }
+/* de volta à folha: no alto à direita da partitura, sobre o papel */
+/* Montador, o segundo do pé: a mesma pílula, em papel com fio de tinta. */
+.pil.vit-montador { background: var(--papel); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.pil.vit-montador:hover { background: #F3F3F3; }
+.pil.vit-montador .b { background: var(--tinta); color: var(--papel); }
+.pil.vit-montador:hover .b { background: var(--ambar); color: var(--tinta); }
+/* Partitura aberta: Montador e Folha de rosto lado a lado, no alto à direita. */
+.vit-topo { position: fixed; z-index: 40; top: 12px; right: 16px; display: flex; gap: 8px; }
+.vit-topo[hidden] { display: none; }
+.pil.vit-volta { background: var(--papel); box-shadow: inset 0 0 0 1px var(--fio), 0 2px 10px rgba(44, 44, 44, .08); }
+.pil.vit-volta:hover { background: #F3F3F3; }
+/* Carimbo do Montador: no alto à direita da folha de rosto, no porte de um
+   carimbo grande, com uma só palavra entre dois fios. */
+.carimbo.vit-carimbo { --r: -8deg; position: absolute; z-index: 3; top: 8px; right: 16px; width: clamp(84px, 24%, 150px); height: auto; aspect-ratio: 1; opacity: .7; }
+.carimbo.vit-carimbo .c-faixa { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.carimbo.vit-carimbo .c-palavra { fill: currentColor; font: 800 21px var(--mono); letter-spacing: .02em; }
+.carimbo.vit-carimbo:hover, .carimbo.vit-carimbo:focus-visible { opacity: .95; }
+.carimbo.vit-carimbo:focus-visible { outline: 1.5px solid var(--tinta); outline-offset: 4px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .pil.vit-explorar .b { transition: none; } }
+/* sem moldura: na vitrine, a folha ocupa o quadro inteiro, sem a base de
+   tinta nem o maço por baixo; nos cantos dobrados aparece a página do ARCO */
+html.vitrine, html.vitrine body { background: transparent; }
+html.vitrine body { padding: 0; }
+html.vitrine .maco::before, html.vitrine .maco::after { display: none; }
+html.vitrine:not(.so-partitura) .a4 { min-height: 100vh; }
+html.vitrine .clipe { top: 24px; }
+/* Ampliada no ARCO (tela cheia, vit-amplo): a folha de rosto numa medida de
+   folha, ao centro, com o fundo escuro do ARCO em volta; aberta, a partitura
+   ocupa a largura e rola por dentro. */
+html.vitrine.vit-amplo:not(.so-partitura) .maco { max-width: 760px; margin-inline: auto; }
+/* Partitura aberta na vitrine: as mesmas pautas, com folgas verticais menores,
+   para caber no quadro sem rolagem (o que ainda sobrar, o ARCO resolve
+   reduzindo o quadro inteiro em escala). As linhas da pauta vão de 8 a 28 no
+   desenho de 40 px; na linha de 32 px, ele avança 4 px acima e abaixo. */
+html.vitrine.empilha .pag { padding-top: 6px; padding-bottom: 6px; }
+html.vitrine.empilha .cab { padding-bottom: 6px; row-gap: 8px; }
+html.vitrine.empilha .marcas { row-gap: 6px; }
+html.vitrine.empilha .marcas .mx { margin-top: 2px; }
+html.vitrine.empilha .naipe { padding: 3px 0; }
+html.vitrine.empilha .naipe + .naipe { margin-top: 6px; }
+html.vitrine.empilha .voz { grid-template-rows: auto 32px; padding-top: 2px; }
+html.vitrine.empilha .pauta-s { margin: -4px 0; } /* o desenho segue com 40 px: só avança 4 px sobre as folgas */
+/* No alto, a faixa das pílulas (Montador, Folha de rosto); abaixo, as marcas
+   I a V, cada uma numa linha só: nome e descrição lado a lado. */
+html.vitrine.empilha .pag { padding-top: 46px; }
+html.vitrine.empilha .vit-topo { top: 8px; right: 12px; gap: 6px; }
+html.vitrine.empilha .vit-topo .pil { height: 32px; }
+html.vitrine.empilha .vit-topo .pil kbd { padding: 5px 8px; }
+html.vitrine.empilha .marcas .mt { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 11px; }
+html.vitrine.empilha .marcas .mh b { letter-spacing: .08em; }
+html.vitrine.empilha .marcas .mh { flex: none; }
+html.vitrine.empilha .marcas .mx { min-width: 0; margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+/* Os nomes das pautas crescem (--vz, play-vitrine.js) até onde a partitura
+   ainda cabe no quadro sem rolagem; a pauta segue no desenho de 32 px. */
+html.vitrine.empilha .voz .nm b { font-size: calc(15.5px * var(--vz, 1)); }
+html.vitrine.empilha .voz .nm small { font-size: calc(9px * (1 + (var(--vz, 1) - 1) * .55)); }
+
+/* A definição no lugar do subtítulo: a primeira linha na voz do subtítulo
+   (mono, caixa alta), centrada sob o título; o restante em Shantell como as
+   descrições dos compassos, sem centralizar, alinhado aos números. A flecha
+   âmbar fica junto da primeira palavra, curva e aponta para baixo. */
+html.vitrine .rosto-sub { display: none; }
+.vit-def { margin-top: 20px; text-align: left; }
+.vit-def-t { text-align: center; font: 700 9.5px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
+.vit-def-t > span { position: relative; display: inline-block; }
+.vit-def-x { margin-top: 14px; font: 300 15px/1.5 'Shantell Sans', var(--f-text); color: var(--grafite); text-wrap: pretty; }
+/* PLAY incorporado no ECHO. As duas folhas usam a mesma grade. */
+.echo-embutido {
+  --f-text: "Mozilla Text", "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --f-display: "Schibsted Grotesk", system-ui, sans-serif;
+}
+.echo-embutido, .echo-embutido body { background: transparent; }
+.echo-embutido body { padding: 0; }
+.echo-embutido .maco::before, .echo-embutido .maco::after,
+.echo-embutido .a4::before, .echo-embutido .a4::after,
+.echo-embutido .clipe, .echo-embutido .dobra,
+.echo-embutido body.com-camada .maco { display: none; }
+.echo-embutido .a4 { min-height: 0; padding: 0; background: none; box-shadow: none; overflow: visible; clip-path: none; }
+.echo-embutido .echo-abertura {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 24px; margin: 0; padding: 16px;
+  background: var(--papel);
+}
+.echo-embutido .camada { position: relative; inset: auto; animation: echo-troca .18s ease-out; }
+.echo-embutido body:not(.com-camada) .pag { animation: echo-troca .18s ease-out; }
+@keyframes echo-troca { from { opacity: .7; } }
+.echo-folha { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.echo-leitura { min-width: 0; min-height: 0; }
+.eco-virada {
+  align-self: flex-end; min-height: 36px; padding: 4px 0 4px 8px;
+  border: 0; background: none; color: var(--latao-2);
+  font: 650 .8125rem/1.25 var(--f-text); text-align: right; cursor: pointer;
+}
+.eco-virada:hover { text-decoration: underline; text-underline-offset: 4px; }
+.echo-embutido .rosto { min-height: 0; padding: 0; text-align: left; }
+.echo-embutido .rosto h1 { font-size: clamp(30px, 5vw, 42px); }
+.echo-embutido .rosto-sub {
+  margin: 4px 0 8px; font-size: 9px; line-height: 1.42;
+  white-space: normal; letter-spacing: .025em;
+}
+.echo-comandos { display: flex; justify-content: flex-end; gap: 10px; }
+.echo-embutido .carimbos, .echo-embutido .selo {
+  position: static; width: 44px; height: 44px; margin: 0;
+}
+.echo-embutido .carimbo { width: 100%; height: 100%; }
+.echo-embutido .sistema { --chave: 15px; --nomes: clamp(106px, 42%, 176px); --parte-l: 0px; }
+.echo-embutido .linha { grid-template-rows: auto; }
+.echo-embutido .cab { display: block; padding: 2px 0 4px; }
+.echo-embutido .andamento { display: none; }
+.echo-embutido .marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.echo-embutido .echo-folha:nth-child(2) .marcas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.echo-embutido .marcas button { padding: 2px; text-align: left; }
+.echo-embutido .marcas .mh { white-space: normal; gap: 3px; }
+.echo-embutido .marcas .mh b { letter-spacing: 0; font-size: 8.5px; overflow-wrap: anywhere; }
+.echo-embutido .marcas .mx { margin-top: 3px; font-size: 11px; line-height: 1.2; text-align: left; }
+.echo-embutido .ensaio { min-width: 16px; margin: 0; padding: 1px 2px; font-size: 10px; }
+.echo-embutido .naipe { padding-block: 2px; }
+.echo-embutido .naipe + .naipe { margin-top: 3px; }
+.echo-embutido .chave { top: 5px; bottom: 5px; }
+.echo-embutido .chave .nome-n { font-size: 7px; letter-spacing: .03em; }
+.echo-embutido .chave .colchete, .echo-embutido .chave svg { right: 0; width: 3px; }
+.echo-embutido .chave .colchete::before, .echo-embutido .chave .colchete::after { display: none; }
+.echo-embutido .voz { height: 25px; padding: 0; }
+.echo-embutido .voz .nm { grid-area: 1 / 2; justify-self: start; padding: 0 4px; text-align: left; }
+.echo-embutido .voz .nm b {
+  display: block; font: 550 12px/1.15 var(--f-display); white-space: normal;
+}
+.echo-embutido .voz .nm small { display: none; }
+.echo-embutido .pauta-s { grid-row: 1; height: 25px; }
+.echo-embutido .pauta-s .bar { stroke-width: .7; }
+.echo-embutido .coluna { display: none; }
+.echo-embutido .sistema[data-m="1"] [data-mf="1"],
+.echo-embutido .sistema[data-m="2"] [data-mf="2"],
+.echo-embutido .sistema[data-m="3"] [data-mf="3"],
+.echo-embutido .sistema[data-m="4"] [data-mf="4"],
+.echo-embutido .sistema[data-m="5"] [data-mf="5"] { opacity: 1; }
+.echo-embutido .gav-c {
+  flex-direction: column; align-items: flex-start; gap: 8px;
+  margin: 4px 0; padding: 12px;
+}
+.echo-embutido .gav-txt { padding-right: 0; }
+.echo-embutido .gav-pgs img { width: min(20vw, 94px); }
+.echo-embutido .rodape { gap: 4px; margin-top: 10px; padding-top: 8px; }
+.echo-embutido .epigrafe { font-size: 14px; }
+.echo-embutido .assina { display: none; }
+
+.echo-embutido .camada-t { font-size: 27px; }
+.echo-embutido .camada-t span { display: block; font-size: 14px; }
+.echo-embutido .tabs { gap: 4px 10px; margin: 4px 0 12px; }
+.echo-embutido .tabs button { height: auto; min-height: 34px; padding: 5px 1px; font-size: 12px; text-align: left; }
+.echo-embutido .side { max-width: none; gap: 10px; }
+.echo-embutido .side > :empty, .echo-embutido .status-a:empty { display: none; }
+.echo-embutido .camada:has(#t-m[hidden]) .side { display: none; }
+.echo-embutido .camada-c { padding: 0; overflow: visible; }
+.echo-embutido .camada-c .rail { display: none; }
+.echo-embutido .camada-c .doc { min-width: 0; overflow-wrap: anywhere; }
+.echo-embutido #t-m, .echo-embutido .pane {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: 100%;
+}
+.echo-embutido .status { padding: 5px 2px; background: var(--papel); }
+.echo-embutido .minuta-ed { padding: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.echo-embutido .minuta-ed :is(input, select, textarea) { scroll-margin-block-start: 70px; }
+.echo-embutido .tlist button { min-height: 39px; padding-block: 5px; }
+.echo-embutido .radio button { min-height: 36px; }
+.echo-embutido .btn.sm { min-height: 34px; }
+
+.echo-dupla, .echo-dupla body { height: 100%; overflow: hidden; }
+.echo-dupla body { position: relative; }
+.echo-dupla :is(.maco, .a4) { position: static; }
+/* Área útil da gravura no ARCO. Os limites deixam espaço acima dos
+   arabescos, abaixo dos prendedores e de ambos os lados do vinco. */
+.echo-dupla .echo-abertura {
+  position: absolute;
+  inset: 23.25% 7.05% 21.15%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 6.5%;
+  padding: 0;
+  background: none;
+}
+.echo-dupla .echo-folha { position: relative; min-height: 0; gap: 4px; }
+.echo-dupla .echo-leitura {
+  flex: 1; overflow: hidden auto; padding: 3px;
+  scrollbar-width: thin; scrollbar-color: #bab6ad transparent;
+}
+/* O wordmark usa o canto livre à esquerda do primeiro prendedor. */
+.echo-dupla .rosto h1 {
+  position: absolute; inset-inline-start: 3px; bottom: 100%;
+  margin: 0; font-size: clamp(20px, 4.5dvh, 29px);
+}
+.echo-dupla .rosto-sub { margin-bottom: 4px; }
+.echo-dupla .sistema { --nomes: 46%; }
+.echo-dupla .echo-folha:first-child .marcas {
+  grid-template-columns: minmax(0, 1.11fr) minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: 5px;
+}
+.echo-dupla .marcas .mh b { font-size: 8px; }
+.echo-dupla .marcas .mx { line-height: 1.16; }
+.echo-dupla .voz, .echo-dupla .pauta-s { height: 20px; }
+.echo-dupla .naipe { padding-block: 1px; }
+.echo-dupla .naipe + .naipe { margin-top: 2px; }
+.echo-dupla .chave { top: 3px; bottom: 3px; }
+.echo-dupla .chave .nome-n { font-size: 6px; }
+.echo-dupla .echo-comandos { margin-bottom: 2px; }
+.echo-dupla .rodape { margin-top: 4px; padding-top: 5px; }
+.echo-dupla .status { position: sticky; top: 0; z-index: 1; background: #fafafa; }
+.echo-dupla .camada-t { display: block; font-size: 24px; }
+.echo-dupla .camada-t span { display: inline; margin-inline-start: 8px; font-size: 12px; }
+.echo-dupla .tlist {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px;
+}
+.echo-dupla .tlist button { min-width: 0; padding: 4px 6px; }
+.echo-dupla .tlist .tid { font-size: 10px; letter-spacing: 0; }
+.echo-dupla .tlist .small { display: block; font-size: 11px; line-height: 1.25; }

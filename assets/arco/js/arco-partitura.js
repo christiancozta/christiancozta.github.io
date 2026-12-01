@@ -1,120 +1,111 @@
-/* ARCO — Legal Operations: o playbook oficial em duas abas (27/11/2026)
-   O quadro mostra play.html inteiro (?inteira: a partitura oficial, não a
-   vitrine). As abas não trocam de página: Partitura fecha a camada de
-   Templates; Montador a abre (play.html#templates). Se a camada for fechada
-   por dentro ("Voltar à partitura", Esc), a aba acompanha, pela classe
-   com-camada do corpo do quadro (mesma origem). Setas trocam de aba.
-   Medida (28/11/2026): na partitura, o quadro tem a altura da própria folha,
-   inteira e sem rolagem interna; a página é que rola. A folha (.a4) tem
-   altura mínima de uma tela, que aqui se desliga (classe altura-livre no
-   documento do quadro, mesma origem), para que ela tenha só a altura do que
-   contém. Quando o PLAY abre uma camada de tela inteira (montador, parte,
-   leitor, busca), o quadro volta à altura da tela (CSS) e sobe ao alto,
-   sob o cordão. A cada mudança de altura, o painel volta a fechar em
-   quadrados inteiros da retícula (evento arco:medida, em arco-home.js).
-   Ao trocar de aba, as abas sobem ao alto da tela, sob o cordão. */
+/* As abas do ARCO acompanham o roteamento do PLAY incorporado. No celular,
+   só o ARCO rola. O quadro adota a altura útil quando há um leitor aberto. */
 (() => {
   "use strict";
   const raiz = document.querySelector("[data-hm-partitura]");
   if (!raiz) return;
+
   const quadro = raiz.querySelector(".hm-part__frame");
   const painel = raiz.querySelector('[role="tabpanel"]');
+  const topo = raiz.querySelector(".hm-part__top");
   const abas = [...raiz.querySelectorAll('[role="tab"]')];
-  if (!quadro || !abas.length) return;
+  const desktop = matchMedia("(min-width: 960px)");
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
+  let pendente;
+  let observadores = [];
+  let ligada;
+  let raf = 0;
 
-  const marca = vista => abas.forEach(a => {
-    const on = a.dataset.vista === vista;
-    a.setAttribute("aria-selected", String(on));
-    a.tabIndex = on ? 0 : -1;
-    if (on && painel) painel.setAttribute("aria-labelledby", a.id);
-  });
-
-  const doc = () => { try { return quadro.contentDocument; } catch (_) { return null; } };
-  const pronto = () => {
-    const d = doc();
-    return !!(d && d.readyState !== "loading" && d.body && d.getElementById("sistema"));
-  };
-
-  let pendente = null;
-  function mostra(vista){
-    marca(vista);
-    if (!pronto()){ pendente = vista; return; }
-    const w = quadro.contentWindow;
-    const comCamada = doc().body.classList.contains("com-camada");
-    if (vista === "montador" && !comCamada) w.location.hash = "templates";
-    else if (vista === "partitura" && comCamada) w.location.hash = "";
+  function marca(vista) {
+    abas.forEach(aba => {
+      const ativa = aba.dataset.vista === vista;
+      aba.setAttribute("aria-selected", String(ativa));
+      aba.tabIndex = ativa ? 0 : -1;
+      if (ativa) painel.setAttribute("aria-labelledby", aba.id);
+    });
   }
 
-  const railH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-h")) || 0;
-  const sobe = () => {
-    const topo = raiz.querySelector(".hm-part__top") || raiz;
-    const y = topo.getBoundingClientRect().top - railH();
-    if (Math.abs(y) > 4) window.scrollBy({ top:y, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
+  function sobe() {
+    const nav = document.querySelector(".rail").getBoundingClientRect().height;
+    const y = painel.getBoundingClientRect().top - topo.offsetHeight - nav;
+    if (Math.abs(y) > 4) window.scrollBy({ top: y, behavior: semMovimento.matches ? "instant" : "smooth" });
+  }
 
-  abas.forEach((a, i) => {
-    a.addEventListener("click", () => { mostra(a.dataset.vista); sobe(); });
-    a.addEventListener("keydown", e => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  function mostra(vista) {
+    marca(vista);
+    const doc = quadro.contentDocument;
+    if (!doc?.documentElement.classList.contains("echo-embutido")) {
+      pendente = vista;
+      return;
+    }
+    const janela = quadro.contentWindow;
+    const montador = doc.body.classList.contains("com-camada");
+    if (vista === "montador" && !montador) janela.location.hash = "templates";
+    if (vista === "partitura" && montador) janela.location.hash = "";
+  }
+
+  abas.forEach((aba, i) => {
+    aba.addEventListener("click", () => { mostra(aba.dataset.vista); sobe(); });
+    aba.addEventListener("keydown", e => {
+      const destinos = { ArrowRight: 1 - i, ArrowLeft: 1 - i, Home: 0, End: 1 };
+      const destino = destinos[e.key];
+      if (destino === undefined) return;
       e.preventDefault();
-      const n = abas[(i + (e.key === "ArrowRight" ? 1 : abas.length - 1)) % abas.length];
-      n.focus(); mostra(n.dataset.vista);
+      abas[destino].focus();
+      mostra(abas[destino].dataset.vista);
     });
   });
+  raiz.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || abas[0].getAttribute("aria-selected") === "true") return;
+    e.preventDefault();
+    mostra("partitura");
+    abas[0].focus({ preventScroll: true });
+    sobe();
+  });
 
-  /* ---------- medida: a partitura inteira ---------- */
-  const emCamada = d => {
-    const h = d.documentElement.classList, b = d.body.classList;
-    if (h.contains("com-parte") || h.contains("com-leitor") || b.contains("com-camada")) return true;
-    const ov = d.querySelector(".overlay");
-    return !!(ov && !ov.hidden && ov.getClientRects().length);
-  };
-  let rafM = 0, ultima = -1;
-  function mede(){
-    rafM = 0;
-    const d = doc();
-    if (!d || !d.body) return;
-    let alvo = "";
-    if (emCamada(d)){
-      d.documentElement.classList.remove("altura-livre");
-      if (quadro.style.height) sobe();
+  function mede() {
+    raf = 0;
+    const doc = quadro.contentDocument;
+    if (!doc?.documentElement.classList.contains("echo-embutido")) return;
+    const antes = quadro.offsetHeight;
+    const camada = doc.documentElement.matches(".com-parte, .com-leitor") || !doc.querySelector(".overlay").hidden;
+    doc.documentElement.classList.toggle("echo-dupla", desktop.matches);
+    quadro.style.height = desktop.matches || camada ? "" : Math.ceil(doc.body.offsetHeight) + "px";
+    if (!desktop.matches && camada && antes !== quadro.offsetHeight) sobe();
+    if (antes !== quadro.offsetHeight) raiz.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
+  }
+  function agenda() {
+    if (!raf) raf = requestAnimationFrame(mede);
+  }
+
+  function liga() {
+    const doc = quadro.contentDocument;
+    if (!doc?.documentElement.classList.contains("echo-embutido") || doc === ligada) return;
+    ligada = doc;
+    observadores.forEach(observador => observador.disconnect());
+    const tamanho = new ResizeObserver(agenda);
+    tamanho.observe(doc.body);
+    const camadas = new MutationObserver(agenda);
+    camadas.observe(doc.documentElement, { attributes: true, attributeFilter: ["class"] });
+    camadas.observe(doc.querySelector(".overlay"), { attributes: true, attributeFilter: ["hidden"] });
+    observadores = [tamanho, camadas];
+
+    quadro.contentWindow.addEventListener("play:estante", () => {
+      marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
+      mede();
+      sobe();
+    });
+    mede();
+    if (pendente) {
+      mostra(pendente);
+      pendente = undefined;
     } else {
-      d.documentElement.classList.add("altura-livre");
-      /* duas passadas: o rosto da folha tem folgas em vh, que mudam com a altura do quadro */
-      for (let i = 0; i < 3; i++){
-        const h = Math.ceil(d.body.offsetHeight);
-        if (!h || Math.abs(h - quadro.clientHeight) <= 1) break;
-        quadro.style.height = h + "px";
-      }
-      alvo = quadro.style.height;
+      marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
     }
-    if (!alvo) quadro.style.height = "";
-    const agora = quadro.offsetHeight;
-    if (agora !== ultima){ ultima = agora; raiz.dispatchEvent(new CustomEvent("arco:medida", { bubbles:true })); }
   }
-  const agenda = () => { if (!rafM) rafM = requestAnimationFrame(mede); };
-  addEventListener("resize", agenda, { passive:true });
 
-  function liga(){
-    const d = doc();
-    if (!d || !d.body) return;
-    if (!d.getElementById("arco-altura-livre")){
-      const s = d.createElement("style");
-      s.id = "arco-altura-livre";
-      s.textContent = "html.altura-livre .a4{min-height:0}";
-      d.head.append(s);
-    }
-    new MutationObserver(() => {
-      marca(d.body.classList.contains("com-camada") ? "montador" : "partitura");
-      agenda();
-    }).observe(d.body, { attributes:true, attributeFilter:["class"] });
-    new MutationObserver(agenda).observe(d.documentElement, { attributes:true, attributeFilter:["class"] });
-    new MutationObserver(agenda).observe(d.body, { subtree:true, attributes:true, attributeFilter:["hidden"] });
-    if ("ResizeObserver" in window) new ResizeObserver(agenda).observe(d.body);
-    d.fonts?.ready.then(agenda);
-    agenda();
-    if (pendente){ const v = pendente; pendente = null; setTimeout(() => mostra(v), 60); }
-  }
+  desktop.addEventListener("change", agenda);
+  addEventListener("resize", agenda, { passive: true });
   quadro.addEventListener("load", liga);
-  if (pronto()) liga();
+  if (quadro.contentDocument?.readyState === "complete") liga();
 })();
