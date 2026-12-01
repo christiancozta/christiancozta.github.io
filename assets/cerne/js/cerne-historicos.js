@@ -1,6 +1,7 @@
 /* Monta a impressora e a timeline da mesa 5.0.0 com um único registro do ARCO. */
 const url = (path) => new URL(path, import.meta.url);
 const NS = "http://www.w3.org/2000/svg";
+const DEMO = "CERNE 5.1.0";
 const textos = {
   pt: {
     cerca: (n, total) => "parágrafo " + n + " de " + total,
@@ -11,7 +12,8 @@ const textos = {
     final: "Impressão concluída.", feita: "a quem responde pelo ato", portal: "Consultar no portal",
     apos: "Embargos", comparar: "Perguntas desta rodada",
     ponto: "Nenhuma pergunta desta rodada incidiu sobre o ponto corrigido.",
-    pergunta: "Pergunta", copiar: "Copiado", rod: "reprodução da rodada de ",
+    pergunta: "Pergunta", copiar: "Copiado", demo: "Demonstração",
+    registro: (data, versao) => "Rodada de " + data + " · registrada no " + versao,
     paginas: "Páginas", mostrar: "Mostrar tudo", de: " de "
   },
   en: {
@@ -23,7 +25,8 @@ const textos = {
     final: "Printing complete.", feita: "for whoever answers for the ruling", portal: "Open court portal",
     apos: "Motion for clarification", comparar: "Questions from this round",
     ponto: "The questions from this round did not address the point corrected.",
-    pergunta: "Question", copiar: "Copied", rod: "replay of the round of ",
+    pergunta: "Question", copiar: "Copied", demo: "Demonstration",
+    registro: (data, versao) => "Round from " + data + " · recorded with " + versao,
     paginas: "Pages", mostrar: "Show all", de: " of "
   }
 };
@@ -73,7 +76,7 @@ function monta(doc, d, en, fecha) {
 
   txt("#opAto", meta.titulo);
   txt("#opMeta", meta.especie.split(" · ")[0] + " · " + np + " " + (en ? "paragraphs" : "parágrafos") + " · " + data);
-  txt("#headTx", d.versao + ": " + L.rod + data);
+  $("#headTx").replaceChildren(h("strong", {}, L.demo + " · " + DEMO), h("br", {}), L.registro(data, d.versao));
   txt("#cA", c.achados);
   txt("#cF", c.afastadas);
   $("#progBarra").classList.toggle("densa", np > 24);
@@ -356,7 +359,8 @@ export function cria({ sup, en, fecha, dados }) {
   const css = url("../css/cerne-historico.css?v=20261201-papel").href;
   const frame = document.createElement("iframe");
   frame.className = "cerne-reproducao";
-  frame.title = dados[en ? "en" : "pt"].titulo + " · CERNE 5.0.0";
+  const locale = en ? "en" : "pt";
+  frame.title = dados[locale].titulo + " · " + textos[locale].demo + " " + DEMO;
   frame.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
   frame.srcdoc = '<!doctype html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="' + css + '"></head><body>' + template.innerHTML + "</body></html>";
   let destroi = null;

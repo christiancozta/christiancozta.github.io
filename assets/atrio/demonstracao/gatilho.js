@@ -16,7 +16,7 @@
    ========================================================================== */
 import { inicioCerne, preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261201-amostra";
 
-const V = "20261201-papel";
+const V = "20261201-demo510";
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
   cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-menu] summary") }
