@@ -68,3 +68,16 @@ A mesma superfície, com linguagem própria e sem ligação no menu: o percurso 
 
 - Wireframe próprio da TROIA. A atual segue a direção do handoff (alternância, divergência, estabilidade, encaminhamento) e pode ser refeita sem mexer no motor: basta trocar `montaTroia` e os passos de `passosTroia`.
 - Copy do 4º estado e da indicação do foróptero a fechar com Christian antes de publicar em `main`.
+
+## Reproduções ATRIO, RATIO e TROIA: camada de integração em `replays.js`
+
+`replays.js` é o artefato compilado do laboratório (Lovable). Duas camadas foram aplicadas diretamente nele, na função de montagem `nn()`, e precisam ser levadas aos arquivos-fonte (`scripts/arco-export/entry.tsx` e `replay-kit.tsx`) antes de qualquer nova exportação, sob pena de serem sobrescritas:
+
+- **R1 (mobile, `@container (width < 48rem)`)**: documento visível no fluxo vertical, com rolagem própria; cabeçalho e rodapé fora do `sticky`.
+- **D1 (01/12/2026, todas as larguras)**:
+  - Causa corrigida: `.ld` tem `overflow:hidden` e, por isso, é o contêiner de referência do cabeçalho `sticky top:var(--rail-h)`. O cabeçalho descia `--rail-h` dentro da própria superfície, deixava uma faixa grafite vazia acima, cobria o título e a etapa 01 (que deixava de ser clicável) e empurrava o rodapé para fora da superfície em telas baixas. No fonte: `top-0` no `header` do `Nt` (replay-kit).
+  - A reprodução ocupa exatamente a superfície (`100dvh − --rail-h`): cabeçalho e rodapé fixos no fluxo; índice, operação e documento rolam cada um no próprio quadro.
+  - O documento ganha largura de objeto central: colunas `11.5rem | 1.2fr | minmax(21rem, 1fr)` (minuta: `1.15fr | minmax(27rem, 1fr)`); a altura do documento acompanha a da superfície, sem o teto de 520px.
+  - Nenhum dado é truncado na área de operação (`.truncate` passa a quebrar linha): os dados localizados do ATRIO e os nomes das lentes da TROIA apareciam com reticências.
+  - O documento acompanha a marcação: a cada etapa a folha volta ao início; quando surge um trecho marcado fora de vista (trecho confrontado pela TROIA, conferência do RATIO, dados localizados do ATRIO), a folha rola até ele dentro do próprio quadro, sem mover a página. Implementado por `MutationObserver` no shadow root, desligado em `destroi()`.
+  - Inalterados: dados, ordem das etapas, tempos, aberturas, alternância cromática, continuidade automática e o motor do CERNE.
