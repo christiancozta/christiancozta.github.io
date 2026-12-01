@@ -121,14 +121,31 @@
     const elo = linha && linha.querySelector(".hm-fr__elo");
     const eloTag = elo && elo.querySelector(".hm-chip--mod");
     const estados = linha ? [...linha.querySelectorAll(".hm-st")] : [];
-    let atual = 0, timer = 0, volta = 0, escolhido = false, sobre = false;
-    const mostra = k => {
+    const demanda = linha?.closest(".hm-fr__beam")?.querySelector(".hm-demand");
+    const perguntas = demanda ? [...demanda.querySelectorAll(".hm-demand__q[data-proj]")] : [];
+    const porProjeto = itens.map(el => perguntas.filter(q => q.dataset.proj === el.dataset.proj));
+    const sincroniza = perguntas.length > 0 && porProjeto.every(p => p.length > 0);
+    const proxima = itens.map(() => 0);
+    let atual = 0, timer = 0, volta = 0, escolhido = false, sobre = false, foco = false;
+    const mostra = (k, pergunta) => {
       atual = k;
       const proj = itens[k].dataset.proj || "";
       ds.dataset.proj = proj;
       itens.forEach((el, n) => el.classList.toggle("is-on", n === k));
       botoes.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
       estados.forEach(el => el.classList.toggle("is-on", el.dataset.proj === proj));
+      if (sincroniza){
+        const grupo = porProjeto[k];
+        const q = pergunta || grupo[proxima[k] % grupo.length];
+        proxima[k] = (grupo.indexOf(q) + 1) % grupo.length;
+        perguntas.forEach(el => {
+          const on = el === q;
+          el.classList.toggle("is-current", on);
+          el.setAttribute("aria-hidden", String(!on));
+        });
+        demanda.setAttribute("aria-label", q.textContent);
+        demanda.dispatchEvent(new CustomEvent("arco:demanda"));
+      }
       if (elo){
         const mod = MODULOS[proj];
         if (mod) eloTag.textContent = mod;
@@ -138,8 +155,12 @@
     const para = () => { clearInterval(timer); timer = 0; };
     const roda = () => {
       para();
-      if (reduce || escolhido || sobre || document.hidden) return;
-      timer = setInterval(() => mostra((atual + 1) % itens.length), 3500);
+      if (reduce || escolhido || sobre || foco || document.hidden) return;
+      timer = setInterval(() => {
+        if (demanda?.getAttribute("aria-expanded") === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (sincroniza && !alvo.getClientRects().length) return;
+        mostra((atual + 1) % itens.length);
+      }, sincroniza ? 9000 : 3500);
     };
     botoes.forEach((b, n) => b.addEventListener("click", () => {
       escolhido = true; para(); mostra(n);
@@ -148,11 +169,28 @@
     }));
     /* a pausa vale para a linha inteira da frente: ler a área ou o elo não
        deixa a distinção trocar */
-    const alvo = linha || ds;
-    alvo.addEventListener("pointerenter", () => { sobre = true; para(); });
-    alvo.addEventListener("pointerleave", () => { sobre = false; roda(); });
-    alvo.addEventListener("focusin", () => { sobre = true; para(); });
-    alvo.addEventListener("focusout", () => { sobre = false; roda(); });
+    const alvo = sincroniza ? linha.closest(".hm-fr__beam") : (linha || ds);
+    alvo.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch") return;
+      sobre = true; para();
+    });
+    alvo.addEventListener("pointerleave", e => {
+      if (e.pointerType === "touch") return;
+      sobre = false; roda();
+    });
+    alvo.addEventListener("focusin", e => {
+      foco = e.target.matches(":focus-visible"); if (foco) para();
+    });
+    alvo.addEventListener("focusout", e => {
+      if (alvo.contains(e.relatedTarget)) return;
+      foco = false; roda();
+    });
+    if (sincroniza) demanda.addEventListener("arco:demanda-avanca", e => {
+      const i = perguntas.findIndex(q => q.classList.contains("is-current"));
+      const q = perguntas[(i + e.detail + perguntas.length) % perguntas.length];
+      const k = itens.findIndex(el => el.dataset.proj === q.dataset.proj);
+      if (k >= 0) mostra(k, q);
+    });
     document.addEventListener("visibilitychange", roda);
     ds.classList.add("is-alt");
     sel.hidden = false;
@@ -1088,4 +1126,132 @@
     const panel = e.target instanceof Element ? e.target.closest(".hm-panel") : null;
     if (panel) snap(panel);
   }, true);
+})();
+
+/* Demandas: rotação defasada e flag contextual. */
+(() => {
+  const buttons = [...document.querySelectorAll("#frentes .hm-demand")];
+  if (!buttons.length) return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const desktop = matchMedia("(min-width:901px)");
+  const flag = document.createElement("div");
+  flag.id = "hm-demand-flag";
+  flag.className = "hm-demand-flag";
+  flag.setAttribute("role", "tooltip");
+  flag.hidden = true;
+  document.body.append(flag);
+  let owner = null, mode = "", x = 0, y = 0, turn = 0;
+  const states = buttons.map(button => ({
+    button, items:[...button.querySelectorAll(".hm-demand__q")], index:0,
+    sincronizada: !!button.querySelector(".hm-demand__q[data-proj]")
+  }));
+  states.forEach(s => {
+    if (!s.sincronizada) return;
+    const atualiza = () => {
+      s.index = Math.max(0,s.items.findIndex(q=>q.classList.contains("is-current")));
+      if(owner===s){flag.textContent=active(s).dataset.answer;position();}
+    };
+    s.button.addEventListener("arco:demanda",atualiza);
+    atualiza();
+  });
+  function active(s){ return s.items[s.index]; }
+  function close(){
+    if(owner){
+      owner.button.setAttribute("aria-expanded","false");
+      owner.button.removeAttribute("aria-describedby");
+    }
+    owner=null; mode=""; flag.hidden=true;
+  }
+  function position(){
+    if(!owner || flag.hidden) return;
+    const rect=owner.button.getBoundingClientRect();
+    const vv=window.visualViewport;
+    const left=vv?vv.offsetLeft:0, top=vv?vv.offsetTop:0;
+    const width=vv?vv.width:document.documentElement.clientWidth;
+    const height=vv?vv.height:window.innerHeight;
+    if(!owner.button.getClientRects().length || rect.bottom<top || rect.top>top+height){close();return;}
+    flag.style.maxWidth=Math.min(480,Math.max(120,width-24))+"px";
+    const w=flag.offsetWidth,h=flag.offsetHeight;
+    let px=mode==="cursor"?x+12:rect.left;
+    let py=(mode==="cursor"?y:rect.top)-h-12;
+    if(py<top+8) py=mode==="cursor"?y+18:rect.bottom+8;
+    flag.style.left=Math.max(left+8,Math.min(px,left+width-w-8))+"px";
+    flag.style.top=Math.max(top+8,Math.min(py,top+height-h-8))+"px";
+  }
+  function open(s,kind,e){
+    if(owner!==s) close();
+    owner=s;mode=kind;
+    if(e){x=e.clientX;y=e.clientY;}
+    flag.textContent=active(s).dataset.answer;
+    flag.hidden=false;
+    s.button.setAttribute("aria-expanded","true");
+    s.button.setAttribute("aria-describedby",flag.id);
+    position();
+  }
+  function next(s,step=1){
+    if(s.sincronizada){
+      s.button.dispatchEvent(new CustomEvent("arco:demanda-avanca",{detail:step}));
+      return;
+    }
+    s.index=(s.index+step+s.items.length)%s.items.length;
+    s.items.forEach((item,i)=>{
+      item.classList.toggle("is-current",i===s.index);
+      item.setAttribute("aria-hidden",String(i!==s.index));
+    });
+    s.button.setAttribute("aria-label",active(s).textContent);
+    if(owner===s){flag.textContent=active(s).dataset.answer;position();}
+  }
+  function fit(){
+    states.forEach(({button,items})=>{
+      button.style.removeProperty("font-size");
+      button.classList.remove("is-wrap");
+      if(!desktop.matches) return;
+      const style=getComputedStyle(button);
+      const size=parseFloat(style.fontSize);
+      const available=button.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+      if(available<=0) return;
+      const range=document.createRange();
+      const max=Math.max(...items.map(item=>{range.selectNodeContents(item);return range.getBoundingClientRect().width;}));
+      if(max>available){
+        const fitted=size*(available-2)/max;
+        button.style.fontSize=Math.max(16,fitted)+"px";
+        button.classList.toggle("is-wrap",fitted<16);
+      }
+    });
+    position();
+  }
+  states.forEach(s=>{
+    const b=s.button;
+    b.setAttribute("aria-controls",flag.id);
+    b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")open(s,"cursor",e);});
+    b.addEventListener("pointermove",e=>{if(owner===s && mode==="cursor"){x=e.clientX;y=e.clientY;position();}});
+    b.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&owner===s&&mode==="cursor")close();});
+    b.addEventListener("focus",()=>{if(b.matches(":focus-visible"))open(s,"anchor");});
+    b.addEventListener("blur",()=>{if(owner===s)close();});
+    b.addEventListener("click",e=>{
+      if(owner===s && mode==="cursor" && e.detail>0) return;
+      if(owner===s && mode==="anchor")close();else open(s,"anchor");
+    });
+    b.addEventListener("keydown",e=>{
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();next(s,e.key==="ArrowRight"?1:-1);}
+      if(e.key==="Escape")close();
+    });
+  });
+  document.addEventListener("pointerdown",e=>{if(owner&&!owner.button.contains(e.target))close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  window.addEventListener("scroll",()=>{if(mode==="cursor")close();else position();},{passive:true,capture:true});
+  window.addEventListener("resize",fit,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)close();});
+  window.addEventListener("hashchange",close);
+  window.addEventListener("popstate",close);
+  if(window.visualViewport){visualViewport.addEventListener("resize",position);visualViewport.addEventListener("scroll",position);}
+  if("ResizeObserver" in window) new ResizeObserver(fit).observe(document.querySelector("#frentes .hm-fr"));
+  if(document.fonts) document.fonts.ready.then(fit);
+  fit();
+  setInterval(()=>{
+    if(reduced.matches || document.hidden || !buttons[0].getClientRects().length) return;
+    const s=states[turn++%states.length];
+    const rect=s.button.getBoundingClientRect();
+    if(!s.sincronizada && rect.bottom>0 && rect.top<innerHeight && owner!==s && !s.button.matches(":focus-visible"))next(s);
+  },3000);
 })();
