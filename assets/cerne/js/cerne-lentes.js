@@ -1,95 +1,140 @@
-/* ==========================================================================
-   CERNE: as lentes (o foróptero) no painel AI Governance da home
-   --------------------------------------------------------------------------
-   Em repouso: na janela esquerda passam os trechos da minuta que levaram
-   aos achados (§ 7, § 8 e § 12 do caso 0012345); na direita, o olho da
-   esfinge, sobre o azul do CERNE gravado no corpo do aparelho. O próprio aparelho é o botão: abre a
-   rodada do caso 0012345 no 4º estado da demonstração (#demonstracao), com
-   linguagem própria. Quem liga o botão à superfície é o acionador da
-   demonstração (assets/atrio/demonstracao/gatilho.js), pelo atributo
-   data-ld-ir, lido no momento do clique.
+/* O foróptero conserva a prévia da rodada e a retomada do caso da jornada. */
+const fig = document.querySelector("[data-cl]");
+const janela = fig?.querySelector("[data-cl-trechos]");
+const legenda = fig?.querySelector("[data-cl-legenda]");
+const olho = fig?.querySelector(".cl__olho");
+const resumo = fig?.querySelector("[data-cl-menu] summary");
+const status = fig?.querySelector("[data-cl-status]");
+const reduz = matchMedia("(prefers-reduced-motion: reduce)");
+const en = document.documentElement.lang.toLowerCase().startsWith("en");
+const chave = "arco.cerne.rodada";
+const originais = [...(janela?.children || [])].map((p) => ({
+  par: p.querySelector(".cl__par").textContent,
+  texto: p.querySelector(".cl__frase").textContent
+}));
+let mem = {};
+try { mem = JSON.parse(sessionStorage.getItem(chave) || "null") || {}; } catch {}
+let atual = 0, timer = 0, visivel = false, troca = false;
+let grupos = [];
 
-   A indicação abaixo do aparelho diz o que o clique faz:
-     · "Iniciar a rodada": nada visto ainda, ou a rodada já concluída;
-     · "Continuar a rodada": a jornada passou pela TROIA (a minuta foi
-       encaminhada ao CERNE) ou a rodada ficou no meio; nesse caso, o clique
-       retoma o passo em que ela parou ("cerne@3").
-   O estado vem da demonstração (evento ld:estado) e fica só nesta aba
-   (sessionStorage), com fallback silencioso. Sem JS, o aparelho fica em
-   repouso e o botão e a indicação, ocultos.
-   ========================================================================== */
-(() => {
-  'use strict';
-  const fig = document.querySelector('[data-cl]');
-  if (!fig) return;
-  const play = fig.querySelector('[data-cl-play]');
-  const rot = fig.querySelector('[data-cl-rotulo]');
-  if (!play) return;
+export function inicioCerne() {
+  return "cerne" + (Number.isInteger(mem.k) && mem.k > 0 ? "@" + mem.k : "");
+}
 
-  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
-  const T = EN ? {
-    iniciar: 'Start the round', continuar: 'Continue the round',
-    aIniciar: 'Start the CERNE round on case 0012345', aContinuar: 'Continue the CERNE round on case 0012345'
-  } : {
-    iniciar: 'Iniciar a rodada', continuar: 'Continuar a rodada',
-    aIniciar: 'Iniciar a rodada do CERNE no caso 0012345', aContinuar: 'Continuar a rodada do CERNE no caso 0012345'
-  };
-
-  const CHAVE = 'arco.cerne.rodada';
-  const le = () => { try { return JSON.parse(sessionStorage.getItem(CHAVE) || 'null') || {}; } catch (_) { return {}; } };
-  const grava = (v) => { try { sessionStorage.setItem(CHAVE, JSON.stringify(v)); } catch (_) { /* sem armazenamento: o rótulo vale só nesta visita */ } };
-  let mem = le();
-
-  const pinta = () => {
-    const k = Number.isInteger(mem.k) && mem.k > 0 ? mem.k : 0;
-    const continua = k > 0 || !!mem.troia;
-    play.dataset.ldIr = 'cerne' + (k ? '@' + k : '');
-    play.setAttribute('aria-label', continua ? T.aContinuar : T.aIniciar);
-    if (rot) rot.textContent = continua ? T.continuar : T.iniciar;
-  };
-
-  /* a demonstração avisa onde está: TROIA concluída, ou o passo do CERNE */
-  document.addEventListener('ld:estado', (ev) => {
-    const d = ev.detail || {};
-    if (d.cap === 'troia' && d.fim) mem.troia = true;
-    if (d.cap === 'cerne') {
-      if (d.fim) { mem.k = 0; mem.troia = false; }
-      else mem.k = d.k;
-    }
-    grava(mem);
-    pinta();
-  });
-
-  rot?.addEventListener('click', () => play.click());
-
-  /* Janela da esquerda: os trechos da minuta que levaram aos achados passam
-     um de cada vez, a cada 4,2 s. Param fora da tela, com a aba escondida e
-     com movimento reduzido (fica o primeiro). Sem JS, só o primeiro aparece. */
-  const trechos = [...fig.querySelectorAll('.cl__trecho')];
-  const reduz = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  if (trechos.length > 1) {
-    let atual = 0, timer = 0, visivel = false;
-    const passa = () => {
-      const sai = trechos[atual];
-      atual = (atual + 1) % trechos.length;
-      sai.classList.remove('is-on');
-      sai.classList.add('is-sai');
-      setTimeout(() => sai.classList.remove('is-sai'), 950);
-      trechos[atual].classList.add('is-on');
-    };
-    const roda = () => {
-      clearInterval(timer); timer = 0;
-      if (!visivel || document.hidden || reduz?.matches) return;
-      timer = setInterval(passa, 4200);
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => { visivel = es.some((e) => e.isIntersecting); roda(); }).observe(fig);
-    } else { visivel = true; roda(); }
-    document.addEventListener('visibilitychange', roda);
-    reduz?.addEventListener?.('change', roda);
+function pinta(k) {
+  for (const grupo of grupos) {
+    grupo.forEach((p, i) => {
+      p.classList.toggle("is-sai", i === atual && i !== k);
+      p.classList.toggle("is-on", i === k);
+    });
   }
+  atual = k;
+}
 
-  pinta();
-  play.hidden = false;
-  fig.dataset.pronto = '';
-})();
+function trechos(itens) {
+  for (const pai of [janela, legenda]) {
+    pai.replaceChildren(...itens.map(({ par, texto }, i) => {
+      const item = document.createElement("p");
+      item.className = "cl__trecho";
+      item.classList.toggle("is-on", i === 0);
+      for (const [classe, valor] of [["cl__par", par], ["cl__frase", texto]]) {
+        const span = document.createElement("span");
+        span.className = classe;
+        span.textContent = valor;
+        item.append(span);
+      }
+      return item;
+    }));
+  }
+  grupos = [Array.from(janela.children), Array.from(legenda.children)];
+  atual = 0;
+}
+
+function roda() {
+  clearInterval(timer);
+  if (!visivel || document.hidden || reduz.matches || troca) return;
+  timer = setInterval(() => {
+    pinta((atual + 1) % grupos[0].length);
+    olho.animate([{ scale: "1 1" }, { scale: "1 .14", offset: .43 }, { scale: "1 1" }],
+      { duration: 300, easing: "ease-in-out" });
+  }, 4200);
+}
+
+export async function preparaLentes(id, carga) {
+  if (!fig) return;
+  troca = true;
+  roda();
+  fig.dataset.estado = "troca";
+  fig.setAttribute("aria-busy", "true");
+  status.textContent = en ? "Changing lenses" : "Trocando as lentes";
+  const animacoes = [];
+  const animar = (el, quadros, duracao) => {
+    if (reduz.matches) return Promise.resolve();
+    const anim = el.animate(quadros, { duration: duracao, easing: "cubic-bezier(.45,0,.28,1)", fill: "forwards" });
+    animacoes.push(anim);
+    return anim.finished;
+  };
+  const aros = [...fig.querySelectorAll(".cl__aro")];
+  const lentes = [janela, olho];
+  try {
+    const [dados] = await Promise.all([
+      carga,
+      ...aros.map((aro, i) => animar(aro, [
+        { rotate: "0deg", opacity: 0 },
+        { rotate: (i === 0 ? "94deg" : "-94deg"), opacity: .9 }
+      ], 400)),
+      ...lentes.map((el) => animar(el, [{ scale: "1 1" }, { scale: "1 .05", opacity: .12 }], 400))
+    ]);
+    trechos(dados?.previa || originais);
+    fig.querySelectorAll("[data-cl-caso]").forEach((botao) => {
+      if (botao.dataset.clCaso === id) botao.setAttribute("aria-current", "true");
+      else botao.removeAttribute("aria-current");
+    });
+    await Promise.all([
+      ...aros.map((aro, i) => animar(aro, [
+        { rotate: (i === 0 ? "94deg" : "-94deg"), opacity: .9 },
+        { rotate: (i === 0 ? "180deg" : "-180deg"), opacity: 0 }
+      ], 440)),
+      ...lentes.map((el) => animar(el, [{ scale: "1 .05", opacity: .12 }, { scale: "1 1", opacity: 1 }], 440))
+    ]);
+  } finally {
+    animacoes.forEach((anim) => anim.cancel());
+    troca = false;
+    fig.dataset.estado = "repouso";
+    fig.removeAttribute("aria-busy");
+    status.textContent = "";
+    roda();
+  }
+}
+
+export function avisoCerne(mensagem) {
+  if (status) status.textContent = mensagem;
+}
+
+if (fig && originais.length) {
+  trechos(originais);
+  resumo.parentElement.hidden = false;
+  const menu = resumo.parentElement;
+  menu.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && menu.open) {
+      menu.open = false;
+      resumo.focus();
+    }
+  });
+  document.addEventListener("click", (ev) => {
+    if (menu.open && !menu.contains(ev.target)) menu.open = false;
+  });
+  document.addEventListener("ld:estado", ({ detail: d }) => {
+    if (d?.cap !== "cerne") return;
+    mem = { k: d.fim ? 0 : d.k };
+    try { sessionStorage.setItem(chave, JSON.stringify(mem)); } catch {}
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; roda(); }).observe(janela);
+  } else {
+    visivel = true;
+    roda();
+  }
+  document.addEventListener("visibilitychange", roda);
+  reduz.addEventListener("change", roda);
+}

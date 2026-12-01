@@ -346,3 +346,55 @@
 @media (prefers-reduced-motion:reduce){
   .lc *, .lc *::before{ animation:none !important; transition:none !important; }
 }
+\
+
+/* Rodadas históricas: mesma impressora, quatro blocos de agregados e saída. */
+.lh .lc.ld-cena{ height:100%; min-height:0; grid-template-rows:minmax(0,1fr); }
+.lh .lc-col{ overflow-y:auto; }
+.lh-cab, .lh-acoes{ border-block-end:1px solid #2C2C2C; padding:10px 0; }
+.lh-titulo{ margin:0; font:700 clamp(1rem,2vw,1.4rem)/1.2 var(--f-display,system-ui,sans-serif); }
+.lh-cab p{ margin:.3rem 0 0; font-size:.75rem; color:#515151; }
+.lh-acoes{
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 10px;
+  border-block-start:1px solid #2C2C2C; border-block-end:0; padding:4px 0;
+}
+.lh button{
+  min-height:44px; padding:5px 9px; border:0; background:transparent; color:#2C2C2C;
+  font:600 .75rem/1.25 var(--f-body,system-ui,sans-serif); text-decoration:underline;
+  text-underline-offset:3px; cursor:pointer;
+}
+.lh button[hidden]{ display:none; }
+.lh button:hover, .lh summary:hover{ color:#294DCF; }
+.lh .lc-lado > button{ justify-self:start; align-self:start; padding-inline:0; }
+.lh .lc-pq summary{ padding-block:8px; font-size:.875rem; cursor:pointer; }
+.lh .lc-pq blockquote, .lh-depois blockquote{
+  margin:0 0 .5em; padding-left:12px; border-inline-start:2px solid #4F6BFF;
+  font-size:.875rem; line-height:1.45;
+}
+.lh-depois{ padding-top:16px; border-top:1px solid #CCC; line-height:1.45; overflow-wrap:anywhere; }
+.lh-depois :is(h4,p){ margin:0 0 .65em; }
+.lh-depois p:empty{ display:none; }
+.lh-numeros{ display:flex; flex-wrap:wrap; gap:.55rem 1.5rem; margin:0; }
+.lh-numeros dt{ font-size:.75rem; }
+.lh-numeros dd{ margin:0; font:700 1.15rem/1.4 var(--f-mono,monospace); }
+.lh-doc{
+  width:min(48rem,calc(100% - 24px)); max-height:85dvh;
+  padding:0; border:1px solid #2C2C2C; background:#FCFCFC; color:#2C2C2C;
+}
+.lh-doc::backdrop{ background:#2c2c2c99; }
+.lh-doc[open]{ display:flex; flex-direction:column; }
+.lh-doc__cab{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px 16px; border-bottom:1px solid #2C2C2C;
+}
+.lh-doc__cab h4{ margin:0; }
+.lh-doc__texto{ overflow:auto; padding:0 clamp(12px,4vw,24px); line-height:1.55; }
+.lh-doc__texto p{ display:grid; grid-template-columns:3rem 1fr; gap:8px; }
+.lh-doc__texto p:focus{ outline:2px solid #4F6BFF; outline-offset:3px; }
+@media (max-width:900px){
+  .lh .lc.ld-cena{ grid-template-rows:auto minmax(0,1fr); }
+  .lh .lc-lado{ display:flex; flex-direction:row; align-items:center; }
+  .lh .lc-lado .lc-etapas{ display:none; }
+  .lh .lc-lado > button{ margin-left:auto; }
+  .lh .lc-fi{ padding-inline:10px; }
+}\

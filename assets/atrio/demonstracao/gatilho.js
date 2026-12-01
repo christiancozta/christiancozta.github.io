@@ -3,8 +3,8 @@
    Em repouso, só isto: liga cada aparelho à sua superfície vazia.
      · relógio do RATIO (e RATIO/TROIA no cordão) → #demonstracao, a jornada
        ATRIO → RATIO → TROIA, logo abaixo do painel Legal Engineering;
-     · foróptero do CERNE → #demonstracao-cerne, a rodada do CERNE, logo
-       abaixo do foróptero, no painel AI Governance.
+     · seletor do CERNE → #demonstracao-cerne, abaixo do foróptero no painel
+       AI Governance. O encaminhamento da TROIA entra no caso da jornada.
    Só uma superfície fica aberta: abrir uma fecha a outra antes. O fim da
    TROIA, que encaminha a minuta ao CERNE, também troca de superfície.
    Nada da demonstração é carregado nem inicializado antes do clique. No clique:
@@ -14,10 +14,12 @@
      3. só com a expansão concluída e os recursos carregados a reprodução começa.
    Ao encerrar, a superfície recolhe pelo movimento inverso e some.
    ========================================================================== */
-const V = "20261201-colunas";
+import { inicioCerne, preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261201-amostra";
+
+const V = "20261201-amostra";
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
-  cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-play]") }
+  cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-menu] summary") }
 };
 
 if (SUP.jornada.raiz && SUP.jornada.gatilho) {
@@ -57,6 +59,12 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     return modulo;
   };
 
+  const carregaCerne = (id) => Promise.all([
+    import("../../cerne/js/cerne-historicos.js?v=" + V),
+    estilo("demonstracao"),
+    estilo("cerne")
+  ]).then(async ([m]) => ({ m, dados: await m.carrega(id) }));
+
   /* ---------- medidas ---------- */
   const railH = () => {
     const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-h"));
@@ -93,7 +101,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
   /* ---------- abrir ---------- */
   async function abre(inicio) {
     const alvo = segDe(inicio);
-    if (estado === "aberta" && seg === alvo) {
+    if (estado === "aberta" && seg === alvo && alvo === "jornada") {
       /* já aberta (pelo cordão): vai ao capítulo e reenquadra a superfície */
       if (inicio && ctrl) ctrl.vai(inicio);
       rola(raizDe().getBoundingClientRect().top + scrollY - railH());
@@ -105,8 +113,21 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     seg = alvo;
     if (seg === "jornada") SUP.jornada.gatilho.dataset.ldApertado = "";
     const { raiz, gatilho } = SUP[seg];
-    const carga = carrega();
-    gatilho.setAttribute("aria-expanded", "true");
+    const id = String(inicio || "").split("cerne:")[1];
+    const carga = id ? carregaCerne(id) : carrega().then((m) => ({ m }));
+    carga.catch(() => {}); // a abertura trata a falha mesmo se a carga chegar antes da animação
+    if (seg === "cerne") {
+      raiz.closest("[data-cl]").querySelector(".cl__inst").scrollIntoView({ block: "center", behavior: "instant" });
+      try { await preparaLentes(id || "0012345", carga.then(({ dados }) => dados)); }
+      catch { /* a superfície apresenta o erro de carga abaixo */ }
+      if (raiz.closest(".view")?.inert) {
+        estado = "repouso";
+        seg = null;
+        return;
+      }
+    } else {
+      gatilho.setAttribute("aria-expanded", "true");
+    }
 
     raiz.hidden = false;
     raiz.setAttribute("aria-label", TXT[seg]);
@@ -139,17 +160,17 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       sup.append(aviso);
     }, 120);
     try {
-      const m = await carga;
+      const { m, dados } = await carga;
       clearTimeout(lento);
       aviso?.remove();
       if (estado !== "aberta" || raizDe() !== raiz) return;
       /* troca: quando a reprodução pede o outro segmento (o fim da TROIA
          encaminha a minuta ao CERNE), esta superfície fecha e a outra abre */
-      ctrl = m.cria({ raiz, sup, en: EN, inicio, fecha, troca: (ini) => setTimeout(() => abre(ini), 0) });
+      ctrl = m.cria({ raiz, sup, en: EN, inicio, dados, fecha, troca: (ini) => setTimeout(() => abre(ini), 0) });
       mede(raiz);
     } catch (err) {
       clearTimeout(lento);
-      if (!aviso) { aviso = document.createElement("p"); aviso.className = "ld-aviso"; aviso.setAttribute("role", "status"); sup.append(aviso); }
+      if (!aviso?.isConnected) { aviso = document.createElement("p"); aviso.className = "ld-aviso"; aviso.setAttribute("role", "status"); sup.append(aviso); }
       aviso.style.cssText = "margin:0;padding:24px;font:600 .62rem/1.3 'Martian Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:inherit";
       aviso.textContent = TXT.falha;
       const b = document.createElement("button");
@@ -180,7 +201,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       /* o destino fica abaixo da superfície: a posição dele depois do recolhimento */
       rola(alvoEl.getBoundingClientRect().top + scrollY - h - railH());
     } else {
-      const ap = seg === "cerne" ? (gatilho.closest(".cl__inst") || gatilho) : gatilho;
+      const ap = seg === "cerne" ? (gatilho.closest(".cl__controles") || gatilho) : gatilho;
       const r = ap.getBoundingClientRect();
       const util = innerHeight - railH();
       rola(r.top + scrollY - railH() - Math.max(0, (util - r.height) / 2));
@@ -195,7 +216,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     sobe.cancel();
     mede(raiz);
     sup = null;
-    gatilho.setAttribute("aria-expanded", "false");
+    if (seg === "jornada") gatilho.setAttribute("aria-expanded", "false");
     estado = "repouso";
     seg = null;
     if (!troca && !alvoEl) gatilho.focus({ preventScroll: true });
@@ -205,8 +226,18 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     if (estado === "aberta" && seg === "jornada") ctrl?.foca();
     else abre();
   });
-  /* o foróptero do CERNE (e qualquer data-ld-ir): abre a demonstração já
-     no capítulo (ou no passo, "cerne@3") lido no momento do clique */
+  document.querySelectorAll("[data-cl-caso]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      if (estado === "abrindo" || estado === "fechando") return;
+      const menu = botao.closest("details");
+      menu.open = false;
+      SUP.cerne.gatilho.focus({ preventScroll: true });
+      const id = botao.dataset.clCaso;
+      abre(id === "0012345" ? inicioCerne() : "cerne:" + id);
+    });
+  });
+
+  /* Os demais acionadores mantêm a entrada direta em capítulos da jornada. */
   document.querySelectorAll("[data-ld-ir]").forEach((b) => b.addEventListener("click", () => {
     setTimeout(() => abre(b.dataset.ldIr), 0);
   }));

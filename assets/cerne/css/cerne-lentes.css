@@ -1,147 +1,108 @@
-/* ==========================================================================
-   CERNE: as lentes (o foróptero) no painel AI Governance da home
-   --------------------------------------------------------------------------
-   Três cores: tinta (#2C2C2C) no corpo, papel (#FCFCFC) nas janelas e o
-   azul do CERNE (#4F6BFF) na pergunta e, em repouso, em volta do olho.
-   O aparelho é o botão da rodada (4º estado da demonstração). As janelas são HTML sobre o desenho, no mesmo
-   sistema de coordenadas (viewBox 720 × 380); o texto acompanha a largura
-   do aparelho (cqw). Andamento em assets/cerne/js/cerne-lentes.js.
-   ========================================================================== */
+/* Foróptero do CERNE. As duas janelas HTML seguem os centros da gravura 3:2. */
 .cl{
-  margin:0; padding:var(--g, 16px) var(--g, 16px) calc(var(--u, 8px) * 3);
-  color:#2C2C2C;
+  margin:0; padding:var(--g,16px) var(--g,16px) calc(var(--u,8px) * 3);
+  color:#2C2C2C; container:foroptero / inline-size;
 }
 @media (min-width:901px){
-  .hm-proj--cerne .cl{ grid-column:2 / 8; grid-row:3; align-self:start; }
+  .hm-proj--cerne .hm-trilho{ grid-row:3; }
+  .hm-proj--cerne .cl{ grid-column:2 / 8; grid-row:4; align-self:start; }
+}
+.cl__controles{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:6px 20px; margin:0 auto clamp(22px,4vw,42px);
+  position:relative; z-index:2;
+}
+.cl__menu{ position:relative; }
+.cl__menu summary, .cl__relatorio{
+  display:flex; align-items:center; min-height:44px;
+  font:600 .6875rem/1.35 var(--f-micro,"Martian Mono",monospace);
+}
+.cl__menu summary{
+  gap:12px; padding:0 12px; border:1px solid currentColor;
+  background:#FCFCFC; cursor:pointer; list-style:none;
+}
+.cl__menu summary::-webkit-details-marker{ display:none; }
+.cl__menu summary::after{
+  content:""; width:6px; height:6px; margin-top:-3px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.cl__menu[open] summary::after{ transform:rotate(225deg); margin-top:3px; }
+.cl__relatorio{ color:inherit; text-underline-offset:4px; }
+.cl__menu summary:hover, .cl__lista button:hover{ background:#F0F2FF; }
+.cl__controles :is(button,summary,a):focus-visible{ outline:2px solid #4F6BFF; outline-offset:2px; }
+.cl__lista{
+  position:absolute; top:calc(100% + 6px); left:0; width:min(25rem,calc(100vw - 56px));
+  padding:0; margin:0; list-style:none; background:#FCFCFC;
+  border:1px solid #2C2C2C; box-shadow:0 6px 18px #2c2c2c1a;
+}
+.cl__lista li+li{ border-top:1px solid #D7D7D7; }
+.cl__lista button{
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  width:100%; min-height:44px; padding:8px 10px; border:0;
+  background:transparent; color:inherit; text-align:left; cursor:pointer;
+  font:600 .8125rem/1.35 var(--f-body,"Schibsted Grotesk",sans-serif);
+}
+.cl__lista button:focus-visible{ outline-offset:-2px; }
+.cl__lista button[aria-current="true"]{ box-shadow:inset 3px 0 #4F6BFF; }
+.cl__lista small{
+  color:#515151; white-space:nowrap;
+  font:500 .625rem/1.35 var(--f-micro,"Martian Mono",monospace);
 }
 .cl__inst{
-  position:relative; width:100%; max-width:1040px; margin:0 auto;
-  aspect-ratio:720 / 380; container-type:inline-size;
+  position:relative; width:100%; max-width:860px; margin:0 auto;
+  aspect-ratio:3 / 2; container-type:inline-size;
 }
-.cl__corpo{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-.cl__escala line{ stroke-opacity:.3; }
-.cl__escala .cl__marca{ stroke-opacity:.6; }
-[data-cl-ponteiro]{ transition:transform .3s ease; }
-
-/* janelas: centros em (190, 200) e (530, 200), raio 86 */
+.cl__corpo{
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  object-fit:contain; pointer-events:none; user-select:none;
+}
 .cl__jan{
-  position:absolute; top:30%; width:23.889%; height:45.263%;
-  border-radius:50%; overflow:hidden;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; transition:background-color .4s ease;
+  position:absolute; top:38.6%; width:13.64%; aspect-ratio:1;
+  border-radius:50%; overflow:hidden; isolation:isolate;
+  display:grid; place-items:center; text-align:center;
 }
-.cl__jan--e{ left:14.444%; }
-.cl__jan--d{ left:61.667%; }
-
-.cl__q, .cl__sec{ font-family:var(--f-micro, "Martian Mono", monospace); font-weight:700; line-height:1; color:#4F6BFF; }
-.cl__q{ font-size:9cqw; transition:opacity .3s ease; }
-.cl__sec{ font-size:4.6cqw; }
-.cl__sec:empty{ display:none; }
-
-.cl__olho{ width:62%; height:auto; display:block; }
-.cl__txt{
-  --cl-blur:0px;
-  margin:0; padding:0 15%;
-  font-family:var(--f-body, "Schibsted Grotesk", sans-serif); font-size:1.45cqw; line-height:1.45;
-  filter:blur(var(--cl-blur)); transition:filter .3s ease;
-  text-decoration:underline 2px transparent; text-underline-offset:3px;
+.cl__jan--e{ left:31.8%; background:#FCFCFC; }
+.cl__jan--d{ left:55.38%; width:12.6%; top:38.65%; background:#2353F4; }
+.cl__aro{
+  position:absolute; inset:3%; border:1px dashed currentColor;
+  border-radius:50%; opacity:0; pointer-events:none;
 }
-.cl__txt.is-foco{ text-decoration-color:#4F6BFF; }
-.cl__txt:empty{ display:none; }
-
-/* repouso: olho sobre o azul, interrogação à esquerda */
-.cl[data-estado="repouso"] .cl__jan--d{ background:#4F6BFF; }
-.cl:not([data-estado="repouso"]) .cl__olho{ display:none; }
-/* em rodada, a interrogação esmaece até haver um trecho; com ele, dá lugar ao § */
-.cl[data-estado="rodada"] .cl__q{ opacity:.2; }
-.cl__jan--e:has(.cl__sec:not(:empty)) .cl__q{ display:none; }
-
-/* o aparelho é o botão */
-.cl__gatilho{
-  position:absolute; left:4%; top:4%; width:92%; height:92%;
-  margin:0; padding:0; border:0; border-radius:24px; background:transparent; cursor:pointer;
-}
-.cl__gatilho:disabled{ cursor:default; }
-.cl__gatilho:focus-visible{ outline:2px solid #4F6BFF; outline-offset:4px; }
-
-/* indicação funcional: o que o clique faz (iniciar ou continuar a rodada) */
-.cl__rotulo{
-  margin:1.1rem 0 0; text-align:center; cursor:pointer;
-  font-family:var(--f-micro, "Martian Mono", monospace); font-size:.558rem; font-weight:600;
-  line-height:1.3; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--soft, rgba(44,44,44,.66));
-  transition:color .3s cubic-bezier(.32,.72,0,1);
-}
-.cl:not([data-pronto]) .cl__rotulo{ visibility:hidden; }
-.cl:has(.cl__gatilho:hover) .cl__rotulo, .cl:has(.cl__gatilho:focus-visible) .cl__rotulo, .cl__rotulo:hover{ color:#2C2C2C; }
-
-@keyframes cl-pulso{ 0%, 100%{ opacity:1; } 50%{ opacity:.35; } }
-.cl[data-estado="repouso"] .cl__play{ animation:cl-pulso 2.4s ease-in-out infinite; }
-.cl:not([data-estado="repouso"]) .cl__play{ opacity:.25; }
-
-@media (prefers-reduced-motion:reduce){
-  .cl *{ animation:none!important; transition:none!important; }
-}
-
-/* Revisão de interface (28/11/2026): a indicação funcional passa a ter
-   desenho de botão (fio, respiro, 11px em tinta plena), na mesma letra do
-   "Iniciar demonstração" do RATIO. O clique continua no aparelho e no rótulo. */
-.cl__rotulo{
-  display:flex; align-items:center; width:max-content; min-height:32px;
-  margin:1.1rem auto 0; padding:.5em 1.1em .45em; border:1px solid currentColor;
-  font-size:.6875rem; color:#2C2C2C;
-  transition:color .3s cubic-bezier(.32,.72,0,1), background-color .3s cubic-bezier(.32,.72,0,1);
-}
-.cl:has(.cl__gatilho:hover) .cl__rotulo, .cl:has(.cl__gatilho:focus-visible) .cl__rotulo, .cl__rotulo:hover{ background:#2C2C2C; color:#FCFCFC; }
-@media (prefers-reduced-motion: reduce){ .cl__rotulo{ transition:none; } }
-
-/* ==========================================================================
-   Foróptero em gravura (28/11/2026)
-   O corpo deixa de ser SVG chapado e passa a ser gravura, no mesmo buril do
-   relógio do RATIO (assets/cerne/fonte/foroptero.py gera as duas
-   resoluções): linhas de largura variável, peças em comum com o relógio
-   (botão de rebites, botões serrilhados, trilho de minutos). Em volta do
-   olho, o azul é liso: a pele da esfinge, como no ícone do CERNE. Ele vem
-   na própria imagem; a janela da direita fica transparente.
-   Na janela da esquerda, no lugar da interrogação, passam os trechos da
-   minuta que levaram aos achados, com o parágrafo de origem.
-   ========================================================================== */
-img.cl__corpo{ object-fit:contain; pointer-events:none; user-select:none; }
-.cl[data-estado="repouso"] .cl__jan--d{ background:transparent; }
-
-.cl__trechos{ position:relative; width:72%; height:62%; }
+.cl__jan--e .cl__aro{ color:#4F6BFF; }
+.cl__jan--d .cl__aro{ color:#FCFCFC; }
+.cl__olho{ width:65%; height:auto; display:block; }
+.cl__trechos{ position:relative; width:86%; height:82%; }
 .cl__trecho{
   position:absolute; inset:0; margin:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9cqw;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35cqw;
   opacity:0; transform:translateY(1.2cqw);
-  transition:opacity .9s cubic-bezier(.32,.72,0,1), transform .9s cubic-bezier(.32,.72,0,1);
+  transition:opacity .65s cubic-bezier(.32,.72,0,1), transform .65s cubic-bezier(.32,.72,0,1);
 }
 .cl__trecho.is-on{ opacity:1; transform:none; }
 .cl__trecho.is-sai{ opacity:0; transform:translateY(-1.2cqw); }
 .cl__par{
-  font-family:var(--f-micro, "Martian Mono", monospace); font-weight:600;
-  font-size:max(10px, 1.05cqw); letter-spacing:.08em; line-height:1; color:#4F6BFF;
+  font:650 max(10px,1.48cqw)/1 var(--f-micro,"Martian Mono",monospace); color:#294DCF;
 }
 .cl__frase{
-  font-family:var(--f-body, "Mozilla Text", serif); font-style:italic; font-weight:400;
-  font-size:max(11px, 1.62cqw); line-height:1.38; color:#2C2C2C; text-wrap:balance;
-  text-decoration:underline 1px #4F6BFF; text-underline-offset:.28em; text-decoration-skip-ink:auto;
+  display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;
+  font:italic 500 max(8px,1.21cqw)/1.12 Georgia,serif;
+  text-decoration:underline 1px #4F6BFF; text-underline-offset:.17em;
 }
-@media (prefers-reduced-motion: reduce){
+.cl__legenda{ display:none; }
+@container foroptero (max-width:560px){
+  .cl__trechos .cl__frase{ display:none; }
+  .cl__trechos .cl__par{ font-size:3.5cqw; }
+  .cl__legenda{
+    display:grid; place-items:start center; min-height:3.5rem; max-width:34ch;
+    margin:-.1rem auto 1rem; text-align:center;
+  }
+  .cl__legenda .cl__trecho{ position:relative; inset:auto; grid-area:1 / 1; gap:.35rem; }
+  .cl__legenda .cl__par{ font-size:.6875rem; }
+  .cl__legenda .cl__frase{ font-size:.875rem; line-height:1.35; }
+}
+@container foroptero (max-width:430px){
+  .cl__menu{ position:static; }
+  .cl__lista{ left:50%; transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion:reduce){
   .cl__trecho{ transition:none; transform:none; }
 }
-/* aparelho estreito (celular): a janela não comporta a frase; fica o
-   parágrafo de origem, no corpo em que antes ficava a interrogação */
-@container (max-width: 560px){
-  .cl__frase{ display:none; }
-  .cl__par{ font-size:6.4cqw; font-weight:700; letter-spacing:0; }
-}
-
-/* Ordem das outras áreas (28/11/2026): ficha em três blocos logo abaixo do
-   título (fileira 3), o foróptero na fileira 4, com a indicação acima dele,
-   centrada. */
-@media (min-width:901px){
-  .hm-proj--cerne .hm-trilho{ grid-row:3; }
-  .hm-proj--cerne .cl{ grid-row:4; }
-}
-.cl__rotulo{ margin:0 auto 1.1rem; }

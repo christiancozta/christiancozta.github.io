@@ -56,8 +56,8 @@ Os arquivos originais da execução (`estado_do_caso.md`, RI_01 a RI_06, `troia/
 
 A mesma superfície, com linguagem própria e sem ligação no menu: o percurso ATRIO → RATIO → TROIA some do cabeçalho, a linha do tempo é outra (6 passos, contador próprio, Retroceder, Desgovernar e Recomeçar presos ao segmento) e o grafite dá lugar à retícula da home, que passa a ser o fundo.
 
-- Entradas: o foróptero do painel AI Governance (`assets/cerne/js/cerne-lentes.js`) e, no fim da TROIA, "Continuar a rodada no CERNE". Encerrar no CERNE devolve a página ao painel AI Governance.
-- Indicação do foróptero: "Iniciar a rodada" ou "Continuar a rodada". Continua quando a jornada concluiu a TROIA ou quando a rodada ficou no meio; nesse caso, o clique retoma o passo. A demonstração avisa onde está pelo evento `ld:estado` (`{ cap, k, fim }`); o foróptero guarda só nesta aba (`sessionStorage`, chave `arco.cerne.rodada`).
+- Entradas: o seletor acima do foróptero do painel AI Governance (`assets/cerne/js/cerne-lentes.js`) e, no fim da TROIA, "Continuar a rodada no CERNE". Encerrar no CERNE devolve a página ao painel AI Governance.
+- Acima do foróptero, o seletor abre as quatro rodadas 5.0.0 ou o caso da jornada. A TROIA encaminha diretamente ao episódio 0012345. A seleção troca as lentes antes de abrir a impressora. O evento `ld:estado` mantém a retomada do episódio da jornada na aba.
 - Desenho: o da tela oficial do CERNE 5 (`cerne5_ui`), com a tradução de cor da `cerne.html` pública e a tipografia do ARCO. Trilho "Rodada em acompanhamento" (status, cinco etapas com lâmpadas, contagens, ato examinado); impressora em peças; folha contínua que sai etapa por etapa (dobra que abre, 900 ms, mola), com carro e tracionadores que giram com o comprimento da folha; serrilha e tesoura no fim; a distinção "confrontar ≠ auditar" fora da folha, sobre a retícula. Gramática distinta da oficial: furos quadrados nas margens de tração, sem raio nos cartões, Martian Mono nos rótulos e números, Cabinet Grotesk nos títulos, Schibsted Grotesk nos textos.
 - Cor: tinta #2C2C2C, papel #FCFCFC; azul do CERNE (#4F6BFF) onde há operação; amarelo #E8A628 só no achado (texto em #8A5B00).
 - Passos: Admissibilidade, Segmentação, Formação (as 12 unidades, uma a uma), Tribunal (os 10 candidatos, na ordem do registro), Consolidação (tiras por parágrafo, marcas em 7, 8 e 12) e "O que ficou de pé?" (três perguntas com eixos e "o que enfrentar", contrato da fonte, contagens e legenda, ficha de execução, serrilha).
@@ -81,3 +81,7 @@ A mesma superfície, com linguagem própria e sem ligação no menu: o percurso 
   - Nenhum dado é truncado na área de operação (`.truncate` passa a quebrar linha): os dados localizados do ATRIO e os nomes das lentes da TROIA apareciam com reticências.
   - O documento acompanha a marcação: a cada etapa a folha volta ao início; quando surge um trecho marcado fora de vista (trecho confrontado pela TROIA, conferência do RATIO, dados localizados do ATRIO), a folha rola até ele dentro do próprio quadro, sem mover a página. Implementado por `MutationObserver` no shadow root, desligado em `destroi()`.
   - Inalterados: dados, ordem das etapas, tempos, aberturas, alternância cromática, continuidade automática e o motor do CERNE.
+
+## Rodadas históricas no ARCO
+
+As quatro amostras estão em `assets/cerne/casos/`, derivadas da mesa pública 5.0.0. Cada registro preserva ato, perguntas, contagens, identificação e comparação pós-embargos. O acionador carrega apenas o registro selecionado e entrega a prévia à lente. `cerne-historicos.js` reproduz os dados agregados na impressora do CERNE. O relatório em `relatorio-cerne.html` cobre os 17 casos públicos e liga à mesa completa.
