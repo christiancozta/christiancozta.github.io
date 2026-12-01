@@ -299,16 +299,11 @@
      inteiro), como o do ATRIO fica em múltiplos da unidade. As faixas da
      esteira são as colunas de v contadas a partir de x = 0: na base do hero,
      cada divisão longitudinal cai sobre uma linha da retícula, que continua
-     pelos painéis abaixo. Os cortes transversais seguem a perspectiva do
-     ATRIO, r = m / (m + n − fase): com d0 = m, a última fileira mede v na
-     base, e o quadrado da esteira encontra o quadrado da retícula. O corte
-     é uma faixa #2C2C2C que vai da direita da tela até a borda esquerda do
-     feixe: sobre o fundo, invisível; sobre o branco, corta.
-     Abertura (uma vez): os feixes entram pela esquerda até a ponta da esteira; o
-     branco nasce dele, já dividido em faixas; os cortes avançam da direita
-     para a esquerda; depois, a esteira corre. Movimento reduzido: o desenho
-     final, parado (fase 0, quando a fileira da base pousa na linha da base).
-     Fora da tela, o laço para. */
+     pelos painéis abaixo. As transversais começam apenas na costura com
+     o corpo: até lá, a luz branca conserva somente as faixas longitudinais.
+     Abertura (uma vez): os feixes entram pela esquerda até a ponta da esteira;
+     o branco nasce dela, já dividido em faixas. Movimento reduzido: desenho
+     final imediato. O laço termina com a abertura. */
   const feixe = (() => {
     const hero = heroRoot;
     const svg = hero && hero.querySelector(".hm-feixe__svg");
@@ -316,8 +311,6 @@
     const luz = svg.querySelector(".hm-feixe__luz");
     const faixas = svg.querySelector(".hm-feixe__faixas:not(.hm-feixe__faixas--maior)");
     const faixasM = svg.querySelector(".hm-feixe__faixas--maior");
-    const cortes = svg.querySelector(".hm-feixe__cortes:not(.hm-feixe__cortes--maior)");
-    const cortesM = svg.querySelector(".hm-feixe__cortes--maior");
     const maior = j => ((j % 5) + 5) % 5 === 0;     /* linha de macrocoluna */
     const cores = [...svg.querySelectorAll(".hm-feixe__cor")];
     const id = hero.querySelector(".hm-feixe__id");
@@ -327,16 +320,9 @@
     const linhas = fitLine ? [...fitLine.querySelectorAll(".hm-feixe__l")] : [];
     const alto = matchMedia("(max-aspect-ratio:10/11)");
     const anima = !reduce;
-    const ROW_MS = 3200;                              /* uma fileira por período */
-    /* corte: [início, duração de cada fileira, defasagem entre a primeira e
-       a última]. A frente desce em "\": a fileira de cima começa antes, a da
-       base por último. */
-    const T = {cor:[0, 760], luz:[520, 820], corte:[1180, 1700, 1500]};
-    const fim = T.corte[0] + T.corte[1] + T.corte[2] + 400;
-    /* os cortes vivem da metade da profundidade da esteira para baixo (r0);
-       acima disso o branco segue só com as faixas. Entram aos poucos, num
-       trecho de rampa, para que a fileira que desce não surja de repente. */
-    const R0 = .5, RAMPA = .12, MAX = 1.82; // projeção excedente do ATRIO
+    const T = {cor:[0, 760], luz:[520, 820]};
+    const fim = Math.max(T.cor[0] + T.cor[1], T.luz[0] + T.luz[1]);
+    const MAX = 1.82; // projeção excedente do ATRIO
     const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(1 - u, 3);
     const p2 = n => n.toFixed(2);
     const geo = n => String(n);
@@ -523,37 +509,6 @@
       }
     }
 
-    /* 4. os cortes transversais, na perspectiva do ATRIO */
-    /* ciclo: quantas fileiras já passaram; n + ciclo numera cada fileira de
-       modo estável enquanto ela desce, e a cada cinco vem a linha maior */
-    function desenhaCortes(t, fase, ciclo = 0){
-      const {W, H, v, m, D, px, py, xL, xR, g} = G;
-      if (t < T.corte[0]){ cortes.setAttribute("d", ""); cortesM?.setAttribute("d", ""); return; }
-      const d = [], dM = [];
-      for (let n = 0; n < 400; n++){
-        const r = m / (m + n - fase);
-        if (r > MAX) continue;
-        const y = py + D * r;
-        /* acima da metade da profundidade, nenhum corte */
-        if (r < R0) break;
-        if (D * (r - m / (m + n + 1 - fase)) < 1.2) break;
-        const surge = Math.min(1, (r - R0) / RAMPA);
-        const e = g * r * r * surge * surge * (3 - 2 * surge);
-        if (e < .04) continue;
-        const dir = px + (xR - px) * r + 1, esq = Math.max(0, px + (xL - px) * r);
-        /* a frente do corte: da borda direita do branco à esquerda; a
-           fileira de cima entra primeiro e a frente desce em "\" */
-        const u = ease((t - T.corte[0] - (Math.min(r, 1) - R0) / (1 - R0) * T.corte[2]) / T.corte[1]);
-        if (u <= 0) continue;
-        const x0 = dir - (dir - esq + 1) * u;
-        const faixa = `M${p2(x0)},${p2(y)}H${p2(W)}V${p2(y + e)}H${p2(x0)}Z`;
-        d.push(faixa);
-        if (maior(n + ciclo)) dM.push(faixa);
-      }
-      cortes.setAttribute("d", d.join(""));
-      cortesM?.setAttribute("d", dM.join(""));
-    }
-
     function quadro(now){
       loop = 0;
       if (!G) return;
@@ -562,10 +517,9 @@
       if (t >= fim) abertura = false;
       const chave = abertura ? "" : "fim";
       if (abertura || estatico !== chave){ desenhaEstatico(t); estatico = chave; }
-      desenhaCortes(t, anima ? (now / ROW_MS) % 1 : 0, anima ? Math.floor(now / ROW_MS) : 0);
-      if (anima && visivel) loop = requestAnimationFrame(quadro);
+      if (abertura && visivel) loop = requestAnimationFrame(quadro);
     }
-    const roda = () => { if (!loop && G) loop = requestAnimationFrame(quadro); };
+    const roda = () => { if (!loop && G && (abertura || estatico !== "fim")) loop = requestAnimationFrame(quadro); };
 
     /* o cordão: recolhido enquanto o hero está na tela */
     const html = document.documentElement;
