@@ -14,6 +14,32 @@
   const VIEWS = ["home","echo","play","atrio","cerne"];
   const views = [...document.querySelectorAll(".view")];
   const railLinks = [...document.querySelectorAll(".rail__link[data-view]")];
+  const anchors = [...document.querySelectorAll(".rail--competencias .rail__link[data-anchor]")];
+  const destinations = anchors.map(link=>({link,node:document.getElementById(link.dataset.anchor)})).filter(p=>p.node);
+  let railRaf=0;
+  function syncRail(){
+    railRaf=0;
+    if(!destinations.length) return;
+    const view=document.querySelector('.view[data-active="true"]')?.dataset.view;
+    let selected=null;
+    if(view==="home"){
+      const rail=document.querySelector(".rail");
+      const marker=Math.max(0,rail?.getBoundingClientRect().bottom||0)+Math.min(100,innerHeight*.12);
+      for(const p of destinations) if(p.node.getBoundingClientRect().top<=marker) selected=p.link;
+      if(window.scrollY>0 && document.documentElement.scrollHeight-window.scrollY-innerHeight<=2) selected=destinations.at(-1).link;
+    }else{
+      const project=view==="play"?"echo":view;
+      selected=anchors.find(link=>link.dataset.proj===project)||null;
+    }
+    anchors.forEach(link=>{if(link===selected)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
+    railLinks.forEach(link=>link.setAttribute("aria-current",String(!selected&&link.dataset.view===view)));
+  }
+  function scheduleRail(){if(!railRaf)railRaf=requestAnimationFrame(syncRail);}
+  window.addEventListener("scroll",scheduleRail,{passive:true});
+  window.addEventListener("resize",scheduleRail,{passive:true});
+  window.addEventListener("hashchange",scheduleRail);
+  window.addEventListener("load",scheduleRail);
+  scheduleRail();
   const childLinks = [...document.querySelectorAll(".rail__seclink[data-child]")];
   const railModules = [...document.querySelectorAll(".rail__modlink[data-module]")];
   const stage = document.getElementById("stage");
@@ -112,6 +138,7 @@
     window.scrollTo(0,0);
     stage.focus({preventScroll:true});
     revealNow();
+    scheduleRail();
   }
 
   document.querySelectorAll("[data-child]").forEach(btn =>
@@ -282,6 +309,14 @@
         const target = new URL(link.href, location.href);
         target.hash = view;
         link.href = target.href;
+        return;
+      }
+      syncRail();
+      const current = anchors.find(a=>a.getAttribute("aria-current")==="location");
+      if(current){
+        const target = new URL(link.href, location.href);
+        target.hash=current.dataset.anchor;
+        link.href=target.href;
         return;
       }
       const repertoire = document.getElementById("repertorio");

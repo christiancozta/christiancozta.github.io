@@ -156,7 +156,8 @@
       para();
       if (reduce || escolhido || sobre || foco || document.hidden) return;
       timer = setInterval(() => {
-        if (demanda?.getAttribute("aria-expanded") === "true") return;
+        if (demanda?.getAttribute("aria-expanded") === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (sincroniza && !alvo.getClientRects().length) return;
         mostra((atual + 1) % itens.length);
       }, sincroniza ? 9000 : 3500);
     };
@@ -1167,7 +1168,7 @@
     const left=vv?vv.offsetLeft:0, top=vv?vv.offsetTop:0;
     const width=vv?vv.width:document.documentElement.clientWidth;
     const height=vv?vv.height:window.innerHeight;
-    if(rect.bottom<top || rect.top>top+height){close();return;}
+    if(!owner.button.getClientRects().length || rect.bottom<top || rect.top>top+height){close();return;}
     flag.style.maxWidth=Math.min(480,Math.max(120,width-24))+"px";
     const w=flag.offsetWidth,h=flag.offsetHeight;
     let px=mode==="cursor"?x+12:rect.left;
@@ -1202,6 +1203,7 @@
   function fit(){
     states.forEach(({button,items})=>{
       button.style.removeProperty("font-size");
+      button.classList.remove("is-wrap");
       if(!desktop.matches) return;
       const style=getComputedStyle(button);
       const size=parseFloat(style.fontSize);
@@ -1209,7 +1211,11 @@
       if(available<=0) return;
       const range=document.createRange();
       const max=Math.max(...items.map(item=>{range.selectNodeContents(item);return range.getBoundingClientRect().width;}));
-      if(max>available) button.style.fontSize=Math.max(16,size*(available-2)/max)+"px";
+      if(max>available){
+        const fitted=size*(available-2)/max;
+        button.style.fontSize=Math.max(16,fitted)+"px";
+        button.classList.toggle("is-wrap",fitted<16);
+      }
     });
     position();
   }
@@ -1234,6 +1240,9 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
   window.addEventListener("scroll",()=>{if(mode==="cursor")close();else position();},{passive:true,capture:true});
   window.addEventListener("resize",fit,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)close();});
+  window.addEventListener("hashchange",close);
+  window.addEventListener("popstate",close);
   if(window.visualViewport){visualViewport.addEventListener("resize",position);visualViewport.addEventListener("scroll",position);}
   if("ResizeObserver" in window) new ResizeObserver(fit).observe(document.querySelector("#frentes .hm-fr"));
   if(document.fonts) document.fonts.ready.then(fit);
@@ -1241,6 +1250,7 @@
   setInterval(()=>{
     if(reduced.matches || document.hidden || !buttons[0].getClientRects().length) return;
     const s=states[turn++%states.length];
-    if(!s.sincronizada && owner!==s && !s.button.matches(":focus-visible"))next(s);
+    const rect=s.button.getBoundingClientRect();
+    if(!s.sincronizada && rect.bottom>0 && rect.top<innerHeight && owner!==s && !s.button.matches(":focus-visible"))next(s);
   },3000);
 })();

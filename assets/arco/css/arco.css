@@ -2503,3 +2503,17 @@ body{
   .rail.rail--competencias{ --nav-gap:.35rem; gap:.4rem; padding-inline:max(.6rem,env(safe-area-inset-left,0px)) max(.6rem,env(safe-area-inset-right,0px)); }
   .rail.rail--competencias .rail__link{ --nav-fs:.594rem; letter-spacing:.02em; padding-inline:1px; }
 }
+
+/* Menu: um único estado corrente, inclusive nas âncoras da home. */
+.rail.rail--competencias .rail__nav .rail__link[aria-current="location"]{
+  color:var(--tone-ink,var(--ink)); font-weight:600;
+}
+.rail.rail--competencias .rail__nav .rail__link[aria-current="location"]::after{ opacity:1; }
+.rail.rail--competencias .rail__nav .rail__link[data-view="home"]{ --tone:var(--paper); --tone-ink:var(--ink); }
+@media (max-width:820px){
+  /* O nome já conduz à origem; suprime o acesso redundante no espaço curto. */
+  .rail.rail--competencias .rail__nav .rail__link[data-view="home"]{ display:none; }
+  .rail.rail--competencias .rail__index{ min-width:0; overflow-x:auto; scrollbar-width:none; }
+  .rail.rail--competencias .rail__nav{ width:max-content; min-width:100%; }
+  .rail.rail--competencias .rail__link{ min-height:36px; display:inline-flex; align-items:center; }
+}
