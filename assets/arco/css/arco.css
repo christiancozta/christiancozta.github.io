@@ -2523,3 +2523,15 @@ body{
   .rail.rail--competencias .rail__nav{ width:max-content; min-width:100%; }
   .rail.rail--competencias .rail__link{ min-height:36px; display:inline-flex; align-items:center; }
 }
+
+/* Legenda do cordão também pela seção (02/12/2026): com o item marcado por
+   estar na seção (aria-current="location"), o nome do projeto aparece ao
+   lado de "Portfólio", como no hover, e troca com a seção. :where() zera a especificidade, para
+   que o hover (regras acima) continue mandando enquanto o ponteiro está
+   sobre outro item. */
+@media (min-width:821px){
+  .rail:has(:where(.rail__nav > [data-proj][aria-current="location"])) .rail__kicker{ border-left-color:var(--hair-inv); }
+  .rail:has(:where(.rail__nav > [data-proj="echo"][aria-current="location"])) .rail__kicker::before{ content:"ECHO"; }
+  .rail:has(:where(.rail__nav > [data-proj="atrio"][aria-current="location"])) .rail__kicker::before{ content:"ATRIO"; }
+  .rail:has(:where(.rail__nav > [data-proj="cerne"][aria-current="location"])) .rail__kicker::before{ content:"CERNE"; }
+}
