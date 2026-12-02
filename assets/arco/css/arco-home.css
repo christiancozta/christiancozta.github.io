@@ -2417,7 +2417,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* v3, 02/12/2026 (3): a distinção sai de sob o O quê? e assenta na segunda
    linha do Por quê?; as perguntas de demanda (ao lado das wordmarks) em
-   Martian Mono 200 SemiExpanded, 1pt abaixo do corpo anterior, e as suas
+   Martian Mono 300 SemiExpanded, no menor corpo legível, e as suas
    respostas (o balão) no mesmo corpo, em 400; o traço do ATRIO vira o
    marca-texto das métricas do ECHO, no accent do ATRIO, translúcido. */
 .hm-fr--v3 > .hm-fr__beam + .hm-fr__beam{ margin-top:calc(var(--u) * 5 + 3%); }
@@ -2428,11 +2428,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-fr--v3{ --lh:calc(.875rem * 1.5); }
 .hm-fr--v3 .hm-fr__ds{ grid-area:dist; margin:0; align-self:baseline; position:relative; top:var(--lh); }
 .hm-fr--v3 .hm-fr__q--porque{ align-self:baseline; }
-/* corpo da pergunta de demanda: o anterior menos 1pt; o balão acompanha */
-:root{ --dq:calc(clamp(.9375rem, 1.05vw, 1.0625rem) - 1pt); }
+/* corpo da pergunta de demanda: o menor que segue nítido em tela 1x
+   (12px; a 11px a Martian SemiExpanded já embaça); o balão acompanha */
+:root{ --dq:.75rem; }
 .hm .hm-fr--v3 .hm-demand{
-  font-family:"Martian Mono", ui-monospace, monospace; font-weight:200; font-stretch:112.5%;
-  font-size:var(--dq); line-height:1.4; letter-spacing:0;
+  font-family:"Martian Mono", ui-monospace, monospace; font-weight:300; font-stretch:112.5%;
+  font-size:var(--dq); line-height:1.45; letter-spacing:0;
 }
 .hm-fr--v3 .hm-demand__q{ max-width:40ch; }
 .hm-demand-flag{ font-weight:400; font-size:var(--dq); line-height:1.5; }
