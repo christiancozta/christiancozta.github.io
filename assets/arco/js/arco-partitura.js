@@ -1,17 +1,22 @@
-/* ECHO na estante ornamental. Em repouso, a estante é só imagem. O clique abre
-   o modal (<dialog>), enquadra a estante pela altura útil da tela e só então
-   carrega o PLAY (play.html?estante). A estante fica parada: as abas trocam a
-   vista do PLAY (partitura em folha única, montador em duas folhas), que se
-   desdobra dentro da área útil. Ao fechar, o PLAY é descarregado. */
+/* ECHO na estante ornamental.
+   Na página (telas onde o quadro A4 fica legível): a estante ocupa a altura útil
+   da tela, do menu ao pé, e o PLAY (play.html?estante) já está nela, pronto para
+   uso. A folha só rola depois de tocada; até lá, a roda e o toque rolam a página
+   (echo-retida), sem rolagem concorrente.
+   Em telas estreitas: a estante fica em repouso, como imagem, e o clique abre o
+   mesmo palco num modal de tela cheia.
+   Nos dois casos a estante fica parada: as abas trocam a vista do PLAY (partitura
+   em folha única, montador em duas folhas), que se desdobra na área útil. */
 (() => {
   "use strict";
   const raiz = document.querySelector("[data-hm-partitura]");
   if (!raiz) return;
 
-  const modal = raiz.querySelector(".hm-part-modal");
-  if (!modal) return;
+  const palcoEl = raiz.querySelector(".hm-part-modal");
+  if (!palcoEl) return;
   const palco = raiz.querySelector(".hm-part-modal__palco");
   const cena = raiz.querySelector(".hm-part__cena");
+  const caixa = raiz.querySelector(".hm-part__caixa");
   const quadro = raiz.querySelector(".hm-part__frame");
   const painel = raiz.querySelector('[role="tabpanel"]');
   const topo = raiz.querySelector(".hm-part__top");
@@ -33,17 +38,20 @@
   const FOLGA = 12;            /* margem acima e abaixo da estante, no quadro */
   const LEGIVEL = 0.72;        /* abaixo desta escala, o quadro fixo fica ilegível */
 
+  let lugar = "";              /* "pagina" ou "modal"; vazio: em repouso */
+  let modo = "";               /* "quadro" ou "folha" */
   let pendente;
-  let observadores = [];
   let ligada;
-  let modo = "";
+  let ativa = false;
+
+  const railH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-h")) || 0;
 
   function marca(vista) {
     abas.forEach(aba => {
-      const ativa = aba.dataset.vista === vista;
-      aba.setAttribute("aria-selected", String(ativa));
-      aba.tabIndex = ativa ? 0 : -1;
-      if (ativa) painel.setAttribute("aria-labelledby", aba.id);
+      const sim = aba.dataset.vista === vista;
+      aba.setAttribute("aria-selected", String(sim));
+      aba.tabIndex = sim ? 0 : -1;
+      if (sim) painel.setAttribute("aria-labelledby", aba.id);
     });
   }
 
@@ -62,8 +70,15 @@
     if (vista === "partitura" && montador) janela.location.hash = "";
   }
 
+  /* Na página, alinha a estante logo abaixo do menu. */
+  function sobe() {
+    if (lugar !== "pagina") return;
+    const y = palcoEl.getBoundingClientRect().top - railH();
+    if (Math.abs(y) > 4) window.scrollBy({ top: y, behavior: semMovimento.matches ? "instant" : "smooth" });
+  }
+
   abas.forEach((aba, i) => {
-    aba.addEventListener("click", () => mostra(aba.dataset.vista));
+    aba.addEventListener("click", () => { mostra(aba.dataset.vista); ativaFolha(true); sobe(); });
     aba.addEventListener("keydown", e => {
       const destinos = { ArrowRight: 1 - i, ArrowLeft: 1 - i, Home: 0, End: 1 };
       const destino = destinos[e.key];
@@ -74,22 +89,34 @@
     });
   });
 
-  /* O modo do PLAY acompanha o enquadramento: quadro fixo ou folha que rola. */
+  /* ---------- folha retida ou ativa ---------- */
   function ajustaDoc() {
     const doc = embutido();
-    if (doc) doc.documentElement.classList.toggle("echo-quadro", modo === "quadro");
+    if (!doc) return;
+    doc.documentElement.classList.toggle("echo-quadro", modo === "quadro");
+    doc.documentElement.classList.toggle("echo-retida", lugar === "pagina" && !ativa);
+  }
+  function ativaFolha(sim) {
+    sim = sim || lugar !== "pagina";
+    if (ativa === sim) return;
+    ativa = sim;
+    palcoEl.toggleAttribute("data-ativa", sim && lugar === "pagina");
+    ajustaDoc();
   }
 
   function liga() {
     const doc = embutido();
     if (!doc || doc === ligada) return;
     ligada = doc;
-    observadores.forEach(o => o.disconnect());
-    observadores = [];
     ajustaDoc();
     quadro.contentWindow.addEventListener("play:estante", () => {
       marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
     });
+    /* tocar a folha (ou chegar a ela pelo teclado) a libera para rolar;
+       sair dela com o ponteiro devolve a roda à página */
+    doc.addEventListener("pointerdown", () => ativaFolha(true), true);
+    doc.addEventListener("focusin", () => ativaFolha(true));
+    doc.documentElement.addEventListener("mouseleave", () => { if (lugar === "pagina") ativaFolha(false); });
     if (pendente) {
       mostra(pendente);
       pendente = undefined;
@@ -97,15 +124,38 @@
       marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
     }
   }
+  /* o foco que volta à página devolve a roda à página */
+  document.addEventListener("focusin", e => {
+    if (lugar === "pagina" && e.target !== quadro) ativaFolha(false);
+  });
+  caixa.addEventListener("pointerleave", () => { if (lugar === "pagina") ativaFolha(false); });
+
+  function carrega() {
+    if (!quadro.getAttribute("src") || quadro.getAttribute("src") === "about:blank") {
+      quadro.removeAttribute("data-pronto");
+      ligada = undefined;
+      quadro.src = quadro.dataset.src;
+    }
+  }
+  function descarrega() {
+    quadro.removeAttribute("data-pronto");
+    quadro.src = "about:blank";
+    ligada = undefined;
+  }
 
   /* ---------- enquadramento ---------- */
   function px(v) { return Math.round(v * 100) / 100 + "px"; }
+  function escalaQuadro(vw, vh) {
+    const barra = topo.offsetHeight || 44;
+    return Math.min((vh - barra - 2 * FOLGA) / (EST.base - EST.alto), (vw - 2 * FOLGA) / EST.w);
+  }
   function enquadra() {
-    if (!modal.open) return;
+    if (!lugar) return;
     const vw = palco.clientWidth, vh = palco.clientHeight;
+    if (!vw || !vh) return;
     const barra = topo.offsetHeight || 44;
     const util = vh - barra - 2 * FOLGA;
-    const kq = Math.min(util / (EST.base - EST.alto), (vw - 2 * FOLGA) / EST.w);
+    const kq = escalaQuadro(vw, vh);
     let k, cx, cy, zx, zy, zw, zh;
     if (kq >= LEGIVEL) {
       /* Quadro: a estante, sem o pedestal, ocupa a altura útil; as folhas
@@ -126,7 +176,7 @@
       zy = barra + FOLGA - cy;
       zh = (ZONA.y + ZONA.h) * k - zy;
     }
-    const s = modal.style;
+    const s = palcoEl.style;
     s.setProperty("--k", k.toFixed(5));
     s.setProperty("--q", (zw / A4.w).toFixed(5));
     s.setProperty("--cx", px(cx));
@@ -136,25 +186,79 @@
     s.setProperty("--zy", px(zy));
     s.setProperty("--zw", px(zw));
     s.setProperty("--zh", px(zh));
-    modal.dataset.modo = modo;
+    palcoEl.dataset.modo = modo;
     ajustaDoc();
   }
 
+  /* Na página, cabe o quadro legível na altura útil (do menu ao pé da tela)? */
+  function cabeNaPagina() {
+    const vw = document.documentElement.clientWidth;
+    const vh = innerHeight - railH();
+    return escalaQuadro(vw, vh) >= LEGIVEL;
+  }
+
+  /* ---------- na página ---------- */
+  let observador;
+  function poeNaPagina() {
+    if (lugar === "modal") return;
+    const h = Math.round(innerHeight - railH());
+    const mudou = lugar !== "pagina" || palcoEl.style.getPropertyValue("--palco-h") !== h + "px";
+    if (lugar !== "pagina") {
+      lugar = "pagina";
+      ativa = false;
+      raiz.dataset.lugar = "pagina";
+      palcoEl.dataset.lugar = "pagina";
+      palcoEl.setAttribute("role", "region");
+      palcoEl.setAttribute("aria-label", "ECHO: playbook da metodologia");
+      palcoEl.removeAttribute("aria-labelledby");
+      if (!palcoEl.open) {
+        /* show() leva o foco à primeira aba; na página, o foco e a rolagem ficam onde estavam */
+        const antes = document.activeElement, x = scrollX, y = scrollY;
+        palcoEl.show();
+        if (antes && antes !== document.body && antes.focus) antes.focus({ preventScroll: true });
+        else if (palcoEl.contains(document.activeElement)) document.activeElement.blur();
+        if (scrollX !== x || scrollY !== y) scrollTo(x, y);
+      }
+      marca("partitura");
+      /* o PLAY desce quando a estante se aproxima da tela */
+      observador = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { carrega(); observador.disconnect(); }
+      }, { rootMargin: "800px 0px" });
+      observador.observe(palcoEl);
+    }
+    palcoEl.style.setProperty("--palco-h", h + "px");
+    enquadra();
+    if (mudou) raiz.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
+  }
+  function tiraDaPagina() {
+    if (lugar !== "pagina") return;
+    observador?.disconnect();
+    palcoEl.close();
+    descarrega();
+    lugar = "";
+    delete raiz.dataset.lugar;
+    delete palcoEl.dataset.lugar;
+    palcoEl.removeAttribute("data-ativa");
+    palcoEl.removeAttribute("role");
+    palcoEl.removeAttribute("aria-label");
+    palcoEl.setAttribute("aria-labelledby", "echo-tab-partitura");
+    raiz.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
+  }
+
+  /* ---------- modal (telas estreitas) ---------- */
   /* A retícula do palco continua a da página: mesma origem, já rolada. */
   function alinhaReticula() {
-    const hm = modal.closest(".hm") || document.querySelector(".hm");
+    const hm = palcoEl.closest(".hm") || document.querySelector(".hm");
     if (!hm) return;
     const est = getComputedStyle(hm);
     const cel = parseFloat(est.backgroundSize.split(" ")[1]) || 0;
     if (!cel) return;
     const origem = parseFloat(est.backgroundPositionY) || 0;
-    const topoHm = hm.getBoundingClientRect().top;
-    const y = ((topoHm + origem) % cel + cel) % cel;
-    modal.style.setProperty("--ret-modal", px(y));
+    const y = ((hm.getBoundingClientRect().top + origem) % cel + cel) % cel;
+    palcoEl.style.setProperty("--ret-modal", px(y));
   }
 
-  /* FLIP: do retângulo da miniatura ao da cena (no quadro, a miniatura é a
-     mesma composição, recortada abaixo da base). */
+  /* FLIP: do retângulo da miniatura ao da cena (só no quadro). */
   function voo(fechando) {
     if (semMovimento.matches || modo !== "quadro" || !cena.animate) return Promise.resolve();
     const de = miniatura.getBoundingClientRect();
@@ -185,46 +289,45 @@
   }
 
   async function abre() {
-    if (modal.open) return;
+    if (lugar) return;
+    lugar = "modal";
+    ativa = true;
+    palcoEl.dataset.lugar = "modal";
     marca("partitura");
     pendente = undefined;
     alinhaReticula();
-    modal.showModal();
+    palcoEl.showModal();
     trava(true);
     enquadra();
-    modal.dataset.anima = "abre";
+    palcoEl.dataset.anima = "abre";
     gatilho.setAttribute("aria-expanded", "true");
     await voo(false);
-    delete modal.dataset.anima;
-    if (!quadro.getAttribute("src") || quadro.getAttribute("src") === "about:blank") {
-      quadro.removeAttribute("data-pronto");
-      quadro.src = quadro.dataset.src;
-    }
+    delete palcoEl.dataset.anima;
+    carrega();
     abas[0].focus({ preventScroll: true });
   }
 
   let fechando = false;
   async function fecha() {
-    if (!modal.open || fechando) return;
+    if (lugar !== "modal" || fechando) return;
     fechando = true;
-    modal.dataset.anima = "fecha";
+    palcoEl.dataset.anima = "fecha";
     await voo(true);
     cena.getAnimations().forEach(a => a.cancel());
-    modal.close();
-    delete modal.dataset.anima;
+    palcoEl.close();
+    delete palcoEl.dataset.anima;
+    delete palcoEl.dataset.lugar;
     trava(false);
-    quadro.removeAttribute("data-pronto");
-    quadro.src = "about:blank";
-    ligada = undefined;
-    observadores.forEach(o => o.disconnect());
-    observadores = [];
+    descarrega();
+    lugar = "";
     gatilho.setAttribute("aria-expanded", "false");
     gatilho.focus({ preventScroll: true });
     fechando = false;
+    situa();
   }
 
   /* Esc: no montador, volta à partitura; na partitura, fecha o modal. */
-  modal.addEventListener("cancel", e => {
+  palcoEl.addEventListener("cancel", e => {
     e.preventDefault();
     if (abas[1].getAttribute("aria-selected") === "true") {
       mostra("partitura");
@@ -236,10 +339,23 @@
   gatilho.setAttribute("aria-expanded", "false");
   gatilho.addEventListener("click", abre);
   raiz.querySelector("[data-hm-part-fecha]").addEventListener("click", fecha);
-  addEventListener("resize", enquadra, { passive: true });
+
+  /* ---------- onde a estante fica ---------- */
+  function situa() {
+    if (lugar === "modal") { enquadra(); return; }
+    if (cabeNaPagina()) poeNaPagina();
+    else tiraDaPagina();
+  }
+  let raf = 0;
+  addEventListener("resize", () => {
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; situa(); });
+  }, { passive: true });
   quadro.addEventListener("load", () => {
     if (embutido()) quadro.dataset.pronto = "";
     liga();
   });
-  if (quadro.contentDocument?.readyState === "complete") liga();
+  /* --rail-h é medido pelo arco-shell.js; a primeira situação espera o layout */
+  if (document.readyState === "complete") situa();
+  else addEventListener("load", situa, { once: true });
+  requestAnimationFrame(situa);
 })();

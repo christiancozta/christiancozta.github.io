@@ -2218,6 +2218,23 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-part-modal[data-anima="fecha"] .hm-part__top{ animation-direction:reverse; }
 @keyframes hm-part-acende{ from{ opacity:0; } }
 
+/* Na página (arco-partitura.js, onde o quadro A4 fica legível): o mesmo palco,
+   fora do modal, ocupa a largura da tela e a altura útil (do menu ao pé).
+   A miniatura sai; a estante, já com o PLAY, fica no lugar dela. A folha só
+   rola depois de tocada (data-ativa); até lá, a roda rola a página. */
+.hm-part[data-lugar="pagina"] .hm-part__gatilho{ display:none; }
+.hm-part-modal[data-lugar="pagina"]{
+  position:relative; inset:auto; z-index:auto; display:block;
+  width:calc(100vw - var(--sbw, 0px)); height:var(--palco-h, calc(100dvh - var(--rail-h, 54px)));
+  margin:0 0 0 calc(50% - (100vw - var(--sbw, 0px)) / 2);
+  scroll-margin-top:var(--rail-h, 0px);
+}
+.hm-part-modal[data-lugar="pagina"] .hm-part-modal__palco::before{ content:none; }
+.hm-part-modal[data-lugar="pagina"] .hm-part-modal__x{ display:none; }
+.hm-part-modal[data-lugar="pagina"] .hm-part__top{
+  left:var(--cx, 0px); right:auto; width:var(--cw, 100%); padding-inline:0; background:none;
+}
+
 @media (prefers-reduced-motion: reduce){
   .hm-part__miniatura{ transition:none; }
   .hm-part-modal[data-anima] .hm-part-modal__palco::before,
