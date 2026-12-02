@@ -2106,22 +2106,23 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* ==========================================================================
    ECHO: estante ornamental (02/12/2026)
-   Em repouso, a gravura da estante com a partitura em folha única, em imagem
-   (partitura-repouso.webp, fundo transparente: a retícula aparece nos vãos).
-   O clique abre um <dialog> que ocupa a tela sobre o mesmo papel e a mesma
-   retícula; a estante cresce até a altura útil da tela e o pedestal segue
-   abaixo dela, sem enquadramento. A estante não se move entre a partitura e
-   o montador: só as folhas, sobre a base, se desdobram.
-   Geometria (arco-partitura.js): a gravura (estante.webp) mede 1045 × 1186;
-   a folha pousa centrada na base (y = 650), em proporção A4 deitada; nela
-   entra o PLAY num quadro A4 de 1028 × 727 (arco-partitura.js).
-   --k  escala da gravura; --cx/--cy  canto da gravura na tela;
-   --zx/--zy/--zw/--zh  área útil das folhas; --q  escala do quadro do PLAY.
+   Em repouso, a gravura da estante com a partitura pousada, em imagem
+   (partitura-repouso.webp, fundo transparente: a retícula aparece nos vãos),
+   tão grande quanto a altura útil da tela permite (do menu ao pé, com o
+   rótulo). O clique abre um <dialog> sobre o mesmo papel e a mesma retícula:
+   a folha sai da estante e cresce até a tela; a estante não aparece.
+   A imagem de repouso é composta a partir da gravura sem folha (estante.webp,
+   1045 × 1186) e do PLAY no quadro A4 da estante (1028 × 727).
+   Variáveis (arco-partitura.js): --zx/--zy/--zw/--zh  a folha aberta;
+   --q  escala do quadro do PLAY; --ph-*  a folha da imagem de repouso.
    ========================================================================== */
 .hm-part__gatilho{
   appearance:none; -webkit-appearance:none;
   display:flex; flex-direction:column; align-items:center;
-  width:min(100%, calc(var(--stage-max-h) * .82)); margin:0 auto; padding:0;
+  /* a imagem (1672 × 1360) ocupa a altura útil, descontados o menu, a folga
+     de cima e o rótulo; a largura acompanha, até a da coluna */
+  width:min(100%, calc((100dvh - var(--rail-h, 54px) - 7.5rem) * 1672 / 1360));
+  margin:0 auto; padding:0;
   border:0; background:none; color:var(--ink); font:inherit; cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
@@ -2149,9 +2150,9 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 }
 .hm-part-modal:not([open]){ display:none; }
 .hm-part-modal::backdrop{ background:transparent; }
-/* o palco: o papel e a retícula da página, alinhados a ela (--ret-modal) */
 /* overflow:clip, não hidden: o foco dentro do PLAY não pode rolar o palco */
 .hm-part-modal__palco{ position:absolute; inset:0; overflow:clip; }
+/* o palco: o papel e a retícula da página, alinhados a ela (--ret-modal) */
 .hm-part-modal__palco::before{
   content:""; position:absolute; inset:0;
   background-color:var(--paper);
@@ -2173,24 +2174,16 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-part-modal__x:hover{ text-decoration:underline; text-underline-offset:.3em; }
 .hm-part-modal__x:focus-visible{ outline:2px solid var(--ink); outline-offset:-2px; }
 
-/* a cena: a gravura e, à frente dela, a área útil das folhas */
-.hm-part__cena{
-  position:absolute; left:0; top:0;
-  width:calc(1045px * var(--k, 1)); height:calc(1186px * var(--k, 1));
-  transform:translate(var(--cx, 0px), var(--cy, 0px)); transform-origin:0 0;
-}
-.hm-part__estante{
-  position:absolute; inset:0; display:block; width:100%; height:100%;
-  pointer-events:none; user-select:none; -webkit-user-drag:none;
-}
+/* a folha aberta */
 .hm-part__caixa{
   position:absolute; left:var(--zx, 0px); top:var(--zy, 0px);
   width:var(--zw, 0px); height:var(--zh, 0px);
+  transform-origin:0 0;
 }
 /* enquanto o PLAY carrega, a folha da imagem de repouso segura o lugar, no mesmo ponto */
 .hm-part-modal[data-modo="quadro"] .hm-part__caixa{
   background:url("../showcase/partitura-repouso.webp") no-repeat
-    calc(-1 * var(--zx, 0px)) calc(-1 * var(--zy, 0px)) / calc(1045px * var(--k, 1)) auto;
+    var(--ph-x, 0px) var(--ph-y, 0px) / var(--ph-w, 100%) auto;
 }
 .hm-part-modal[data-modo="folha"] .hm-part__caixa{
   background:var(--paper);
@@ -2211,29 +2204,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 }
 .hm-part-modal .hm-part__frame[data-pronto]{ opacity:1; }
 
-/* abertura: o papel do palco acende; a cena vem do lugar da miniatura */
+/* abertura: o papel do palco acende; a folha vem do seu lugar na estante */
 .hm-part-modal[data-anima] .hm-part-modal__palco::before,
 .hm-part-modal[data-anima] .hm-part__top{ animation:hm-part-acende .45s var(--ease) both; }
 .hm-part-modal[data-anima="fecha"] .hm-part-modal__palco::before,
 .hm-part-modal[data-anima="fecha"] .hm-part__top{ animation-direction:reverse; }
 @keyframes hm-part-acende{ from{ opacity:0; } }
-
-/* Na página (arco-partitura.js, onde o quadro A4 fica legível): o mesmo palco,
-   fora do modal, ocupa a largura da tela e a altura útil (do menu ao pé).
-   A miniatura sai; a estante, já com o PLAY, fica no lugar dela. A folha só
-   rola depois de tocada (data-ativa); até lá, a roda rola a página. */
-.hm-part[data-lugar="pagina"] .hm-part__gatilho{ display:none; }
-.hm-part-modal[data-lugar="pagina"]{
-  position:relative; inset:auto; z-index:auto; display:block;
-  width:calc(100vw - var(--sbw, 0px)); height:var(--palco-h, calc(100dvh - var(--rail-h, 54px)));
-  margin:0 0 0 calc(50% - (100vw - var(--sbw, 0px)) / 2);
-  scroll-margin-top:var(--rail-h, 0px);
-}
-.hm-part-modal[data-lugar="pagina"] .hm-part-modal__palco::before{ content:none; }
-.hm-part-modal[data-lugar="pagina"] .hm-part-modal__x{ display:none; }
-.hm-part-modal[data-lugar="pagina"] .hm-part__top{
-  left:var(--cx, 0px); right:auto; width:var(--cw, 100%); padding-inline:0; background:none;
-}
 
 @media (prefers-reduced-motion: reduce){
   .hm-part__miniatura{ transition:none; }
