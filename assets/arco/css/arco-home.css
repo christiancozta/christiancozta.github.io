@@ -399,7 +399,7 @@ html.hm-amplo{ overflow:hidden; }
 .hm-piece:focus-visible{ outline:2px solid var(--atrio); outline-offset:-2px; }
 
 /* ==========================================================================
-   05 — RASTRO: o índice aberto, por local de atuação, com as leituras da
+   06 — RASTRO: o índice aberto, por local de atuação, com as leituras da
    finalização e da fila. Tinta #2C2C2C e papel #FCFCFC; os accents dos
    projetos só pintam as linhas que alimentam os cartões das aplicações.
    ========================================================================== */
@@ -460,7 +460,8 @@ html.hm-amplo{ overflow:hidden; }
 .hm-ix__tag[aria-pressed="true"]{ color:#2C2C2C; border-bottom-color:#2C2C2C; }
 .hm-ix__tag:hover{ color:#2C2C2C; }
 
-.hm-ix{ width:100%; border-collapse:collapse; background:#FCFCFC; }
+/* o papel da tabela deixa a retícula aparecer pela metade */
+.hm-ix{ width:100%; border-collapse:collapse; background:rgba(252,252,252,.5); }
 /* colunas fixas: a tabela não muda de desenho ao abrir ou fechar um local */
 .hm-ix{ table-layout:fixed; }
 .hm-ix__c1{ width:14%; }
@@ -474,7 +475,7 @@ html.hm-amplo{ overflow:hidden; }
 .hm-fila__ax{ font-variant-numeric:tabular-nums; }
 /* uma só tabela, um só cabeçalho, preso sob o cordão */
 .hm-ix thead th{
-  position:sticky; top:var(--rail-h, 54px); z-index:1; background:#FCFCFC;
+  position:sticky; top:var(--rail-h, 54px); z-index:1; background:transparent;
   padding:var(--u) var(--u) var(--u) 0; text-align:left; border-bottom:1px solid #2C2C2C;
   font-family:var(--f-micro); font-size:.504rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(44,44,44,.6);
@@ -496,6 +497,28 @@ html.hm-amplo{ overflow:hidden; }
 .hm-ix__s a:hover,
 .hm-ix__s a:focus-visible{ color:#2C2C2C; text-decoration-color:#2C2C2C; }
 .hm-ix__calc{ color:#2C2C2C; }
+
+/* preso sob o cordão, o cabeçalho volta ao papel cheio (arco-home.js) */
+.hm-ix.is-preso thead th{ background:#FCFCFC; }
+
+/* ordenadores: o cabeçalho inteiro é o botão; a seta diz o sentido */
+.hm-ix__ord{
+  appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:6px;
+  min-height:28px; margin:0; padding:0; border:0; border-radius:0; background:none;
+  font:inherit; letter-spacing:inherit; text-transform:inherit; text-align:left; color:inherit; cursor:pointer;
+}
+.hm-ix__ord i{
+  flex:none; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg); opacity:.35;
+}
+.hm-ix__ord:hover,
+.hm-ix th[aria-sort="ascending"] .hm-ix__ord,
+.hm-ix th[aria-sort="descending"] .hm-ix__ord{ color:#2C2C2C; }
+.hm-ix__ord:hover i{ opacity:.7; }
+.hm-ix th[aria-sort="ascending"] .hm-ix__ord i,
+.hm-ix th[aria-sort="descending"] .hm-ix__ord i{ opacity:1; }
+.hm-ix th[aria-sort="ascending"] .hm-ix__ord i{ transform:translateY(2px) rotate(225deg); }
+.hm-ix__ord:focus-visible{ outline:2px solid #2C2C2C; outline-offset:2px; }
 
 /* A seta revela os indicadores que só aparecem no índice. */
 .hm-rastro.is-tabbed .hm-ix:not(.is-open) .is-extra{ display:none; }
@@ -617,7 +640,7 @@ html.hm-amplo{ overflow:hidden; }
 .hm-rx__links a{ color:#2C2C2C; text-decoration:underline; text-decoration-color:rgba(44,44,44,.35); text-underline-offset:.25em; }
 
 /* ==========================================================================
-   06 — LASTRO: índice relacional em três colunas fixas, de duas macrocolunas
+   05 — LASTRO: índice relacional em três colunas fixas, de duas macrocolunas
    cada (2 a 4, 4 a 6, 6 a 8): competência → termo de mercado → projeto e
    evidência. Em repouso, só a primeira; as demais abrem sob demanda, sem
    deslocar nem redimensionar as anteriores, e o espaço das que não foram
@@ -674,7 +697,7 @@ html.hm-amplo{ overflow:hidden; }
   display:flex; align-items:center; justify-content:space-between; gap:var(--g);
   width:100%; margin:0; padding:calc(var(--u) * 1.25) var(--g);
   border:0; border-bottom:1px solid rgba(44,44,44,.14); border-radius:0;
-  background:#FCFCFC; color:#2C2C2C; text-align:left;
+  background:rgba(252,252,252,.5); color:#2C2C2C; text-align:left;
   font-family:var(--f-display); font-weight:700; font-size:.9rem; line-height:1.25;
   letter-spacing:-.015em;
 }
@@ -696,8 +719,8 @@ html.hm-amplo{ overflow:hidden; }
 }
 
 /* terceira coluna: só a tag e, abaixo, o texto, na mesma margem esquerda;
-   o papel cobre a retícula sob a evidência, como nas listas */
-.lx__ev{ background:#FCFCFC; }
+   o papel deixa a retícula aparecer pela metade, como nas listas */
+.lx__ev{ background:rgba(252,252,252,.5); }
 .lx__e{ padding:calc(var(--u) * 1.25) var(--g) calc(var(--u) * 1.5); border-bottom:1px solid rgba(44,44,44,.14); }
 .lx__e p{
   margin:var(--u) 0 0;
@@ -728,7 +751,7 @@ html.hm-amplo{ overflow:hidden; }
 
 
 /* Fronteira: o limite declarado, na tinta cheia que o ARCO reserva a ela.
-   A faixa vai de ponta a ponta, como a de rastro ≠ lastro; o texto segue
+   A faixa vai de ponta a ponta, como a de lastro ≠ rastro; o texto segue
    nas colunas do painel (2 | 4 macrocolunas). */
 .hm-front{
   grid-column:1 / -1; grid-row:5; align-self:start;
@@ -826,6 +849,12 @@ html.hm-amplo{ overflow:hidden; }
   .hm-ix__more{ display:block!important; padding:0!important; border-bottom:0!important; }
   .hm-ix__more td{ display:block; }
   .hm-rastro:not(.is-tabbed) .hm-ix__more{ display:none!important; }
+  /* os ordenadores ficam numa faixa só, acima das linhas */
+  .hm-rastro.is-tabbed .hm-ix thead{ display:block; }
+  .hm-ix thead tr{ display:flex; flex-wrap:wrap; gap:0 var(--g); padding:var(--u) 0; border-bottom:1px solid #2C2C2C; }
+  .hm-ix thead th{ position:static; padding:0; border:0; background:none; }
+  .hm-ix.is-preso thead th{ background:none; }
+  .hm-ix__ord{ min-height:36px; }
   .hm-ix__locais{ grid-template-columns:max-content minmax(0, 1fr); }
   .hm-ix__locais span:last-child{ grid-column:2; }
   #rx-fin, #rx-fila, .hm-rx__foot{ grid-template-columns:minmax(0, 1fr); row-gap:calc(var(--u) * 3); }
@@ -1220,7 +1249,7 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
   .hm--dossie .hm-proj--echo::after{ grid-row:4; }
 }
 
-/* ---------- contato, no fecho do lastro ---------- */
+/* ---------- contato, no fecho do rastro ---------- */
 .hm-contato{
   grid-column:2 / 8; grid-row:6; align-self:start;
   display:grid; grid-template-columns:2fr 4fr; align-items:start; gap:var(--g);
@@ -1376,10 +1405,10 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
 
 /* ---------- CERNE: Fundamento (subseção do painel AI Governance) ----------
    O conceito autoral, reduzido, em coluna única e corpo menor: autoria,
-   delimitação, formulação canônica, a fórmula operacional (rastro e lastro)
-   e a referência. A distinção rastro ≠ lastro fecha o painel numa faixa
+   delimitação, formulação canônica, a fórmula operacional (lastro e rastro)
+   e a referência. A distinção lastro ≠ rastro fecha o painel numa faixa
    #2C2C2C de ponta a ponta, com a legenda das distinções do hero, e passa
-   a vez ao painel rastro. */
+   a vez ao painel lastro. */
 .hm-fund{
   display:flex; flex-direction:column; gap:calc(var(--u) * 2.5);
   padding:calc(var(--u) * 6) var(--g) calc(var(--u) * 6);

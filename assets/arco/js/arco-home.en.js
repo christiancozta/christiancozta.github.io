@@ -245,6 +245,75 @@
       tags.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       if (tabela) tabela.dataset.tag = b.dataset.tag;
     }));
+    /* Ordenadores do índice: cada cabeçalho vira botão. A Figura ordena do
+       maior para o menor dentro de cada espécie de número, nesta ordem:
+       porcentagens, pontos percentuais, números, tempos. As demais colunas
+       ordenam alfabeticamente; no empate, decide a coluna à esquerda, e assim
+       por diante até a Figura. O segundo toque no mesmo cabeçalho devolve a
+       ordem de repouso. A seta e os indicadores ocultos seguem como estão. */
+    if (tabela && tabela.tBodies[0]){
+      const corpo = tabela.tBodies[0];
+      const mais = corpo.querySelector(".hm-ix__more");
+      const linhas = [...corpo.rows].filter(r => r !== mais);
+      linhas.forEach((r, i) => { r.dataset.ord = String(i); });
+      const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+      const lingua = en ? "en" : "pt-BR";
+      const num = t => Number(en ? t.replace(/,/g, "") : t.replace(/\./g, "").replace(",", "."));
+      const figura = txt => {
+        const t = txt.replace(/−/g, "-").replace(/\s+/g, " ").trim();
+        let m;
+        if ((m = t.match(/^([+-]?[\d.,]+)\s*%$/))) return [0, num(m[1])];
+        if ((m = t.match(/^([+-]?[\d.,]+)\s*p\.?\s?p\.?$/i))) return [1, num(m[1])];
+        if ((m = t.match(/^([\d.,]+)\s*(d|min|s)$/))) return [3, num(m[1]) * ({d:86400, min:60, s:1})[m[2]]];
+        if ((m = t.match(/^([\d.,]+)\s+(?:de|of)\s+([\d.,]+)$/))) return [2, num(m[1]) + num(m[1]) / (num(m[2]) || 1) / 1e3];
+        return [2, num(t)];
+      };
+      const texto = (r, c) => (r.cells[c]?.textContent || "").replace(/\s+/g, " ").trim();
+      const cmp = (a, b, c) => {
+        if (c === 0){
+          const [ga, va] = figura(texto(a, 0)), [gb, vb] = figura(texto(b, 0));
+          return ga - gb || vb - va || a.dataset.ord - b.dataset.ord;
+        }
+        return texto(a, c).localeCompare(texto(b, c), lingua, {numeric:true, sensitivity:"base"}) || cmp(a, b, c - 1);
+      };
+      const ths = [...tabela.tHead.rows[0].cells];
+      let ativa = -1;
+      const ordena = c => {
+        ativa = ativa === c ? -1 : c;
+        const ordem = ativa < 0 ? [...linhas].sort((a, b) => a.dataset.ord - b.dataset.ord)
+                                : [...linhas].sort((a, b) => cmp(a, b, ativa));
+        ordem.forEach(r => corpo.insertBefore(r, mais));
+        ths.forEach((th, k) => {
+          th.setAttribute("aria-sort", k !== ativa ? "none" : k === 0 ? "descending" : "ascending");
+        });
+        snap(rastro);
+      };
+      ths.forEach((th, c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "hm-ix__ord";
+        b.append(...th.childNodes);
+        const seta = document.createElement("i");
+        seta.setAttribute("aria-hidden", "true");
+        b.append(seta);
+        th.append(b);
+        th.setAttribute("aria-sort", "none");
+        b.addEventListener("click", () => ordena(c));
+      });
+
+      /* O cabeçalho preso sob o cordão volta ao papel cheio, para que as
+         linhas que passam por baixo não se misturem a ele. */
+      const cab = tabela.tHead;
+      let pedido = 0;
+      const prende = () => {
+        pedido = 0;
+        const t = tabela.getBoundingClientRect().top;
+        const h = cab.rows[0].cells[0].getBoundingClientRect().top;
+        tabela.classList.toggle("is-preso", h - t > 1);
+      };
+      addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(prende); }, {passive:true, capture:true});
+      prende();
+    }
   }
 
   /* ---------- figura presa à retícula ----------
