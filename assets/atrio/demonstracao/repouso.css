@@ -32,7 +32,7 @@
 .ld-gatilho{
   appearance:none; -webkit-appearance:none;
   display:flex; flex-direction:column; align-items:center;
-  width:min(100%, var(--instrument-anchor-h) * 1376 / 970);
+  width:min(100%, var(--instrument-anchor-h) * 1271 / 905);
   margin:0; padding:0; border:0; background:none; color:var(--ink);
   font:inherit; cursor:default;
   -webkit-tap-highlight-color:transparent;
@@ -49,7 +49,7 @@
 }
 .ld-relogio__marca{ font:650 clamp(.8rem, 1.05vw, 1.2rem)/1 "Science Gothic", var(--f-display, sans-serif); letter-spacing:.02em; }
 .ld-relogio__marca em{ font-style:normal; color:var(--ld-acc); }
-.ld-relogio__inst{ position:relative; display:block; width:100%; height:var(--instrument-anchor-h); aspect-ratio:1376 / 970; }
+.ld-relogio__inst{ position:relative; display:block; width:100%; height:var(--instrument-anchor-h); aspect-ratio:1271 / 905; }
 .ld-relogio__corpo, .ld-relogio__mostra{ position:absolute; inset:0; width:100%; height:100%; }
 .ld-relogio__corpo{ clip-path:inset(15.85% 0 0); }
 .ld-relogio__mostra{ overflow:visible; }
@@ -153,7 +153,7 @@
   .ld-repouso{ padding-inline:var(--g); }
   .ld-gatilho{
     /* Quando o foróptero chega às margens, o relógio acompanha a mesma redução. */
-    width:min(100% * 1376 / 970 / 1.5 / var(--cerne-optical-scale), var(--instrument-anchor-h) * 1376 / 970);
+    width:min(100% * 1271 / 905 / 1.5 / var(--cerne-optical-scale), var(--instrument-anchor-h) * 1271 / 905);
   }
 }
 
@@ -199,3 +199,20 @@
   .ld-gatilho[data-ld-pronto]:not([data-ld-apertado]):not([aria-expanded="true"]) .ld-gatilho__seta{ opacity:.5; }
   .ld-relogio__botao[data-dono="humano"] .ld-relogio__poco img{ animation:none !important; }
 }
+
+/* ==========================================================================
+   Nova gravura do relógio (02/12/2026)
+   A gravura completa (assets/atrio/ratio/relogio-gravura-fonte.webp) entra em
+   camadas, sem redesenho (assets/atrio/ratio/gravura.py): o corpo, sem fundo,
+   sem os textos dos mostradores e sem as cúpulas dos botões; as cúpulas, que
+   afundam no colar desenhado no corpo; e os textos, em SVG, que o EN traduz.
+   O mostrador da IA é vermelho na gravura: seu texto vai em papel.
+   Medidas em % da gravura recortada (1271 × 905).
+   ========================================================================== */
+.ld-relogio__corpo{ clip-path:none; }
+.ld-relogio__botao{ height:13.702%; }
+.ld-relogio__botao[data-dono="ia"]{ left:18.725%; width:16.05%; }
+.ld-relogio__botao[data-dono="humano"]{ left:65.303%; width:16.365%; }
+.ld-relogio__botao::after{ content:none; }
+.ld-relogio__poco{ inset:0; }
+.ld-relogio__mostra .ld-relogio__ia text{ fill:var(--paper); stroke:none; }
