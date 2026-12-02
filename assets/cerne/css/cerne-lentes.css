@@ -1,4 +1,5 @@
-/* Foróptero do CERNE. As duas janelas HTML seguem os centros da gravura 3:2. */
+/* Foróptero do CERNE. As duas janelas HTML seguem os centros da gravura
+   (1280 × 1046, assets/cerne/fonte/gravura.py imprime as medidas). */
 .cl{
   margin:0; padding:var(--g,16px) var(--g,16px) calc(var(--u,8px) * 3);
   color:#2C2C2C; container:foroptero / inline-size;
@@ -49,10 +50,10 @@
   font:500 .625rem/1.35 var(--f-micro,"Martian Mono",monospace);
 }
 .cl__inst{
-  /* A gravura de 1200 × 800 tem 760px de altura visível. */
+  /* A gravura de 1280 × 1046 tem 6px de folga em volta. */
   --cl-h:calc(var(--instrument-anchor-h) * var(--cerne-optical-scale));
-  position:relative; width:min(100%, var(--cl-h) * 3 / 2); margin:0 auto;
-  height:var(--cl-h); aspect-ratio:3 / 2; container-type:inline-size;
+  position:relative; width:min(100%, var(--cl-h) * 1280 / 1046); margin:0 auto;
+  height:var(--cl-h); aspect-ratio:1280 / 1046; container-type:inline-size;
 }
 @media (max-width:900px){
   .cl__inst{ height:auto; }
@@ -62,12 +63,12 @@
   object-fit:contain; pointer-events:none; user-select:none;
 }
 .cl__jan{
-  position:absolute; top:38.6%; width:13.64%; aspect-ratio:1;
+  position:absolute; top:39.77%; width:15.78%; aspect-ratio:1;
   border-radius:50%; overflow:hidden; isolation:isolate;
   display:grid; place-items:center; text-align:center;
 }
-.cl__jan--e{ left:31.8%; background:#FCFCFC; }
-.cl__jan--d{ left:55.38%; width:12.6%; top:38.65%; background:#2353F4; }
+.cl__jan--e{ left:27.48%; background:#FCFCFC; }
+.cl__jan--d{ left:56.70%; background:#2353F4; }
 .cl__aro{
   position:absolute; inset:3%; border:1px dashed currentColor;
   border-radius:50%; opacity:0; pointer-events:none;
@@ -85,11 +86,11 @@
 .cl__trecho.is-on{ opacity:1; transform:none; }
 .cl__trecho.is-sai{ opacity:0; transform:translateY(-1.2cqw); }
 .cl__par{
-  font:650 max(10px,1.48cqw)/1 var(--f-micro,"Martian Mono",monospace); color:#294DCF;
+  font:650 max(10px,1.71cqw)/1 var(--f-micro,"Martian Mono",monospace); color:#294DCF;
 }
 .cl__frase{
   display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;
-  font:italic 500 max(8px,1.21cqw)/1.12 Georgia,serif;
+  font:italic 500 max(8px,1.4cqw)/1.12 Georgia,serif;
   text-decoration:underline 1px #4F6BFF; text-underline-offset:.17em;
 }
 .cl__legenda{ display:none; }
