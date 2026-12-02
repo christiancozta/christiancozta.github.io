@@ -919,28 +919,48 @@ html.vitrine .rosto-sub { display: none; }
 .vit-def-t { text-align: center; font: 700 9.5px/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
 .vit-def-t > span { position: relative; display: inline-block; }
 .vit-def-x { margin-top: 14px; font: 300 15px/1.5 'Shantell Sans', var(--f-text); color: var(--grafite); text-wrap: pretty; }
-/* PLAY incorporado no ECHO. As duas folhas usam a mesma grade. */
-.echo-embutido {
+/* PLAY na estante do ECHO (ARCO, 02/12/2026). A partitura fica íntegra, como
+   na página avulsa (arco.html#echo): a mesma folha A4, com prendedor, orelhas,
+   selo e carimbo; só a base de tinta sai, porque a estante a substitui. O
+   montador se abre em duas folhas lado a lado, o desdobramento dessa folha.
+   Dois modos, decididos pelo ARCO (assets/arco/js/arco-partitura.js):
+   - echo-quadro: quadro fixo de 1123 × 794 px (A4 deitado), ampliado ou
+     reduzido pelo ARCO junto com a gravura;
+   - sem echo-quadro (telas estreitas): o quadro tem o tamanho da área útil e
+     a página rola por inteiro, numa só barra. */
+.echo-embutido, .echo-embutido body { background: transparent; }
+.echo-embutido body { padding: 0; }
+.echo-embutido .a4 { min-height: 100vh; }
+.echo-embutido body.com-camada .maco { display: none; }
+
+/* Montador: a tipografia do ARCO, como antes, só nas duas folhas. */
+.echo-embutido .camada {
   --f-text: "Mozilla Text", "Schibsted Grotesk", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
   --f-display: "Schibsted Grotesk", system-ui, sans-serif;
+  position: relative; inset: auto; background: none;
+  font-family: var(--f-text);
+  animation: echo-troca .18s ease-out;
 }
-.echo-embutido, .echo-embutido body { background: transparent; }
-.echo-embutido body { padding: 0; }
-.echo-embutido .maco::before, .echo-embutido .maco::after,
-.echo-embutido .a4::before, .echo-embutido .a4::after,
-.echo-embutido .clipe, .echo-embutido .dobra,
-.echo-embutido body.com-camada .maco { display: none; }
-.echo-embutido .a4 { min-height: 0; padding: 0; background: none; box-shadow: none; overflow: visible; clip-path: none; }
+@keyframes echo-troca { from { opacity: .7; } }
 .echo-embutido .echo-abertura {
   display: grid; grid-template-columns: minmax(0, 1fr);
-  gap: 24px; margin: 0; padding: 16px;
-  background: var(--papel);
+  gap: 10px; max-width: none; margin: 0; padding: 0; background: none;
 }
-.echo-embutido .camada { position: relative; inset: auto; animation: echo-troca .18s ease-out; }
-.echo-embutido body:not(.com-camada) .pag { animation: echo-troca .18s ease-out; }
-@keyframes echo-troca { from { opacity: .7; } }
-.echo-folha { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+/* A folha do montador: o papel da partitura (.a4: luz rasante, vergê, fibra),
+   com um fio de grafite e uma sombra curta para pousar sobre a gravura. */
+.echo-folha {
+  position: relative; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 14px 12px;
+  background:
+    radial-gradient(900px 600px at 14% 0, rgba(255, 255, 255, .7), transparent 62%),
+    linear-gradient(rgba(44, 44, 44, .03), transparent 120px),
+    var(--verge),
+    var(--fibra),
+    var(--papel);
+  box-shadow: 0 0 0 .5px rgba(44, 44, 44, .42), 0 1px 2px rgba(44, 44, 44, .18), 0 8px 16px -10px rgba(44, 44, 44, .34);
+}
 .echo-leitura { min-width: 0; min-height: 0; }
 .eco-virada {
   align-self: flex-end; min-height: 36px; padding: 4px 0 4px 8px;
@@ -948,58 +968,6 @@ html.vitrine .rosto-sub { display: none; }
   font: 650 .8125rem/1.25 var(--f-text); text-align: right; cursor: pointer;
 }
 .eco-virada:hover { text-decoration: underline; text-underline-offset: 4px; }
-.echo-embutido .rosto { min-height: 0; padding: 0; text-align: left; }
-.echo-embutido .rosto h1 { font-size: clamp(30px, 5vw, 42px); }
-.echo-embutido .rosto-sub {
-  margin: 4px 0 8px; font-size: 9px; line-height: 1.42;
-  white-space: normal; letter-spacing: .025em;
-}
-.echo-comandos { display: flex; justify-content: flex-end; gap: 10px; }
-.echo-embutido .carimbos, .echo-embutido .selo {
-  position: static; width: 44px; height: 44px; margin: 0;
-}
-.echo-embutido .carimbo { width: 100%; height: 100%; }
-.echo-embutido .sistema { --chave: 15px; --nomes: clamp(106px, 42%, 176px); --parte-l: 0px; }
-.echo-embutido .linha { grid-template-rows: auto; }
-.echo-embutido .cab { display: block; padding: 2px 0 4px; }
-.echo-embutido .andamento { display: none; }
-.echo-embutido .marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.echo-embutido .echo-folha:nth-child(2) .marcas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.echo-embutido .marcas button { padding: 2px; text-align: left; }
-.echo-embutido .marcas .mh { white-space: normal; gap: 3px; }
-.echo-embutido .marcas .mh b { letter-spacing: 0; font-size: 8.5px; overflow-wrap: anywhere; }
-.echo-embutido .marcas .mx { margin-top: 3px; font-size: 11px; line-height: 1.2; text-align: left; }
-.echo-embutido .ensaio { min-width: 16px; margin: 0; padding: 1px 2px; font-size: 10px; }
-.echo-embutido .naipe { padding-block: 2px; }
-.echo-embutido .naipe + .naipe { margin-top: 3px; }
-.echo-embutido .chave { top: 5px; bottom: 5px; }
-.echo-embutido .chave .nome-n { font-size: 7px; letter-spacing: .03em; }
-.echo-embutido .chave .colchete, .echo-embutido .chave svg { right: 0; width: 3px; }
-.echo-embutido .chave .colchete::before, .echo-embutido .chave .colchete::after { display: none; }
-.echo-embutido .voz { height: 25px; padding: 0; }
-.echo-embutido .voz .nm { grid-area: 1 / 2; justify-self: start; padding: 0 4px; text-align: left; }
-.echo-embutido .voz .nm b {
-  display: block; font: 550 12px/1.15 var(--f-display); white-space: normal;
-}
-.echo-embutido .voz .nm small { display: none; }
-.echo-embutido .pauta-s { grid-row: 1; height: 25px; }
-.echo-embutido .pauta-s .bar { stroke-width: .7; }
-.echo-embutido .coluna { display: none; }
-.echo-embutido .sistema[data-m="1"] [data-mf="1"],
-.echo-embutido .sistema[data-m="2"] [data-mf="2"],
-.echo-embutido .sistema[data-m="3"] [data-mf="3"],
-.echo-embutido .sistema[data-m="4"] [data-mf="4"],
-.echo-embutido .sistema[data-m="5"] [data-mf="5"] { opacity: 1; }
-.echo-embutido .gav-c {
-  flex-direction: column; align-items: flex-start; gap: 8px;
-  margin: 4px 0; padding: 12px;
-}
-.echo-embutido .gav-txt { padding-right: 0; }
-.echo-embutido .gav-pgs img { width: min(20vw, 94px); }
-.echo-embutido .rodape { gap: 4px; margin-top: 10px; padding-top: 8px; }
-.echo-embutido .epigrafe { font-size: 14px; }
-.echo-embutido .assina { display: none; }
-
 .echo-embutido .camada-t { font-size: 27px; }
 .echo-embutido .camada-t span { display: block; font-size: 14px; }
 .echo-embutido .tabs { gap: 4px 10px; margin: 4px 0 12px; }
@@ -1020,51 +988,43 @@ html.vitrine .rosto-sub { display: none; }
 .echo-embutido .radio button { min-height: 36px; }
 .echo-embutido .btn.sm { min-height: 34px; }
 
-.echo-dupla, .echo-dupla body { height: 100%; overflow: hidden; }
-.echo-dupla body { position: relative; }
-.echo-dupla :is(.maco, .a4) { position: static; }
-/* Área útil da gravura no ARCO. Os limites deixam espaço acima dos
-   arabescos, abaixo dos prendedores e de ambos os lados do vinco. */
-.echo-dupla .echo-abertura {
-  position: absolute;
-  inset: 23.25% 7.05% 21.15%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr);
-  gap: 6.5%;
-  padding: 0;
-  background: none;
+/* ---------- Quadro fixo (echo-quadro): 1123 × 794 px, A4 deitado ---------- */
+/* A partitura rola dentro da própria folha, como na página avulsa; o montador
+   não rola fora das folhas. */
+.echo-quadro { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #bab6ad transparent; }
+.echo-quadro:has(body.com-camada) { overflow: hidden; }
+/* As duas folhas ocupam o quadro da folha única, cada uma com metade dele.
+   Seu desenho foi feito sobre 810 × 572; o zoom as leva ao A4 sem mudar o corpo. */
+.echo-quadro .camada.echo-abertura {
+  position: fixed; inset: auto; left: 0; top: 0; width: 810px; height: 572px;
+  zoom: 1.38642; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 0;
+  animation: none;
 }
-.echo-dupla .echo-folha { position: relative; min-height: 0; gap: 4px; }
-.echo-dupla .echo-leitura {
-  flex: 1; overflow: hidden auto; padding: 3px;
+.echo-quadro .echo-folha { padding: 22px 26px 12px; gap: 4px; }
+.echo-quadro .echo-leitura {
+  flex: 1; overflow: hidden auto; padding: 2px;
   scrollbar-width: thin; scrollbar-color: #bab6ad transparent;
 }
-/* O wordmark usa o canto livre à esquerda do primeiro prendedor. */
-.echo-dupla .rosto h1 {
-  position: absolute; inset-inline-start: 3px; bottom: 100%;
-  margin: 0; font-size: clamp(20px, 4.5dvh, 29px);
+.echo-quadro .eco-virada { display: none; }
+/* O vinco: as duas folhas se tocam no centro e abrem a partir dele. */
+.echo-quadro .camada > .echo-folha { backface-visibility: hidden; }
+.echo-quadro .camada > .echo-folha:first-child {
+  transform-origin: 100% 50%;
+  box-shadow: 0 0 0 .5px rgba(44, 44, 44, .42), 0 1px 2px rgba(44, 44, 44, .18), 0 8px 16px -10px rgba(44, 44, 44, .34), inset -16px 0 18px -18px rgba(44, 44, 44, .32);
 }
-.echo-dupla .rosto-sub { margin-bottom: 4px; }
-.echo-dupla .sistema { --nomes: 46%; }
-.echo-dupla .echo-folha:first-child .marcas {
-  grid-template-columns: minmax(0, 1.11fr) minmax(0, 1.27fr) minmax(0, 1fr);
-  gap: 5px;
+.echo-quadro .camada > .echo-folha:last-child {
+  transform-origin: 0 50%;
+  box-shadow: 0 0 0 .5px rgba(44, 44, 44, .42), 0 1px 2px rgba(44, 44, 44, .18), 0 8px 16px -10px rgba(44, 44, 44, .34), inset 16px 0 18px -18px rgba(44, 44, 44, .32);
 }
-.echo-dupla .marcas .mh b { font-size: 8px; }
-.echo-dupla .marcas .mx { line-height: 1.16; }
-.echo-dupla .voz, .echo-dupla .pauta-s { height: 20px; }
-.echo-dupla .naipe { padding-block: 1px; }
-.echo-dupla .naipe + .naipe { margin-top: 2px; }
-.echo-dupla .chave { top: 3px; bottom: 3px; }
-.echo-dupla .chave .nome-n { font-size: 6px; }
-.echo-dupla .echo-comandos { margin-bottom: 2px; }
-.echo-dupla .rodape { margin-top: 4px; padding-top: 5px; }
-.echo-dupla .status { position: sticky; top: 0; z-index: 1; background: #fafafa; }
-.echo-dupla .camada-t { display: block; font-size: 24px; }
-.echo-dupla .camada-t span { display: inline; margin-inline-start: 8px; font-size: 12px; }
-.echo-dupla .tlist {
+/* Durante o desdobramento, a vista que sai continua no lugar. */
+.echo-embutido.echo-troca body.com-camada .maco { display: block; }
+.echo-embutido.echo-troca .camada[hidden] { display: grid !important; }
+.echo-quadro .status { position: sticky; top: 0; z-index: 1; background: #fafafa; }
+.echo-quadro .camada-t { display: block; font-size: 24px; }
+.echo-quadro .camada-t span { display: inline; margin-inline-start: 8px; font-size: 12px; }
+.echo-quadro .tlist {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px;
 }
-.echo-dupla .tlist button { min-width: 0; padding: 4px 6px; }
-.echo-dupla .tlist .tid { font-size: 10px; letter-spacing: 0; }
-.echo-dupla .tlist .small { display: block; font-size: 11px; line-height: 1.25; }
+.echo-quadro .tlist button { min-width: 0; padding: 4px 6px; }
+.echo-quadro .tlist .tid { font-size: 10px; letter-spacing: 0; }
+.echo-quadro .tlist .small { display: block; font-size: 11px; line-height: 1.25; }

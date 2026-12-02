@@ -201,23 +201,15 @@ function vozDesc(v) {
 }
 
 const SIS = $('#sistema');
-const sistemas = [{ folha: SIS, inicio: 1, fim: ESTANTE ? 3 : 5 }];
-if (ESTANTE) {
-  const folha = SIS.cloneNode(true);
-  folha.removeAttribute('id');
-  folha.removeAttribute('tabindex');
-  $$('[id]', folha).forEach((el) => el.removeAttribute('id'));
-  SIS.after(folha);
-  sistemas.push({ folha, inicio: 4, fim: 5 });
-}
+/* Um só sistema (I a V), também na estante do ARCO: a partitura segue íntegra, numa folha. */
+const sistemas = [{ folha: SIS, inicio: 1, fim: 5 }];
 const MQS = window.matchMedia('(max-width: 700px)');
 /* PDF: "ver" abre o leitor na própria página, em duas páginas; "baixar" baixa o arquivo. */
 const verBaixar = (m, nome, cls) => `<span class="${cls || 'pt'}"><button type="button" data-ver="${m.id}" aria-label="Ver ${esc(nome)} em PDF">ver</button><i aria-hidden="true">|</i><a href="${AS + (m.baixa || m.arquivo)}" download aria-label="Baixar ${esc(nome)} em ${m.formatoBaixa || 'PDF'}">baixar</a></span>`;
 function montaPartitura({ folha, inicio, fim }) {
   $('.marcas', folha).innerHTML = MARCAS.slice(inicio - 1, fim).map(([r, t, x], i) => `<button type="button" data-m="${i + inicio}"><span class="mt" lang="pt-BR"><span class="mh"><span class="ensaio">${r}</span><b>${t}</b></span><span class="mx">${esc(x).replace(/~/g, '\u00AD')}</span></span></button>`).join('');
   $('.naipes', folha).innerHTML = NAIPES.map((g) => {
-    const vozes = ESTANTE ? g.vozes.filter((v) =>
-      v.marca ? inicio === 1 : v.notas.some(([m]) => m >= inicio && m <= fim)) : g.vozes;
+    const vozes = g.vozes;
     if (!vozes.length) return '';
     return `<div class="naipe"><div class="chave" aria-hidden="true"><span class="nome-n">${g.n}</span>${g.chave === 'colchete' ? '<span class="colchete"></span>' : '<svg viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M12 1 C3 4 9 30 2 50 C9 70 3 96 12 99" vector-effect="non-scaling-stroke"/></svg>'}</div>` +
     vozes.map((v) => {
@@ -317,7 +309,6 @@ function desenhaSistema(sistema) {
         o += `<path class="tie" data-m="${v.liga[1]}" d="M${a + 6} ${yy + 5} Q${(a + b) / 2} ${yy + 13} ${b - 6} ${yy + 5}"/>`;
       }
     }
-    if (ESTANTE) s.setAttribute('preserveAspectRatio', 'none');
     s.setAttribute('viewBox', `0 0 ${W} 40`); s.innerHTML = o;
   });
   sistema.x = svgs[0].getBoundingClientRect().left - folha.getBoundingClientRect().left;
@@ -348,7 +339,7 @@ sistemas.forEach((sistema) => {
     $$('.voz', folha).forEach((el) => el.classList.toggle('quente', el === voz));
   }
   folha.addEventListener('pointermove', (e) => {
-    if ((!ESTANTE && MQS.matches) || e.pointerType !== 'mouse') return;
+    if (MQS.matches || e.pointerType !== 'mouse') return;
     const gaveta = e.target.closest('.gaveta');
     /* Na regência, a coluna segue a música e o cursor continua a realçar a voz. */
     if (!regencia) {
@@ -356,7 +347,7 @@ sistemas.forEach((sistema) => {
       const pauta = e.target.closest('.pauta-s');
       const pos = e.clientX - folha.getBoundingClientRect().left - x;
       const m = Math.floor(pos / mw) + inicio;
-      if (!ESTANTE || pauta || gaveta) marcaCompasso(gaveta || m < inicio || m > fim ? 0 : m);
+      marcaCompasso(gaveta || m < inicio || m > fim ? 0 : m);
     }
     realcaVoz(gaveta ? null : e.target.closest('.voz'));
   });
@@ -690,7 +681,7 @@ dobra.addEventListener('click', () => {
 /* A batuta: um gesto da primeira à última barra. Abre a página, volta de tempos em tempos enquanto a
    partitura está à vista e ninguém a percorre, e rege em tempo quando o som toca. */
 function gesto(dur, emTempo, ate) {
-  if (RM.matches || (!ESTANTE && MQS.matches)) return;
+  if (RM.matches || MQS.matches) return;
   const total = ate || MARCAS.length;
   const tempo = (dur || 3.4) / total;
   sistemas.forEach(({ folha, inicio, fim, x, mw }) => {
@@ -1818,13 +1809,16 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '/' && $('#sov').hidden && CAM.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
 });
 
-/* O ARCO usa os mesmos componentes do PLAY, distribuídos pelas duas folhas. */
+/* Estante do ARCO. A partitura fica íntegra, como na página avulsa: a mesma
+   folha A4, só sem a base de tinta (a estante a substitui). O montador se abre
+   em duas folhas lado a lado (configuração à esquerda, minuta à direita), o
+   desdobramento dessa folha: as duas metades abrem a partir do vinco central e
+   voltam a ele ao regressar à partitura. */
 function montaEstante() {
   $('#eco-fontes').media = 'all';
-  document.documentElement.classList.add('echo-embutido');
-  const virada = $('#eco-virada');
-  const avancar = $('[data-eco-virar]', virada);
-  const voltar = $('[data-eco-voltar]', virada);
+  const raiz = document.documentElement;
+  raiz.classList.add('echo-embutido');
+  const voltar = $('[data-eco-voltar]', $('#eco-virada'));
 
   function folha() {
     const pagina = document.createElement('div');
@@ -1834,18 +1828,6 @@ function montaEstante() {
     pagina.append(leitura);
     return { pagina, leitura };
   }
-  const partitura = $('.pag');
-  const esquerda = folha();
-  const direita = folha();
-  const comandos = document.createElement('div');
-  comandos.className = 'echo-comandos';
-  comandos.append($('#b-som'), $('.carimbos'));
-  esquerda.leitura.append($('.rosto'), SIS);
-  direita.leitura.append(comandos, sistemas[1].folha, $('.rodape'));
-  direita.pagina.append(avancar);
-  partitura.classList.add('echo-abertura');
-  partitura.replaceChildren(esquerda.pagina, direita.pagina);
-
   const modelos = folha();
   const minuta = folha();
   const titulo = $('#camada-t');
@@ -1864,9 +1846,44 @@ function montaEstante() {
   CAM.removeAttribute('aria-modal');
   CAM.setAttribute('role', 'region');
   CAM.replaceChildren(modelos.pagina, minuta.pagina);
-
-  avancar.addEventListener('click', () => navigate('#templates'));
   voltar.addEventListener('click', () => fechaCamada());
+
+  /* Desdobramento, só no quadro fixo da estante (echo-quadro, posto pelo ARCO).
+     Durante a troca (echo-troca), a vista que sai continua no lugar. */
+  const maco = $('.maco');
+  let aberto = false;
+  let troca = null;
+  const dobra = (lado) => ({ transform: 'perspective(2600px) rotateY(' + (lado * 88) + 'deg)', opacity: 0.4 });
+  const plana = { transform: 'perspective(2600px) rotateY(0deg)', opacity: 1 };
+  window.addEventListener('play:estante', () => {
+    const agora = document.body.classList.contains('com-camada');
+    if (agora === aberto) return;
+    aberto = agora;
+    if (troca) troca.forEach((a) => a.cancel());
+    troca = null;
+    raiz.classList.remove('echo-troca');
+    if (RM.matches || !raiz.classList.contains('echo-quadro') || !document.body.animate) return;
+    raiz.classList.add('echo-troca');
+    const [esq, dir] = CAM.children;
+    const sai = { duration: 360, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'both' };
+    const abre = { duration: 460, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' };
+    troca = agora ? [
+      esq.animate([dobra(-1), plana], abre),
+      dir.animate([dobra(1), plana], abre),
+      maco.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'both' })
+    ] : [
+      esq.animate([plana, dobra(-1)], sai),
+      dir.animate([plana, dobra(1)], sai),
+      maco.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 180, easing: 'ease-out', fill: 'both' })
+    ];
+    const atual = troca;
+    Promise.all(atual.map((a) => a.finished)).then(() => {
+      if (troca !== atual) return;
+      atual.forEach((a) => a.cancel());
+      troca = null;
+      raiz.classList.remove('echo-troca');
+    }, () => {});
+  });
 }
 
 /* =====================================================================
@@ -1879,7 +1896,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenha);
 let largSis = 0;
 if ('ResizeObserver' in window) new ResizeObserver(() => {
   if (SIS.clientWidth !== largSis) { largSis = SIS.clientWidth; desenha(); }
-}).observe(ESTANTE ? $('.echo-abertura') : SIS);
+}).observe(SIS);
 else window.addEventListener('resize', desenha);
 initCal();
 gstat('fundamentos', `${N.fun} registros em ${N.funCat} categorias`);
