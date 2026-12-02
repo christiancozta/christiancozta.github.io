@@ -2416,27 +2416,30 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm .hm-fr__ms b .hm-fr__neg{ font-family:var(--f-display); font-style:normal; font-weight:800; margin-right:.04em; }
 
 /* v3, 02/12/2026 (3): a distinção sai de sob o O quê? e assenta na segunda
-   linha do Por quê?;
-   perguntas e respostas em Martian Mono SemiExpanded, 1pt abaixo do corpo
-   anterior, a pergunta em 200, a resposta em 400; o traço do ATRIO vira o
+   linha do Por quê?; as perguntas de demanda (ao lado das wordmarks) em
+   Martian Mono 200 SemiExpanded, 1pt abaixo do corpo anterior, e as suas
+   respostas (o balão) no mesmo corpo, em 400; o traço do ATRIO vira o
    marca-texto das métricas do ECHO, no accent do ATRIO, translúcido. */
 .hm-fr--v3 > .hm-fr__beam + .hm-fr__beam{ margin-top:calc(var(--u) * 5 + 3%); }
 .hm-fr--v3 .hm-fr__c{ display:contents; }
 .hm-fr--v3 .hm-fr__oq{ grid-area:oque; min-width:0; }
 /* a distinção assenta na segunda linha do Por quê?: as duas se alinham pela
    primeira linha de base e a distinção desce uma entrelinha (--lh) */
-.hm-fr--v3{ --tx:calc(.875rem - 1pt); --lh:calc(var(--tx) * 1.6); }
+.hm-fr--v3{ --lh:calc(.875rem * 1.5); }
 .hm-fr--v3 .hm-fr__ds{ grid-area:dist; margin:0; align-self:baseline; position:relative; top:var(--lh); }
 .hm-fr--v3 .hm-fr__q--porque{ align-self:baseline; }
-.hm .hm-fr--v3 .hm-fr__tx{
-  font-family:"Martian Mono", ui-monospace, monospace; font-weight:400; font-stretch:112.5%;
-  font-size:var(--tx); line-height:1.6; letter-spacing:0;
+/* corpo da pergunta de demanda: o anterior menos 1pt; o balão acompanha */
+:root{ --dq:calc(clamp(.9375rem, 1.05vw, 1.0625rem) - 1pt); }
+.hm .hm-fr--v3 .hm-demand{
+  font-family:"Martian Mono", ui-monospace, monospace; font-weight:200; font-stretch:112.5%;
+  font-size:var(--dq); line-height:1.4; letter-spacing:0;
 }
-.hm .hm-fr--v3 .hm-fr__lb{ font:inherit; font-weight:200; color:#000; }
+.hm-fr--v3 .hm-demand__q{ max-width:40ch; }
+.hm-demand-flag{ font-weight:400; font-size:var(--dq); line-height:1.5; }
 .hm-fr__ul{
-  --hl:color-mix(in srgb, var(--atrio) 55%, transparent);
+  --hl:color-mix(in srgb, var(--atrio) 30%, transparent);
   text-decoration:none;
-  background:linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 79%, transparent 79%) no-repeat 0 0 / 0% 100%;
+  background:linear-gradient(transparent 24%, var(--hl) 24%, var(--hl) 84%, transparent 84%) no-repeat 0 0 / 0% 100%;
   -webkit-box-decoration-break:clone; box-decoration-break:clone;
   transition:background-size .45s ease;
 }
