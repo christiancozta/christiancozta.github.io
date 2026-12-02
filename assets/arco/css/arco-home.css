@@ -2326,8 +2326,8 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   display:grid;
   grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.12fr);
   grid-template-areas:
-    "oque porque como mx"
-    "oque onde   onde mx";
+    "oque onde   como   mx"
+    "oque porque porque mx";
   column-gap:calc(var(--g) * 1.75); row-gap:calc(var(--u) * 2.5);
   padding:calc(var(--u) * 2.25) var(--g) 0;
 }
@@ -2364,8 +2364,8 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-fr--v3 .hm-fr__bd{
     grid-template-columns:repeat(3, minmax(0, 1fr));
     grid-template-areas:
-      "oque porque como"
-      "oque onde   onde"
+      "oque onde   como"
+      "oque porque porque"
       "mx   mx     mx";
   }
   .hm-fr--v3 .hm-fr__mx{ max-width:34rem; }
@@ -2384,9 +2384,33 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm .hm-fr--v3 .hm-fr__nm span{ font-size:1.25rem; }
   .hm-fr--v3 .hm-fr__bd{
     grid-template-columns:minmax(0, 1fr);
-    grid-template-areas:"oque" "porque" "como" "onde" "mx";
+    grid-template-areas:"oque" "onde" "como" "porque" "mx";
     padding-inline:0; row-gap:calc(var(--u) * 2);
   }
   /* a elipse do CERNE passa da caixa do número: um respiro na margem */
   .hm-fr--v3 .hm-fr__ms--cerne{ padding-left:.5rem; }
 }
+
+/* v3, 02/12/2026 (2): sem os rótulos "Distinção" e "Métricas"; a pergunta
+   abre a resposta na mesma linha, em #000; a distinção colada na base do
+   O quê?; o seletor do ATRIO logo acima dele. Com RATIO ou TROIA na vez, os
+   trechos de cada módulo ganham o traço do hero (.hm-feixe__m). */
+.hm .hm-fr--v3 .hm-fr__lb{
+  display:inline; margin:0;
+  font:inherit; font-weight:600; letter-spacing:0; color:#000;
+}
+.hm-fr--v3 .hm-fr__q{ align-self:start; }
+.hm-fr--v3 .hm-fr__ds{ margin:.5rem 0 0; }
+.hm-fr--v3 .hm-fr__c > .hm-ds__sel--tags{ display:flex; flex-wrap:nowrap; gap:6px; margin:0 0 .7rem; }
+.hm-fr--v3 .hm-fr__c > .hm-ds__sel--tags[hidden]{ display:none; }
+.hm-fr__ul{
+  text-decoration-line:underline; text-decoration-style:solid; text-decoration-color:transparent;
+  text-decoration-thickness:.16em; text-underline-offset:-.06em; text-decoration-skip-ink:none;
+  transition:text-decoration-color .28s ease;
+}
+.hm-fr__r--atrio[data-vez="ratio"] .hm-fr__ul[data-proj="ratio"],
+.hm-fr__r--atrio[data-vez="troia"] .hm-fr__ul[data-proj="troia"]{ text-decoration-color:var(--atrio); }
+@media (prefers-reduced-motion: reduce){ .hm-fr__ul{ transition:none; } }
+.hm-fr--v3 .hm-fr__c > .hm-ds__sel--tags{ justify-content:flex-start; }
+/* o menos em Bodoni é um fio e some na pauta: traço em grotesca, com peso */
+.hm .hm-fr__ms b .hm-fr__neg{ font-family:var(--f-display); font-style:normal; font-weight:800; margin-right:.04em; }

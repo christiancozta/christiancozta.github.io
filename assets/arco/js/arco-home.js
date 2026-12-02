@@ -113,7 +113,8 @@
   const MODULOS = {ratio:"RATIO", troia:"TROIA"};
   home.querySelectorAll(".hm-ds").forEach(ds => {
     const itens = [...ds.querySelectorAll(".hm-d")];
-    const sel = ds.querySelector(".hm-ds__sel");
+    /* no feixe v3 o seletor fica acima do O quê?, fora da distinção */
+    const sel = ds.querySelector(".hm-ds__sel") || ds.closest(".hm-fr__c")?.querySelector(".hm-ds__sel");
     const botoes = sel ? [...sel.querySelectorAll("button")] : [];
     if (itens.length < 2 || botoes.length !== itens.length) return;
     const linha = ds.closest(".hm-fr__r");
@@ -130,6 +131,7 @@
       atual = k;
       const proj = itens[k].dataset.proj || "";
       ds.dataset.proj = proj;
+      if (linha) linha.dataset.vez = proj;
       itens.forEach((el, n) => el.classList.toggle("is-on", n === k));
       botoes.forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
       estados.forEach(el => el.classList.toggle("is-on", el.dataset.proj === proj));
