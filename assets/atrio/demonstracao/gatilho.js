@@ -43,7 +43,8 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
   /* ---------- carga sob demanda ---------- */
   /* o estilo da jornada e o do CERNE, na mesma carga */
   const estilo = (nome) => new Promise((res, rej) => {
-    const href = new URL("./" + nome + ".css?v=" + V, import.meta.url).href;
+    const versao = nome === "cerne" ? "20261202-reticula" : V;
+    const href = new URL("./" + nome + ".css?v=" + versao, import.meta.url).href;
     const ja = document.querySelector('link[data-ld-css="' + nome + '"]');
     if (ja) return res();
     const l = document.createElement("link");

@@ -119,14 +119,23 @@
 @keyframes lc-pisca{ 0%{ opacity:1; } 50%{ opacity:.18; } }
 .ld-sup[data-estado="pausado"] .lc *{ animation-play-state:paused !important; }
 
-/* ---------- a folha contínua: furos quadrados, picote pontilhado ---------- */
+/* ---------- folha contínua: retícula histórica, furos e picote ---------- */
 .lc-folha{
   --furo:24px;
+  --passo-reticula:20px;
+  --traco-reticula:rgba(96,112,134,.11);
+  --traco-fino:rgba(96,112,134,.05);
   position:relative; z-index:3;
   margin:calc((var(--fenda-b) + var(--fenda-h) / 2) * -1) calc(var(--lado) + var(--fx)) 0 var(--fx);
   padding:13px var(--furo) 0;
   border:2px solid var(--ink); border-top:0; border-bottom:0;
-  background:var(--paper);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--traco-reticula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--traco-reticula) 1px, transparent 1px),
+    linear-gradient(var(--traco-fino) 1px, transparent 1px),
+    linear-gradient(90deg, var(--traco-fino) 1px, transparent 1px);
+  background-size:var(--passo-reticula) var(--passo-reticula), var(--passo-reticula) var(--passo-reticula), 4px 4px, 4px 4px;
+  background-position:var(--furo) 0;
 }
 .lc-folha.fim{ border-bottom:2px solid var(--ink); }
 /* margens de tração: um furo quadrado a cada 16 px, entre o picote e a borda
@@ -316,7 +325,7 @@
   .lc-imp__led{ left:calc(var(--tampa-w) + 70px); top:calc(var(--corpo-t) + var(--faixa) + 6px); width:7px; height:7px; }
   .lc-imp__cabeca{ height:9px; top:calc(var(--corpo-t) + var(--faixa) - 5px); }
   .lc-folha{
-    --furo:16px; padding:12px var(--furo) 0;
+    --furo:16px; --passo-reticula:16px; padding:12px var(--furo) 0;
     --furos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='5' y='5' width='6' height='6' fill='%23F1F1F1' stroke='%232C2C2C' stroke-opacity='.78' stroke-width='1.1'/%3E%3C/svg%3E");
   }
   .lc-fi{ padding:18px 10px 22px; }
