@@ -2451,3 +2451,71 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-fr--v3 .hm-fr__ds, .hm-fr--v3 .hm-fr__q--porque{ align-self:start; }
   .hm-fr--v3 .hm-fr__ds{ top:0; }
 }
+
+/* ==========================================================================
+   SEÇÕES DE PROJETO (02/12/2026): perguntas, botões e foróptero
+   --------------------------------------------------------------------------
+   As perguntas de demanda saem dos Três feixes e descem para logo abaixo do
+   título de cada seção (primeira linha da ficha), em Mozilla Text 300
+   itálico, acima do corpo dos demais textos; continuam trocando. A resposta
+   vem numa caixa, em Mozilla Text 400, sem itálico, larga o bastante para
+   caber numa linha. Os botões sob os artefatos têm um só desenho (+10%),
+   à mesma distância de cada artefato (--acao-gap) e com a mesma largura
+   (--acao-w); no hover, o accent do projeto.
+   ========================================================================== */
+.hm{ --acao-fs:calc(.6875rem * 1.1); --acao-w:19em; --acao-h:calc(32px * 1.1); --acao-gap:2.5rem; }
+
+/* Três feixes sem a pergunta: símbolo e projeto | filete | área */
+.hm-fr--v3 .hm-fr__f{ grid-column:3; }
+@media (max-width:900px){
+  .hm-fr--v3 .hm-fr__hd{ grid-template-areas:"p f"; }
+}
+
+/* a pergunta, sob o título */
+.hm .hm-demand--proj{
+  grid-column:1 / -1;
+  padding:0 0 calc(var(--u) * 1.5); margin:0;
+  font-family:"Mozilla Text", var(--f-body), system-ui, sans-serif;
+  font-weight:300; font-style:italic; font-stretch:normal;
+  font-size:clamp(1.25rem, 1.85vw, 1.75rem); line-height:1.2; letter-spacing:-.01em;
+  color:var(--ink);
+}
+@media (max-width:900px){
+  .hm .hm-demand--proj{ padding:0 0 calc(var(--u) * .5); }
+}
+
+/* a resposta, na caixa */
+.hm-demand-flag{
+  font-family:"Mozilla Text", var(--f-body, system-ui), sans-serif;
+  font-weight:400; font-style:normal; font-stretch:normal;
+  font-size:.9375rem; line-height:1.4; letter-spacing:0;
+  padding:10px 16px;
+}
+
+/* botões: o desenho comum */
+.hm .hm-acao{
+  --acc:var(--ink); --acc-ink:var(--paper);
+  appearance:none; -webkit-appearance:none; box-sizing:border-box;
+  display:inline-flex; align-items:center; justify-content:center;
+  width:var(--acao-w); max-width:100%; min-height:var(--acao-h); margin:0;
+  padding:.5em 1.1em .45em; border:1px solid var(--ink); border-radius:0;
+  background:var(--paper); color:var(--ink); cursor:pointer;
+  font-family:var(--f-micro); font-size:var(--acao-fs); font-weight:600; line-height:1.3;
+  letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+  transition:background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.hm .hm-acao--echo{ --acc:var(--echo); --acc-ink:var(--ink); }
+.hm .hm-acao:hover, .hm .hm-acao:focus-visible{ background:var(--acc); border-color:var(--acc); color:var(--acc-ink); }
+.hm .hm-acao:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce){ .hm .hm-acao{ transition:none; } }
+
+/* ECHO: a estante e, abaixo, os dois botões */
+.hm-part__repouso{ display:flex; flex-direction:column; align-items:center; }
+.hm-part__gatilho{ cursor:pointer; }
+.hm-acoes{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:var(--acao-gap); }
+
+/* "Conheça a origem": o fio, no hover, no accent do projeto */
+.hm .hm-res--echo .hm-res__go:hover{ text-decoration-color:var(--echo); }
+.hm .hm-res--atrio .hm-res__go:hover{ text-decoration-color:var(--atrio); }
+.hm .hm-res--cerne .hm-res__go:hover{ text-decoration-color:var(--cerne); }
+.hm .hm-res__go:hover{ text-decoration-thickness:2px; }

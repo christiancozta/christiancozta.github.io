@@ -51,7 +51,8 @@
 }
 .cl__inst{
   /* A gravura de 1280 × 1046 tem 6px de folga em volta. */
-  --cl-h:calc(var(--instrument-anchor-h) * var(--cerne-optical-scale));
+  /* +10% sobre a escala óptica (02/12/2026), só no foróptero: o relógio não muda */
+  --cl-h:calc(var(--instrument-anchor-h) * var(--cerne-optical-scale) * 1.1);
   position:relative; width:min(100%, var(--cl-h) * 1280 / 1046); margin:0 auto;
   height:var(--cl-h); aspect-ratio:1280 / 1046; container-type:inline-size;
 }
@@ -112,3 +113,25 @@
 @media (prefers-reduced-motion:reduce){
   .cl__trecho{ transition:none; transform:none; }
 }
+
+/* ==========================================================================
+   Seletor sob o foróptero (02/12/2026)
+   O seletor de casos é o botão do CERNE: desce para baixo do foróptero, à
+   mesma distância dos demais (--acao-gap), no desenho comum dos botões da
+   home e com a largura de "Iniciar demonstração" do ATRIO (--acao-w); o
+   relatório vem logo abaixo dele. No hover, o accent do CERNE.
+   ========================================================================== */
+.cl__controles{ flex-direction:column; gap:6px; margin:var(--acao-gap, 1.25rem) auto 0; }
+.cl__menu summary{
+  box-sizing:border-box; justify-content:center;
+  width:var(--acao-w, 19em); max-width:100%; min-height:var(--acao-h, 35px);
+  padding:.5em 1.1em .45em; border:1px solid #2C2C2C;
+  font:600 var(--acao-fs, .75625rem)/1.3 var(--f-micro, "Martian Mono", monospace);
+  letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
+  transition:background-color .3s cubic-bezier(.32,.72,0,1), border-color .3s cubic-bezier(.32,.72,0,1), color .3s cubic-bezier(.32,.72,0,1);
+}
+.cl__menu summary:hover, .cl__menu summary:focus-visible, .cl__menu[open] summary{
+  background:#4F6BFF; border-color:#4F6BFF; color:#FCFCFC;
+}
+.cl__lista{ left:50%; transform:translateX(-50%); }
+@media (prefers-reduced-motion: reduce){ .cl__menu summary{ transition:none; } }

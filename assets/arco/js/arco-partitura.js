@@ -17,7 +17,11 @@
   const painel = raiz.querySelector('[role="tabpanel"]');
   const topo = raiz.querySelector(".hm-part__top");
   const abas = [...raiz.querySelectorAll('[role="tab"]')];
-  const gatilho = raiz.querySelector("[data-hm-part-abre]");
+  /* acionadores: a imagem da estante (abre a partitura) e os botões "Abrir
+     partitura" e "Abrir montador"; cada um diz a vista em data-vista */
+  const gatilhos = [...raiz.querySelectorAll("[data-hm-part-abre]")];
+  const botoes = gatilhos.filter(g => g.tagName === "BUTTON");
+  let origem = botoes[0];
   const miniatura = raiz.querySelector(".hm-part__miniatura");
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -179,16 +183,17 @@
     }
   }
 
-  async function abre() {
+  async function abre(vista = "partitura", el) {
     if (modal.open) return;
-    marca("partitura");
-    pendente = undefined;
+    origem = el && el.tagName === "BUTTON" ? el : botoes[0];
+    marca(vista);
+    pendente = vista === "montador" ? "montador" : undefined;
     alinhaReticula();
     modal.showModal();
     trava(true);
     enquadra();
     modal.dataset.anima = "abre";
-    gatilho.setAttribute("aria-expanded", "true");
+    botoes.forEach(b => b.setAttribute("aria-expanded", String(b === origem)));
     if (!quadro.getAttribute("src") || quadro.getAttribute("src") === "about:blank") {
       quadro.removeAttribute("data-pronto");
       ligada = undefined;
@@ -196,7 +201,7 @@
     }
     await voo(false);
     delete modal.dataset.anima;
-    abas[0].focus({ preventScroll: true });
+    (abas.find(a => a.dataset.vista === vista) || abas[0]).focus({ preventScroll: true });
   }
 
   let fechando = false;
@@ -212,8 +217,8 @@
     quadro.removeAttribute("data-pronto");
     quadro.src = "about:blank";
     ligada = undefined;
-    gatilho.setAttribute("aria-expanded", "false");
-    gatilho.focus({ preventScroll: true });
+    botoes.forEach(b => b.setAttribute("aria-expanded", "false"));
+    origem?.focus({ preventScroll: true });
     fechando = false;
   }
 
@@ -227,8 +232,8 @@
     }
     fecha();
   });
-  gatilho.setAttribute("aria-expanded", "false");
-  gatilho.addEventListener("click", abre);
+  botoes.forEach(b => b.setAttribute("aria-expanded", "false"));
+  gatilhos.forEach(g => g.addEventListener("click", () => abre(g.dataset.vista || "partitura", g)));
   raiz.querySelector("[data-hm-part-fecha]").addEventListener("click", fecha);
   addEventListener("resize", enquadra, { passive: true });
   quadro.addEventListener("load", () => {

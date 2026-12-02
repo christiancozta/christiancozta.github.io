@@ -161,7 +161,7 @@
         if (demanda?.getAttribute("aria-expanded") === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         if (sincroniza && !alvo.getClientRects().length) return;
         mostra((atual + 1) % itens.length);
-      }, sincroniza ? 9000 : 3500);
+      }, (sincroniza || estados.length) ? 9000 : 3500);
     };
     botoes.forEach((b, n) => b.addEventListener("click", () => {
       escolhido = true; para(); mostra(n);
@@ -678,6 +678,10 @@
     /* o nome não: no hero ele pousa sobre os blocos da base, com vão curto */
     home.querySelectorAll(".hm-title").forEach(t => {
       t.style.transform = "";
+      /* a pergunta de demanda, logo abaixo do título da seção, sobe o mesmo
+         tanto (em margem, para que a ficha suba junto) */
+      const pergunta = t.closest(".hm-panel")?.querySelector(".hm-demand--proj");
+      if (pergunta) pergunta.style.marginTop = "";
       if (stacked.matches) return;
       let base = t.querySelector(".hm-base");
       if (!base){
@@ -694,7 +698,10 @@
          até a seguinte */
       const painel = t.closest(".hm-panel");
       if (painel && t.getBoundingClientRect().top + (alvo - y) < painel.getBoundingClientRect().top) alvo += c;
-      if (Math.abs(y - alvo) > .5) t.style.transform = `translateY(${alvo - y}px)`;
+      if (Math.abs(y - alvo) > .5){
+        t.style.transform = `translateY(${alvo - y}px)`;
+        if (pergunta) pergunta.style.marginTop = `${alvo - y - 12}px`;
+      }
       const neq = painel?.querySelector(".hm-neq");
       if (neq) placeNeq(neq, t, alvo, c);
     });
@@ -1165,7 +1172,7 @@
 
 /* Demandas: rotação defasada e flag contextual. */
 (() => {
-  const buttons = [...document.querySelectorAll("#frentes .hm-demand")];
+  const buttons = [...document.querySelectorAll(".hm .hm-demand")];
   if (!buttons.length) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const desktop = matchMedia("(min-width:901px)");
@@ -1205,7 +1212,8 @@
     const width=vv?vv.width:document.documentElement.clientWidth;
     const height=vv?vv.height:window.innerHeight;
     if(!owner.button.getClientRects().length || rect.bottom<top || rect.top>top+height){close();return;}
-    flag.style.maxWidth=Math.min(480,Math.max(120,width-24))+"px";
+    /* a resposta cabe numa linha: o limite é só a tela */
+    flag.style.maxWidth=Math.max(120,width-24)+"px";
     const w=flag.offsetWidth,h=flag.offsetHeight;
     let px=mode==="cursor"?x+12:rect.left;
     let py=(mode==="cursor"?y:rect.top)-h-12;
@@ -1281,7 +1289,7 @@
   window.addEventListener("hashchange",close);
   window.addEventListener("popstate",close);
   if(window.visualViewport){visualViewport.addEventListener("resize",position);visualViewport.addEventListener("scroll",position);}
-  if("ResizeObserver" in window) new ResizeObserver(fit).observe(document.querySelector("#frentes .hm-fr"));
+  if("ResizeObserver" in window){const ro=new ResizeObserver(fit);buttons.forEach(b=>ro.observe(b.parentElement));}
   if(document.fonts) document.fonts.ready.then(fit);
   fit();
   setInterval(()=>{
