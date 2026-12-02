@@ -1238,7 +1238,8 @@
     states.forEach(({button,items})=>{
       button.style.removeProperty("font-size");
       button.classList.remove("is-wrap");
-      if(!desktop.matches) return;
+      /* no cabeçalho do feixe (v3) a pergunta quebra em até duas linhas: sem ajuste */
+      if(!desktop.matches || button.closest(".hm-fr--v3")) return;
       const style=getComputedStyle(button);
       const size=parseFloat(style.fontSize);
       const available=button.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
