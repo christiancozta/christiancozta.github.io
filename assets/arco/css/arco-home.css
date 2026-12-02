@@ -646,8 +646,8 @@ html.hm-amplo{ overflow:hidden; }
    deslocar nem redimensionar as anteriores, e o espaço das que não foram
    acionadas fica vazio. As duas listas têm a mesma linguagem e densidade.
    Hover (só com ponteiro fino) e seleção têm o mesmo desenho: na primeira
-   coluna, inversão integral; na segunda, o accent do projeto de maior
-   prioridade na evidência do termo (CERNE > ATRIO > ECHO). A seleção persiste enquanto a coluna
+   coluna, inversão integral; na segunda, o accent que a evidência do termo
+   autoriza (CERNE primeiro; depois, o da competência de chegada). A seleção persiste enquanto a coluna
    seguinte estiver aberta, para que o percurso se leia sem o cursor.
    ========================================================================== */
 /* a busca fica acima do título, que divide a mesma fileira e cobriria o
@@ -707,9 +707,10 @@ html.hm-amplo{ overflow:hidden; }
 .lx__i:focus-visible{ outline:2px solid #2C2C2C; outline-offset:-2px; }
 
 /* a segunda coluna toma o accent do projeto da competência de origem */
-/* o termo toma o accent do projeto de maior prioridade na sua evidência:
-   CERNE > ATRIO (RATIO, TROIA) > ECHO; o ECHO cobre mais competências e,
-   assim, a cor se distribui com mais paridade entre os projetos */
+/* o termo toma o accent pela sua evidência: CERNE, se estiver nela; senão,
+   o projeto da competência de chegada, se estiver nela; senão, o primeiro
+   da evidência (data-p no botão; regra em arco-home.js). A cor se distribui
+   com paridade entre os projetos, sem prender o termo à competência */
 .lx__i[data-p="echo"],  .lx__l .lx__i[data-p="echo"]  { --lx-bg:#FFB627; --lx-fg:#2C2C2C; }
 .lx__i[data-p="atrio"], .lx__l .lx__i[data-p="atrio"] { --lx-bg:var(--atrio); --lx-fg:#FCFCFC; }
 .lx__i[data-p="cerne"], .lx__l .lx__i[data-p="cerne"] { --lx-bg:#4F6BFF; --lx-fg:#FCFCFC; }
@@ -1777,8 +1778,26 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-fr--v2 .hm-fr__mk--atrio{ --mk:color-mix(in srgb, var(--atrio) 55%, transparent); }
 .hm-fr--v2 .hm-fr__mk--cerne{ --mk:rgba(79,107,255,.5); }
 
+/* ---------- três feixes em cinco colunas (02/12/2026) ----------
+   Símbolo e projeto | área e distinção | O quê? e Por quê? | Como? e Onde? |
+   números. Cada coluna de perguntas leva duas respostas; a pergunta em
+   rótulo micro, a resposta no corpo. A pergunta de demanda e a faixa de
+   topo continuam marcando o projeto de cada linha. */
+.hm-fr--v2 .hm-fr__r{
+  grid-template-columns:minmax(6rem, .8fr) minmax(0, 2.05fr) minmax(0, 2.15fr) minmax(0, 2.15fr) minmax(0, 2.4fr);
+  gap:var(--u) calc(var(--g) * 1.25);
+}
+.hm-fr__qa{ display:flex; flex-direction:column; gap:calc(var(--u) * 1.75); min-width:0; margin:0; padding-top:.2rem; }
+.hm-fr__qa dt{
+  font-family:var(--f-micro); font-size:.558rem; font-weight:600; line-height:1.3;
+  letter-spacing:.14em; text-transform:uppercase; color:rgba(44,44,44,.62);
+}
+.hm-fr__qa dd{ margin:.35rem 0 0; font-size:.8125rem; line-height:1.45; text-wrap:pretty; }
+.hm-fr--v2 .hm-fr__ms{ --pauta:22px; }
+
 @media (min-width:901px) and (max-width:1180px){
-  .hm-fr--v2 .hm-fr__r{ grid-template-columns:minmax(8rem, 1fr) minmax(0, 2.6fr) minmax(0, 3fr); }
+  /* os números descem para uma segunda fileira, sob as perguntas */
+  .hm-fr--v2 .hm-fr__r{ grid-template-columns:minmax(6.5rem, .9fr) minmax(0, 1.7fr) minmax(0, 2.2fr) minmax(0, 2.2fr); }
   .hm-fr--v2 .hm-fr__ms, .hm-fr--v2 .hm-fr__mm{ grid-column:2 / -1; max-width:30rem; }
 }
 @media (max-width:900px){
@@ -1788,6 +1807,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-fr--v2 .hm-fr__d,
   .hm-fr--v2 .hm-fr__ms,
   .hm-fr--v2 .hm-fr__dd,
+  .hm-fr--v2 .hm-fr__qa,
   .hm-fr--v2 .hm-fr__mm{ grid-column:1; grid-row:auto; justify-self:stretch; }
   .hm-fr--v2 .hm-fr__p{ justify-self:start; align-items:flex-start; }
   .hm-fr--v2 .hm-fr__nm{ align-items:flex-start; }

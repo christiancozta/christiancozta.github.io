@@ -964,9 +964,12 @@
      sem o cursor; outra competência recolhe a evidência e troca os termos.
      A busca atua sobre as mesmas colunas: só competência, uma coluna; termos,
      duas; termo inequívoco, três, com a evidência revelada. Um termo ligado a
-     mais de uma competência marca todas. O accent da segunda coluna vem do
-     projeto de maior prioridade na evidência do termo (data-p no próprio
-     botão: CERNE > ATRIO, RATIO, TROIA > ECHO). No celular, a lista
+     mais de uma competência marca todas. O accent da segunda coluna (data-p
+     no botão do termo): CERNE, se estiver na evidência do termo; senão, o
+     projeto da competência pela qual se chegou, se estiver na evidência;
+     senão, o primeiro projeto da evidência. O ECHO cobre mais competências e
+     o CERNE, menos: assim a cor se distribui com paridade, sem prender o
+     termo à competência. No celular, a lista
      desce sob a competência e a evidência sob o termo. */
   const lx = home.querySelector("[data-lx]");
   const lxInput = home.querySelector(".lx-q__i");
@@ -998,13 +1001,22 @@
     });
 
     let sel = {c:null, t:null};
+    const projOf = cid => compOf.get(cid)?.dataset.p || "";
+    const familia = p => (p === "ratio" || p === "troia") ? "atrio" : p;
+    const projs = id => [...new Set([...(evs.get(id)?.querySelectorAll(".lx__tag") || [])]
+      .map(e => familia((e.className.match(/lx__tag--(\w+)/) || [])[1])).filter(Boolean))];
+    const corDe = (id, cid) => {
+      const ps = projs(id), via = projOf(cid);
+      return ps.includes("cerne") ? "cerne" : ps.includes(via) ? via : (ps[0] || via);
+    };
     const hitsFor = q => [...terms.values()].filter(t => t.keys.includes(q)).sort((x, y) => x.name.localeCompare(y.name));
 
-    /* lista da busca: termos encontrados, cada um com o accent do próprio termo */
-    function fill(hits){
+    /* lista da busca: termos encontrados, com o accent pela competência de chegada */
+    function fill(hits, via){
       busca.replaceChildren(...hits.map(t => {
         const li = document.createElement("li");
         const b = t.btn.cloneNode(true);
+        b.dataset.p = corDe(t.id, via || t.comps[0]);
         b.classList.remove("is-on");
         li.append(b);
         return li;
@@ -1043,11 +1055,11 @@
         hits.forEach(t => t.comps.forEach(c => live.add(c)));
         if (sel.c){
           const own = hits.filter(t => t.comps.includes(sel.c));
-          if (own.length){ fill(own); listEl = busca; }
+          if (own.length){ fill(own, sel.c); listEl = busca; }
           else listEl = lists.get(sel.c);
           path = [sel.c];
         } else if (hits.length){
-          fill(hits);
+          fill(hits, null);
           listEl = busca;
           if (sel.t) path = terms.get(sel.t).comps;
         }
