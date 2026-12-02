@@ -1249,6 +1249,28 @@ html.vitrine .rosto-sub { display: none; }
 .echo-embutido body { padding: 0; }
 .echo-embutido .a4 { min-height: 100vh; }
 .echo-embutido body.com-camada .maco { display: none; }
+/* Cabeçalho da folha na estante (02/12/2026): só o título, a busca e o som,
+   este do tamanho da busca e à sua direita. Saem o subtítulo e as notas em
+   Shantell dos compassos; os compassos sobem e as pautas baixam um pouco,
+   para a partitura caber inteira no A4, sem rolar. */
+.echo-embutido { --selo: var(--carimbo); --eco-dir: calc(clamp(20px, 5vw, 92px) + 14px); }
+.echo-embutido .rosto-sub, .echo-embutido .marcas .mx { display: none; }
+.echo-embutido .rosto { min-height: 0; padding: 30px 0 22px; }
+.echo-embutido .carimbos { top: 8px; right: calc(var(--eco-dir) + var(--carimbo) + 12px); }
+.echo-embutido .selo { top: 8px; left: auto; right: var(--eco-dir); }
+.echo-embutido .pag { padding-bottom: 16px; }
+.echo-embutido .rodape { margin-top: 18px; padding-top: 14px; }
+@media (min-width: 701px) {
+  .echo-embutido .voz { height: 38px; }
+}
+/* no quadro, as folhas do maço (deslocadas alguns pixels) não criam rolagem */
+.echo-quadro .maco { overflow: clip; }
+.echo-quadro .sr { top: 0; left: 0; }
+@media (max-width: 700px) {
+  .echo-embutido { --eco-dir: calc(var(--orelha) + 10px); }
+  .echo-embutido .rosto { padding: calc(16px + var(--carimbo) + 18px) 0 0; }
+  .echo-embutido :is(.carimbos, .selo) { top: 16px; }
+}
 
 /* Montador: a tipografia do ARCO, como antes, só nas duas folhas. */
 .echo-embutido .camada {
