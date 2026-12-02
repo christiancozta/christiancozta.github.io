@@ -646,8 +646,8 @@ html.hm-amplo{ overflow:hidden; }
    deslocar nem redimensionar as anteriores, e o espaço das que não foram
    acionadas fica vazio. As duas listas têm a mesma linguagem e densidade.
    Hover (só com ponteiro fino) e seleção têm o mesmo desenho: na primeira
-   coluna, inversão integral; na segunda, o accent do projeto da competência
-   pela qual se chegou ao termo. A seleção persiste enquanto a coluna
+   coluna, inversão integral; na segunda, o accent do projeto de maior
+   prioridade na evidência do termo (CERNE > ATRIO > ECHO). A seleção persiste enquanto a coluna
    seguinte estiver aberta, para que o percurso se leia sem o cursor.
    ========================================================================== */
 /* a busca fica acima do título, que divide a mesma fileira e cobriria o
@@ -707,9 +707,12 @@ html.hm-amplo{ overflow:hidden; }
 .lx__i:focus-visible{ outline:2px solid #2C2C2C; outline-offset:-2px; }
 
 /* a segunda coluna toma o accent do projeto da competência de origem */
-.lx__i[data-p="echo"],  .lx__l[data-p="echo"]  .lx__i{ --lx-bg:#FFB627; --lx-fg:#2C2C2C; }
-.lx__i[data-p="atrio"], .lx__l[data-p="atrio"] .lx__i{ --lx-bg:var(--atrio); --lx-fg:#FCFCFC; }
-.lx__i[data-p="cerne"], .lx__l[data-p="cerne"] .lx__i{ --lx-bg:#4F6BFF; --lx-fg:#FCFCFC; }
+/* o termo toma o accent do projeto de maior prioridade na sua evidência:
+   CERNE > ATRIO (RATIO, TROIA) > ECHO; o ECHO cobre mais competências e,
+   assim, a cor se distribui com mais paridade entre os projetos */
+.lx__i[data-p="echo"],  .lx__l .lx__i[data-p="echo"]  { --lx-bg:#FFB627; --lx-fg:#2C2C2C; }
+.lx__i[data-p="atrio"], .lx__l .lx__i[data-p="atrio"] { --lx-bg:var(--atrio); --lx-fg:#FCFCFC; }
+.lx__i[data-p="cerne"], .lx__l .lx__i[data-p="cerne"] { --lx-bg:#4F6BFF; --lx-fg:#FCFCFC; }
 .lx__c--1 .lx__i{ --lx-bg:#2C2C2C; --lx-fg:#FCFCFC; }
 /* busca: o que não corresponde recua, sem sair do lugar */
 .lx__i.is-fora{ color:rgba(44,44,44,.3); }
