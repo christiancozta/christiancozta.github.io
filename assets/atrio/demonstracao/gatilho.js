@@ -95,6 +95,34 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
   };
   addEventListener("resize", () => requestAnimationFrame(ajusta), { passive: true });
 
+  /* ---------- a vez no relógio ----------
+     Em repouso, o mostrador da IA é o vermelho. Apertado o botão, o vermelho
+     passa ao do humano e, daí em diante, troca de mostrador a cada fase da
+     jornada (o passo "ATRIO 01 | …", "RATIO 03 | …" no cabeçalho da
+     reprodução). Ao encerrar, volta ao repouso. */
+  const relogio = SUP.jornada.gatilho.querySelector(".ld-relogio");
+  let vigia = null;
+  const poeVez = (vez) => { if (relogio) relogio.dataset.vez = vez; };
+  function acompanhaFases() {
+    vigia?.disconnect();
+    const host = [...(sup?.querySelectorAll("*") || [])].find((el) => el.shadowRoot);
+    if (!relogio || !host) return;
+    const sombra = host.shadowRoot;
+    let passo = null, raf = 0;
+    const le = () => {
+      raf = 0;
+      const t = sombra.querySelector("header")?.textContent || "";
+      const m = t.match(/(ATRIO|RATIO|TROIA)\s*(\d{2})\s*\|/);
+      if (!m) return;
+      const agora = m[1] + m[2];
+      if (passo && agora !== passo) poeVez(relogio.dataset.vez === "humano" ? "ia" : "humano");
+      passo = agora;
+    };
+    vigia = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(le); });
+    vigia.observe(sombra, { childList: true, subtree: true, characterData: true });
+    le();
+  }
+
   const rola = (y) => scrollTo({ top: Math.max(0, y), behavior: reduz.matches ? "instant" : "smooth" });
   const visivel = (el) => { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
 
@@ -127,6 +155,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       }
     } else {
       gatilho.setAttribute("aria-expanded", "true");
+      poeVez("humano");
     }
 
     raiz.toggleAttribute("data-historico", Boolean(id));
@@ -168,6 +197,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       /* troca: quando a reprodução pede o outro segmento (o fim da TROIA
          encaminha a minuta ao CERNE), esta superfície fecha e a outra abre */
       ctrl = m.cria({ raiz, sup, en: EN, inicio, dados, fecha, troca: (ini) => setTimeout(() => abre(ini), 0) });
+      if (seg === "jornada") acompanhaFases();
       mede(raiz);
     } catch (err) {
       clearTimeout(lento);
@@ -192,6 +222,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     const { raiz, gatilho } = SUP[seg];
     ctrl?.destroi();
     ctrl = null;
+    if (seg === "jornada") { vigia?.disconnect(); vigia = null; delete relogio?.dataset.vez; }
     const h = raiz.offsetHeight;
     raiz.style.paddingBottom = "";
     solta(raiz);

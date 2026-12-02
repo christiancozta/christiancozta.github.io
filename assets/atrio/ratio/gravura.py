@@ -8,6 +8,11 @@ mostradores e os dois botões desenhados. O desenho não muda; só se separa:
                              as cúpulas dos botões
   relogio-botao-ia.webp      a cúpula do botão da IA (cabeça e pescoço)
   relogio-botao-humano.webp  a cúpula do botão do humano
+  relogio-face-vermelha.webp a face do mostrador da IA (vermelha), em disco
+  relogio-face-branca.webp   a face do mostrador do humano (branca), em disco
+
+As faces deixam o vermelho trocar de mostrador conforme a vez (repouso.css):
+a vermelha pousa sobre o mostrador do humano e a branca sobre o da IA.
 
 As cúpulas afundam no colar, que fica no corpo (repouso.css). As medidas que o
 CSS e o SVG usam estão em GEOMETRIA, impressa ao fim.
@@ -35,6 +40,16 @@ for (x0, y0, x1, y1), cor in [
     ((970, 496, 1230, 565), BRANCO),    # Começar (com a cedilha)
 ]:
     im[y0:y1, x0:x1] = cor
+
+# faces dos mostradores (sem os textos), em disco, com a borda esfumada em 2 px
+RAIO = 211
+FACES = {"vermelha": (564, 513), "branca": (1100, 513)}
+yy, xx = np.mgrid[-RAIO:RAIO + 1, -RAIO:RAIO + 1]
+disco = np.clip(RAIO - np.hypot(xx, yy), 0, 2) / 2
+for nome, (fx, fy) in FACES.items():
+    face = im[fy - RAIO:fy + RAIO + 1, fx - RAIO:fx + RAIO + 1]
+    rgba_f = np.dstack([face, disco * 255]).clip(0, 255).astype(np.uint8)
+    Image.fromarray(rgba_f, "RGBA").save(PASTA / f"relogio-face-{nome}.webp", "WEBP", quality=90, alpha_quality=100, method=6)
 
 im = im[Y0:Y1, X0:X1]
 H, W, _ = im.shape
@@ -69,4 +84,6 @@ Image.fromarray(rgba, "RGBA").save(PASTA / "relogio-corpo.webp", "WEBP", quality
 
 # textos dos mostradores, em coordenadas do recorte (para o SVG)
 TEXTOS = {"ia": (565.5 - X0, 478 - Y0, 547 - Y0), "humano": (1100 - X0, 480 - Y0, 549 - Y0)}
-print("GEOMETRIA", dict(W=W, H=H, botao_altura=round(CORTE / H * 100, 3), botoes=geo, textos=TEXTOS))
+faces = {n: dict(left=round((fx - RAIO - X0) / W * 100, 3), top=round((fy - RAIO - Y0) / H * 100, 3),
+              width=round((2 * RAIO + 1) / W * 100, 3), height=round((2 * RAIO + 1) / H * 100, 3)) for n, (fx, fy) in FACES.items()}
+print("GEOMETRIA", dict(W=W, H=H, botao_altura=round(CORTE / H * 100, 3), botoes=geo, textos=TEXTOS, faces=faces))

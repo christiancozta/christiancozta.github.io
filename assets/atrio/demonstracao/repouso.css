@@ -216,3 +216,21 @@
 .ld-relogio__botao::after{ content:none; }
 .ld-relogio__poco{ inset:0; }
 .ld-relogio__mostra .ld-relogio__ia text{ fill:var(--paper); stroke:none; }
+
+/* A vez (gatilho.js): o vermelho troca de mostrador. Em repouso, a IA; apertado
+   o botão, o humano; depois, a cada fase da jornada, um e outro. A face branca
+   pousa sobre o mostrador da IA e a vermelha sobre o do humano; os textos
+   trocam de cor com elas. */
+.ld-relogio__face{
+  position:absolute; top:31.16%; width:33.281%; height:46.74%;
+  opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+.ld-relogio__face[data-lado="ia"]{ left:12.195%; }
+.ld-relogio__face[data-lado="humano"]{ left:54.367%; }
+.ld-relogio[data-vez="humano"] .ld-relogio__face{ opacity:1; }
+.ld-relogio__mostra text{ transition:fill .3s ease; }
+.ld-relogio[data-vez="humano"] .ld-relogio__ia text{ fill:var(--ink); stroke:var(--paper); }
+.ld-relogio[data-vez="humano"] .ld-relogio__hum text{ fill:var(--paper); stroke:none; }
+@media (prefers-reduced-motion:reduce){
+  .ld-relogio__face, .ld-relogio__mostra text{ transition:none; }
+}
