@@ -27,13 +27,16 @@
 
   /* Geometria da gravura (estante.webp, 1045 × 1186). ALTO: topo dos remates;
      BASE: fundo da prateleira (o pedestal segue abaixo, fora da conta).
-     ZONA: a área útil das folhas, apoiada na prateleira, em proporção A4
-     deitada; no quadro fixo, recebe o quadro do PLAY (A4, 1123 × 794)
-     reduzido ou ampliado por --q.
+     A4: o quadro do PLAY, uma folha A4 deitada de 1028 × 727 px, a altura
+     da partitura inteira na estante (a largura sai dos compassos).
+     ZONA: onde a folha pousa, centrada na estante e apoiada na prateleira
+     (y = 650), na escala em que 1123 px do quadro valem 810 da gravura;
+     --q a reduz ou amplia junto com a gravura.
      POSTES: as faces internas das colunas laterais. */
   const EST = { w: 1045, h: 1186, alto: 7, base: 707 };
-  const ZONA = { x: 119, y: 78, w: 810, h: 572 };
-  const A4 = { w: 1123, h: 794 };
+  const A4 = { w: 1028, h: 727 };
+  const PX = 810 / 1123;
+  const ZONA = { w: A4.w * PX, h: A4.h * PX, x: 524 - A4.w * PX / 2, y: 650 - A4.h * PX };
   const POSTES = { e: 82, d: 966 };
   const FOLGA = 12;            /* margem acima e abaixo da estante, no quadro */
   const LEGIVEL = 0.72;        /* abaixo desta escala, o quadro fixo fica ilegível */
