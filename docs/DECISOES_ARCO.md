@@ -24,3 +24,10 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - Rastro: "Parcela da fila triada antes do fluxo" / "Share of the backlog triaged before the workflow"; fórmula "1.192 ÷ total da fila (documento interno, não divulgado)" / "1,192 ÷ total backlog (…)".
 - Exceção ao glossário do i18n (acervo → caseload) para este conjunto.
 - Pendente fora do escopo: `echo.html` mantém "Fluxo recursal | acervo triado".
+
+### A1. Três feixes: escopo e desenho na faixa, resultado nos fechamentos
+
+**ECHO (03/12/2026).** A faixa deixa de contar o mesmo fato duas vezes (1.192 e 56%) e de apresentar uma decisão de desenho como ganho (−90,2%).
+- "1.192 / processos triados" sai (segue na legenda do 56% e no Rastro). Entra "631 / temas de precedentes catalogados" / "precedent topics catalogued" (Rastro, direta, `precedentes_publico.xlsx`). "30 dias" foi descartado por colidir com o teto de 30 dias do ATRIO.
+- "−90,2% / dispersão categorial (102 → 10)" passa a "10 / categorias no lugar de 102 assuntos" / "categories replacing 102 subjects". A forma aprovada antes ("102 → 10 / assuntos reclassificados em categorias") invadia a coluna vizinha em até 11 px entre 1200 e 1300 px. O 90,2% segue no Rastro e no Lastro.
+- 56% e 2.758 ficam.
