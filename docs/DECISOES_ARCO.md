@@ -138,3 +138,10 @@ Auditoria do `arco.html` com o critério anti-slop, restrita ao que o handoff de
 **2. Travessão nos nomes acessíveis.** "—" → ":" nos `aria-label` dos botões OPS, ENG e GOV, nos `title` dos iframes (ECHO, playbook, ATRIO, CERNE) e nos rótulos das seções de playbook e CERNE, em PT e EN. Sem mudança visual.
 
 **4. Alvos de toque.** Escolhido por Christian, interrompido antes da aplicação. Pendente: área de clique de 24 px (WCAG 2.2, 2.5.8) por pseudo-elemento invisível nos links do hero (frentes e contatos), nos arquivos do Rastro, nos links do rodapé do Rastro, no DOI, no seletor PT/EN e no CV PT/EN do Contato, sem mudança visual. O link "rastro" dentro do texto fica de fora (exceção do critério).
+
+### Legendas dos resultados (03/12/2026)
+
+Revoga o A2. O rótulo da operação acima dos números sai (span `hm-res__op` e seu CSS removidos), e a operação passa para o fim da legenda, com o texto de Christian aplicado literalmente:
+- 56%: "da fila triada e destinada antes de entrar no fluxo, sendo 1.192 processos (4ª Turma Recursal, set a nov/2025)" / "of the backlog triaged and routed before entering the workflow, totaling 1,192 cases (4th Appellate Panel, Sep to Nov 2025)".
+- −24%: "de estoque sem despacho (backlog), sob o teto de 30 dias (SLA) que instituí (2ª Turma Recursal TJPR, jan a abr/2026)" / "… under the 30-day SLA I instituted (2nd Appellate Panel, TJPR, Jan to Apr 2026)".
+- +23%: "de vazão (throughput), métrica acompanhada ao longo da trajetória até revelar a necessidade de governar o raciocínio (2ª Turma Recursal TJPR, jan a abr/2026)" / "in throughput, tracked until it revealed the need to govern reasoning (2nd Appellate Panel, TJPR, Jan to Apr 2026)".
