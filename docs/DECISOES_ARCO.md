@@ -86,3 +86,11 @@ Proposta A. O dicionário `ARCO-equivalencias.pdf` não está no repositório, e
 - +23%: "de vazão (throughput), métrica acompanhada ao longo da trajetória até revelar a necessidade de governar o raciocínio" (EN já dizia "throughput").
 - 56%: sem mudança; "fila" / "backlog" desde o A6.
 - "Ponto embargável" permanece no Lastro e no Rastro: é conceito jurídico, e o EN já traduz.
+
+### A8. Fronteira em linguagem plana (03/12/2026)
+
+Fato conferido no diagnóstico do `corpus_coda.jsonl` (carga de 23/07/2026, base DuckDB validada): o corpus está consolidado e preparado para consulta e busca textual, mas não há mecanismo de recuperação (RAG ou busca semântica) construído nem medido. Abertura ("Declarar a fronteira custa menos do que deixá-la ser descoberta.") e listas mantidas.
+- Corpo: "Ainda não demonstrado. A face financeira de Legal Ops não fez parte da operação de tribunal, e uma analogia com ela não seria experiência. Em recuperação, o corpus foi preparado para RAG e busca semântica, mas o mecanismo ainda não foi construído nem medido." / "Not yet demonstrated. The financial side of Legal Ops was not part of the court operation, and an analogy with it would not be experience. In retrieval, the corpus was prepared for RAG and semantic search, but the mechanism has not yet been built or measured."
+- Subtítulos: "fora da operação de tribunal" / "outside the court operation"; "corpus preparado, mecanismo por construir" / "corpus prepared, mechanism yet to be built".
+- Sem grupo AVALIAÇÃO (o A4 ficou na proposta A).
+- Fora do site, só registro: um projeto pequeno de recuperação sobre os dados públicos do lastro, avaliado pelo CERNE, fecharia a lacuna de RAG. Não anunciar antes de existir.
