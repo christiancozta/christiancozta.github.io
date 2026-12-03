@@ -128,3 +128,9 @@ Pendência do A1 fechada com a reapuração v2 de Christian (22.10.2026). Deriva
 - Christian escolheu publicar a mediana da nota (10,6), com as 2 conversas de decisão colada declaradas como limite (sem elas: 11,9 min em 24, IC 4,6 a 43,2).
 - Os scripts que leem o export (`indexar.py`, `analisar.py`, `ratio_gpt.py`) não saem.
 - Pendente no CV, em tarefa separada: "primeira minuta em cerca de 10 min (mediana)" omite que metade das conversas chegou à minuta e a largura do intervalo.
+
+### Auditoria de design (03/12/2026)
+
+Auditoria do `arco.html` com o critério anti-slop, restrita ao que o handoff deixa mexer (paleta, tipografia, retícula e grade travadas). Christian escolheu aplicar 1, 2 e 4; o 3 (contraste do "≠" amarelo, 1,71:1) fica fora por tocar a paleta.
+
+**1. Ponto médio.** "Caso da jornada · 0012345" → "Caso da jornada 0012345" / "Journey case 0012345" (menu de casos do CERNE).
