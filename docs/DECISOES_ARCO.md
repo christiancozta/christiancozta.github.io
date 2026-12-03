@@ -134,3 +134,5 @@ Pendência do A1 fechada com a reapuração v2 de Christian (22.10.2026). Deriva
 Auditoria do `arco.html` com o critério anti-slop, restrita ao que o handoff deixa mexer (paleta, tipografia, retícula e grade travadas). Christian escolheu aplicar 1, 2 e 4; o 3 (contraste do "≠" amarelo, 1,71:1) fica fora por tocar a paleta.
 
 **1. Ponto médio.** "Caso da jornada · 0012345" → "Caso da jornada 0012345" / "Journey case 0012345" (menu de casos do CERNE).
+
+**2. Travessão nos nomes acessíveis.** "—" → ":" nos `aria-label` dos botões OPS, ENG e GOV, nos `title` dos iframes (ECHO, playbook, ATRIO, CERNE) e nos rótulos das seções de playbook e CERNE, em PT e EN. Sem mudança visual.
