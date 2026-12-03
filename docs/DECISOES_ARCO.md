@@ -17,3 +17,10 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - Link: "Relatório dos 17 atos" / "Report on the 17 rulings".
 - Lastro: "Dezessete atos do TJPR e do STJ auditados: quinze concluídos na primeira tentativa; …" / "Seventeen TJPR and STJ rulings audited: fifteen completed on the first attempt; …".
 - Pendente fora do escopo: o título de `relatorio-cerne.html` segue "Relatório das 17 rodadas públicas".
+
+**ECHO (03/12/2026).** O conjunto do 56% (4ª TR) passa a se chamar "fila" em PT e "backlog" em EN, nos quatro pontos que o descrevem. "Acervo" é termo de tribunal; "estoque" também (estoque processual do CNJ) e já designa, na página, o estoque sem despacho da 2ª TR. "Acervo" permanece onde tem outro sentido: narrativa da instância recursal, "acervo documental", "acervo recursal" no Lastro.
+- Faixa: "56% da fila destinada antes do fluxo" / "of the backlog routed before the workflow".
+- Seção Legal Operations: "56% da fila triada e destinada antes de entrar no fluxo (1.192 processos)" / "of the backlog triaged and routed before entering the workflow (1,192 cases)".
+- Rastro: "Parcela da fila triada antes do fluxo" / "Share of the backlog triaged before the workflow"; fórmula "1.192 ÷ total da fila (documento interno, não divulgado)" / "1,192 ÷ total backlog (…)".
+- Exceção ao glossário do i18n (acervo → caseload) para este conjunto.
+- Pendente fora do escopo: `echo.html` mantém "Fluxo recursal | acervo triado".
