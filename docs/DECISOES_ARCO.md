@@ -47,3 +47,12 @@ Proposta A. Uma linha em Martian Mono acima de cada número, dentro do mesmo blo
 - 56%: "Operação da 4ª Turma Recursal, set a out/2025" / "4th Appellate Panel operation, Sep to Oct 2025".
 - −24%: "Operação da 2ª Turma Recursal, jan a abr/2026" / "2nd Appellate Panel operation, Jan to Apr 2026". A legenda perde a janela repetida: "de estoque sem despacho, sob o teto de 30 dias que instituí" / "in cases awaiting a judicial order, under the 30-day limit I instituted".
 - +23%: "Operação da 2ª Turma Recursal, jan a abr/2026" (mesmo EN).
+
+### A3. Operação e pós-TJPR (03/12/2026)
+
+Fatos confirmados por Christian: ATRIO em uso na 2ª TR de nov/2025 a mai/2026, só com modelos online; APIs do RATIO e do CERNE construídas depois da operação, em 2026; o CERNE existia na operação como módulo do ATRIO; nenhum módulo opera hoje, e o site não diz isso (marca só o período de operação).
+
+Frase acrescentada ao fim da coluna "O sistema" de cada seção:
+- ECHO: "Em operação na 4ª Turma Recursal do TJPR, de set a out/2025." / "In operation at the TJPR 4th Appellate Panel, Sep to Oct 2025."
+- ATRIO: "Em operação na 2ª Turma Recursal do TJPR, de nov/2025 a mai/2026, sobre modelos online. A API foi construída depois, em 2026." / "In operation at the TJPR 2nd Appellate Panel, Nov 2025 to May 2026, on online models. The API was built afterwards, in 2026." Se o A9 tirar a API da seção, a segunda frase sai.
+- CERNE: "Nasceu na operação, como módulo do ATRIO. A versão atual, com API, foi desenvolvida em 2026, após o TJPR." / "Born in the operation as an ATRIO module. The current version, with an API, was developed in 2026, after the TJPR." Sem "contraposição", que na página define o TROIA (tese contraposta a cada hipótese).
