@@ -109,7 +109,7 @@ A linha de base pergunta quantas correspondências haveria se as perguntas caís
 
 ## 5. O que fica reservado e por quê
 
-Ficam fora dos artefatos públicos o banco de rodadas, os prompts, a composição e a contagem das lentes, a distribuição de dúvidas por lente, a latência por função e os modelos de cada papel. Essas medidas descrevem a arquitetura do método, que é reservado. Estão disponíveis mediante pedido, para conferência técnica.
+Ficam fora dos artefatos públicos o banco de rodadas, os prompts, a composição das lentes, a distribuição de dúvidas por lente, a latência por função e os modelos de cada papel. Essas medidas descrevem a arquitetura do método, que é reservado. Estão disponíveis mediante pedido, para conferência técnica.
 
 ## 6. Como conferir
 

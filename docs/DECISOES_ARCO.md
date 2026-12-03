@@ -45,7 +45,7 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 ### A2. Atribuição dos números de fechamento (03/12/2026)
 
 Proposta A. Uma linha em Martian Mono acima de cada número, dentro do mesmo bloco (`.hm-res__op`), para que a autoria apareça antes do resultado. Preserva a decisão de 27/11: um número por sistema, resultado da operação que Christian geriu. Janelas e Turmas conferidas com a legenda do Rastro.
-- 56%: "Operação da 4ª Turma Recursal, set a out/2025" / "4th Appellate Panel operation, Sep to Oct 2025".
+- 56%: "Operação da 4ª Turma Recursal, set a nov/2025" / "4th Appellate Panel operation, Sep to Nov 2025" (datas revistas no A12a).
 - −24%: "Operação da 2ª Turma Recursal, jan a abr/2026" / "2nd Appellate Panel operation, Jan to Apr 2026". A legenda perde a janela repetida: "de estoque sem despacho, sob o teto de 30 dias que instituí" / "in cases awaiting a judicial order, under the 30-day limit I instituted".
 - +23%: "Operação da 2ª Turma Recursal, jan a abr/2026" (mesmo EN).
 
@@ -54,7 +54,7 @@ Proposta A. Uma linha em Martian Mono acima de cada número, dentro do mesmo blo
 Fatos confirmados por Christian: ATRIO em uso na 2ª TR de nov/2025 a mai/2026, só com modelos online; APIs do RATIO e do CERNE construídas depois da operação, em 2026; o CERNE existia na operação como módulo do ATRIO; nenhum módulo opera hoje, e o site não diz isso (marca só o período de operação).
 
 Frase acrescentada ao fim da coluna "O sistema" de cada seção:
-- ECHO: "Em operação na 4ª Turma Recursal do TJPR, de set a out/2025." / "In operation at the TJPR 4th Appellate Panel, Sep to Oct 2025."
+- ECHO: "Em operação na 4ª Turma Recursal do TJPR, de set a nov/2025." / "In operation at the TJPR 4th Appellate Panel, Sep to Nov 2025." (datas revistas no A12a)
 - ATRIO: "Em operação na 2ª Turma Recursal do TJPR, de nov/2025 a mai/2026, sobre modelos online. A API foi construída depois, em 2026." / "In operation at the TJPR 2nd Appellate Panel, Nov 2025 to May 2026, on online models. The API was built afterwards, in 2026." Se o A9 tirar a API da seção, a segunda frase sai.
 - CERNE: "Nasceu na operação, como módulo do ATRIO. A versão atual, com API, foi desenvolvida em 2026, após o TJPR." / "Born in the operation as an ATRIO module. The current version, with an API, was developed in 2026, after the TJPR." Sem "contraposição", que na página define o TROIA (tese contraposta a cada hipótese).
 
@@ -107,3 +107,15 @@ Proposta A:
 ### A11. Linha de objetivo (03/12/2026)
 
 Não aplicado: Christian não quer sinalizar publicamente o que busca. Observação da conferência: a lista de contatos fica na seção Contato, ao fim da página, não no hero.
+
+### A12. Conferências de consistência (03/12/2026)
+
+**A12a. CV e site.** O "16,2 p.p." do CV está no Rastro (+16,18 p.p., 60,39 − 44,21, aba Finalização); os demais números conferem. Datas: Christian confirmou as do CV, 4ª TR de set a nov/2025 e 2ª TR de nov/2025 a mai/2026. Reaplicado no rótulo do 56% (A2), na frase do ECHO (A3) e na legenda do Rastro ("set a nov/2025" / "Sep to Nov 2025"; "nov/2025 a mai/2026" / "Nov 2025 to May 2026"). Pendente no CV, em tarefa separada: "115.114 julgados deduplicados" (site: registros processuais) e "direcionamento automático de 56% do estoque" (site: fila destinada antes do fluxo).
+
+**A12b. Busca do Lastro.** Adiado. Sem resultado em PT e EN: controladoria, controladoria jurídica, legal ops, backlog, throughput, avaliação de IA, red teaming, RAG. Com resultado: SLA, LGPD, AI evaluation. Proposta guardada: sinônimos em `data-k` (KPI Management: controladoria jurídica, Legal Ops, throughput, vazão; SLA & Aging: backlog, estoque sem despacho; LLM & Output Evaluation: avaliação de IA; Adversarial Review: red teaming) e aviso da Fronteira para RAG e demais itens dela. Defeito anotado: sem correspondência, a lista da busca mantém os resultados da consulta anterior.
+
+**A12c. Contagem de lentes.** Pública. "11 lentes de auditoria" fica na faixa; `metricas_cerne_publica.md` passa a reservar só "a composição das lentes".
+
+**A12d. Links.** Todos os internos respondem 200 em PT e EN (lastro, hash, relatório do CERNE, fichas, cópias locais dos CVs). Externos (github.io e DOI) não verificáveis daqui por bloqueio de rede; conferir no domínio publicado.
+
+Fora do escopo, anotado: o rodapé de `data.html` (PT e EN) mantém a nota antiga sobre a base, anterior ao A10.
