@@ -31,3 +31,9 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - "1.192 / processos triados" sai (segue na legenda do 56% e no Rastro). Entra "631 / temas de precedentes catalogados" / "precedent topics catalogued" (Rastro, direta, `precedentes_publico.xlsx`). "30 dias" foi descartado por colidir com o teto de 30 dias do ATRIO.
 - "−90,2% / dispersão categorial (102 → 10)" passa a "10 / categorias no lugar de 102 assuntos" / "categories replacing 102 subjects". A forma aprovada antes ("102 → 10 / assuntos reclassificados em categorias") invadia a coluna vizinha em até 11 px entre 1200 e 1300 px. O 90,2% segue no Rastro e no Lastro.
 - 56% e 2.758 ficam.
+
+**ATRIO (03/12/2026).** As fichas definem o "6" e o "12" como travas automáticas, não como validação humana: `FT_CORPUS.md` (6 interrupções: duplicado, texto insuficiente, erro de extração, erro de OCR, OCR abaixo do mínimo, segredo de justiça) e `FT_LUX.md` (12 hard stops que preservam o trecho original).
+- Aba ATRIO: "6 / condições que interrompem a entrada" / "conditions that halt intake"; "12 / hard stops que preservam o texto original" / "hard stops that preserve the original text". 115.114 e 8 ficam.
+- Aba RATIO: mantida, inclusive "10 min / primeira minuta (mediana)". Pendente: Christian fornece o lastro do 10 min ao fim da rodada (hoje o Rastro só cita "Três feixes (valor declarado)").
+- Aba TROIA: em aberto (ver abaixo).
+- Observação de grade, anterior a este ajuste: "115.114" invade a coluna vizinha em até 6 px entre 1200 e 1260 px.
