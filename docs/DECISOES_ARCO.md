@@ -67,3 +67,7 @@ Proposta A, com correção de denominador. Os 17 atos do lote tinham vício reco
 ### A5. Rótulos e narrativa das seções
 
 **A5a (03/12/2026).** Na seção do ATRIO, o rótulo "O que mediu" passa a "O que construiu" / "What it built": corpus e API são inventário. O CERNE mantém "O que mediu". O texto da coluna fica para o A9.
+
+**A5b (03/12/2026).** Mantido. A seção não tem pergunta única: alterna quatro perguntas de demanda (documentos, dados pessoais, origem das conclusões, fragilidades da tese), e a de LGPD é uma delas. Nenhuma foi trocada ou acrescentada.
+
+**A5c (03/12/2026).** O gatilho da aceleração fica só no ATRIO. A primeira coluna do CERNE passa a "Quem revisava as minutas precisava de critério para examinar o raciocínio, além do texto." / "Those reviewing the drafts needed criteria to examine the reasoning, beyond the text." A troca também tira da página "fila de correções", que colidia com "fila" (A6).
