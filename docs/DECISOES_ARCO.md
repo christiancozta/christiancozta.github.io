@@ -40,3 +40,10 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - Observação de grade, anterior a este ajuste: "115.114" invade a coluna vizinha em até 6 px entre 1200 e 1260 px.
 
 **CERNE (03/12/2026).** "67 / perguntas entregues ao revisor" / "questions delivered to the reviewer". "17 atos auditados" (A6) e "11,1 min / mediana por ato" ficam. "11 lentes de auditoria" aguarda o A12c (reserva da contagem de lentes em `METRICAS_CERNE_5.0.md`).
+
+### A2. Atribuição dos números de fechamento (03/12/2026)
+
+Proposta A. Uma linha em Martian Mono acima de cada número, dentro do mesmo bloco (`.hm-res__op`), para que a autoria apareça antes do resultado. Preserva a decisão de 27/11: um número por sistema, resultado da operação que Christian geriu. Janelas e Turmas conferidas com a legenda do Rastro.
+- 56%: "Operação da 4ª Turma Recursal, set a out/2025" / "4th Appellate Panel operation, Sep to Oct 2025".
+- −24%: "Operação da 2ª Turma Recursal, jan a abr/2026" / "2nd Appellate Panel operation, Jan to Apr 2026". A legenda perde a janela repetida: "de estoque sem despacho, sob o teto de 30 dias que instituí" / "in cases awaiting a judicial order, under the 30-day limit I instituted".
+- +23%: "Operação da 2ª Turma Recursal, jan a abr/2026" (mesmo EN).
