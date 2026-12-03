@@ -136,3 +136,5 @@ Auditoria do `arco.html` com o critério anti-slop, restrita ao que o handoff de
 **1. Ponto médio.** "Caso da jornada · 0012345" → "Caso da jornada 0012345" / "Journey case 0012345" (menu de casos do CERNE).
 
 **2. Travessão nos nomes acessíveis.** "—" → ":" nos `aria-label` dos botões OPS, ENG e GOV, nos `title` dos iframes (ECHO, playbook, ATRIO, CERNE) e nos rótulos das seções de playbook e CERNE, em PT e EN. Sem mudança visual.
+
+**4. Alvos de toque.** Escolhido por Christian, interrompido antes da aplicação. Pendente: área de clique de 24 px (WCAG 2.2, 2.5.8) por pseudo-elemento invisível nos links do hero (frentes e contatos), nos arquivos do Rastro, nos links do rodapé do Rastro, no DOI, no seletor PT/EN e no CV PT/EN do Contato, sem mudança visual. O link "rastro" dentro do texto fica de fora (exceção do critério).
