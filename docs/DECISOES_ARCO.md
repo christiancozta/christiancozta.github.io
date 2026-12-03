@@ -78,3 +78,11 @@ Proposta B: a API fica na seção, declarada. Coerente com `FT_ATRIO.md`, que j�
 - "O que construiu": "Corpus de 115.114 registros processuais do TJPR e API especificada em OpenAPI 3.1 e implementada com assistência de IA: 31 rotas e 188 testes automatizados." / "A corpus of 115,114 TJPR case records and an API specified in OpenAPI 3.1 and implemented with AI assistance: 31 routes and 188 automated tests."
 - A frase do A3 "A API foi construída depois, em 2026." permanece.
 - Lastro e Rastro mantêm a API como estão.
+
+### A7. Vocabulário de mercado (03/12/2026)
+
+Proposta A. O dicionário `ARCO-equivalencias.pdf` não está no repositório, e o Lastro não tinha chave para backlog, throughput ou SLA; valeram os termos que o EN do site já usava.
+- −24%: "de estoque sem despacho (backlog), sob o teto de 30 dias (SLA) que instituí" / "in the backlog awaiting a judicial order, under the 30-day SLA I instituted".
+- +23%: "de vazão (throughput), métrica acompanhada ao longo da trajetória até revelar a necessidade de governar o raciocínio" (EN já dizia "throughput").
+- 56%: sem mudança; "fila" / "backlog" desde o A6.
+- "Ponto embargável" permanece no Lastro e no Rastro: é conceito jurídico, e o EN já traduz.
