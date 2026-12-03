@@ -34,6 +34,7 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 
 **ATRIO (03/12/2026).** As fichas definem o "6" e o "12" como travas automáticas, não como validação humana: `FT_CORPUS.md` (6 interrupções: duplicado, texto insuficiente, erro de extração, erro de OCR, OCR abaixo do mínimo, segredo de justiça) e `FT_LUX.md` (12 hard stops que preservam o trecho original).
 - Aba ATRIO: "6 / condições que interrompem a entrada" / "conditions that halt intake"; "12 / hard stops que preservam o texto original" / "hard stops that preserve the original text". 115.114 e 8 ficam.
-- Aba RATIO: mantida, inclusive "10 min / primeira minuta (mediana)". Pendente: Christian fornece o lastro do 10 min ao fim da rodada (hoje o Rastro só cita "Três feixes (valor declarado)").
-- Aba TROIA: em aberto (ver abaixo).
+- Lista única para os três estados (ATRIO, RATIO, TROIA): os números do ATRIO ficam fixos; as listas próprias de RATIO (3 vias, 18 fases, 9 validações humanas, 10 min) e TROIA (4 frentes, 6 gatilhos, 8 hard stops) saem da faixa. Motivo: o TROIA não tem número com lastro, e os "8 hard stops" coincidiam com os da ficha do CERNE.
+- Rastro: saem as três linhas do TROIA (fonte "Três feixes (valor declarado)"). As linhas do RATIO ficam; as de 3, 18 e 9 têm a ficha técnica como fonte.
+- Pendente: Christian fornece, ao fim da rodada, o lastro do "10 min / tempo mediano até a primeira minuta" do RATIO, que no Rastro ainda cita "Três feixes (valor declarado)", fonte que deixou de existir.
 - Observação de grade, anterior a este ajuste: "115.114" invade a coluna vizinha em até 6 px entre 1200 e 1260 px.
