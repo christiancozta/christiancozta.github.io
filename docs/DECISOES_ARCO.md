@@ -56,3 +56,10 @@ Frase acrescentada ao fim da coluna "O sistema" de cada seção:
 - ECHO: "Em operação na 4ª Turma Recursal do TJPR, de set a out/2025." / "In operation at the TJPR 4th Appellate Panel, Sep to Oct 2025."
 - ATRIO: "Em operação na 2ª Turma Recursal do TJPR, de nov/2025 a mai/2026, sobre modelos online. A API foi construída depois, em 2026." / "In operation at the TJPR 2nd Appellate Panel, Nov 2025 to May 2026, on online models. The API was built afterwards, in 2026." Se o A9 tirar a API da seção, a segunda frase sai.
 - CERNE: "Nasceu na operação, como módulo do ATRIO. A versão atual, com API, foi desenvolvida em 2026, após o TJPR." / "Born in the operation as an ATRIO module. The current version, with an API, was developed in 2026, after the TJPR." Sem "contraposição", que na página define o TROIA (tese contraposta a cada hipótese).
+
+### A4. Métrica de qualidade de avaliação no CERNE (03/12/2026)
+
+Proposta A, com correção de denominador. Os 17 atos do lote tinham vício reconhecido em embargos; os 12 são os que tinham o vício ao alcance do texto do ato (os 5 "fora do teste" dependiam dos autos). Fonte: `metricas_cerne_publica.md`, seção Validação.
+- "O que mediu": "Em 12 atos com o vício legível no texto e depois reconhecido em embargos, 7 receberam pergunta sobre o ponto corrigido e 2, sobre outro ponto corroborado. 15 de 17 atos concluídos na primeira tentativa." / "In 12 rulings whose defect was legible in the text and later recognized on a motion for clarification, 7 received a question on the corrected point and 2 on another, corroborated point. 15 of 17 rulings completed on the first attempt."
+- Não entraram: a linha de base (7 contra 2,1 esperadas ao acaso) e o grupo AVALIAÇÃO na Fronteira.
+- Fora do site, só registro: o passo seguinte da frente é uma rodada de controle negativo (atos sem vício), a decidir por Christian.
