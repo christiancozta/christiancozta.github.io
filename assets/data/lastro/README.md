@@ -17,6 +17,10 @@ Este diretório reúne derivados públicos mínimos das fontes usadas nas métri
 - `cerne_rodadas_derivada.csv`: uma linha por rodada do CERNE 5.0 reproduzida na demonstração (17 atos); tempos, contagens de dúvidas, estados, perguntas, cobertura, tentativas e classificação na régua, sem texto dos atos, prompts nem dados por lente.
 - `cerne_rodadas_derivada.sha256`: SHA-256 do derivado do CERNE.
 - `metricas_cerne_publica.md`: método, definições, resultados, linha de base ao acaso e limites das métricas do CERNE.
+- `ratio_minuta_derivada.csv`: uma linha por conversa do RATIO (52, abr. e mai. de 2026); se chegou à minuta, janela, tempo com pausas cortadas, turnos e marca de texto colado, sem conteúdo nem identificador original.
+- `ratio_minuta_derivada.sha256`: SHA-256 do derivado do RATIO.
+- `ratio_estatisticas.py`: recalcula as medidas do RATIO a partir do derivado.
+- `metricas_ratio_publica.md`: método, resultados e limites do tempo até a primeira minuta.
 
 ## Métricas reproduzidas
 
@@ -38,6 +42,7 @@ Este diretório reúne derivados públicos mínimos das fontes usadas nas métri
 | 631 temas catalogados | direta | `precedentes_publico.xlsx` |
 | 483 temas com tese firmada | direta | `precedentes_publico.xlsx` |
 | 76,5% com tese firmada | derivada | `precedentes_publico.xlsx` |
+| 10,6 min de mediana até a primeira minuta do RATIO (26 de 52 conversas; IC 95% de 4,3 a 38,0) | derivada | `ratio_minuta_derivada.csv` |
 | 245 códigos, 9 matérias, 3 ramos e 10 situações | direta | `precedentes_publico.xlsx` |
 | 115.114 registros únicos | direta | `diagnostico_corpus_publico.md` |
 | 31 rotas, 33 operações HTTP e 188 testes | declarada/agregada | `operacao_atrio_publica.md` |

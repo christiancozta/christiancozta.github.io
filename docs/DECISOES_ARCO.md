@@ -37,7 +37,7 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - Aba ATRIO: "6 / condições que interrompem a entrada" / "conditions that halt intake"; "12 / hard stops que preservam o texto original" / "hard stops that preserve the original text". 115.114 e 8 ficam.
 - Lista única para os três estados (ATRIO, RATIO, TROIA): os números do ATRIO ficam fixos; as listas próprias de RATIO (3 vias, 18 fases, 9 validações humanas, 10 min) e TROIA (4 frentes, 6 gatilhos, 8 hard stops) saem da faixa. Motivo: o TROIA não tem número com lastro, e os "8 hard stops" coincidiam com os da ficha do CERNE.
 - Rastro: saem as três linhas do TROIA (fonte "Três feixes (valor declarado)"). As linhas do RATIO ficam; as de 3, 18 e 9 têm a ficha técnica como fonte.
-- Pendente: Christian fornece, ao fim da rodada, o lastro do "10 min / tempo mediano até a primeira minuta" do RATIO, que no Rastro ainda cita "Três feixes (valor declarado)", fonte que deixou de existir.
+- Lastro do tempo do RATIO resolvido em 03/12/2026: ver "RATIO, tempo até a primeira minuta" ao fim deste registro.
 - Observação de grade, anterior a este ajuste: "115.114" invade a coluna vizinha em até 6 px entre 1200 e 1260 px.
 
 **CERNE (03/12/2026).** "67 / perguntas entregues ao revisor" / "questions delivered to the reviewer". "17 atos auditados" (A6) e "11,1 min / mediana por ato" ficam. "11 lentes de auditoria" aguarda o A12c (reserva da contagem de lentes em `METRICAS_CERNE_5.0.md`).
@@ -119,3 +119,12 @@ Não aplicado: Christian não quer sinalizar publicamente o que busca. Observaç
 **A12d. Links.** Todos os internos respondem 200 em PT e EN (lastro, hash, relatório do CERNE, fichas, cópias locais dos CVs). Externos (github.io e DOI) não verificáveis daqui por bloqueio de rede; conferir no domínio publicado.
 
 Fora do escopo, anotado: o rodapé de `data.html` (PT e EN) mantém a nota antiga sobre a base, anterior ao A10.
+
+### RATIO, tempo até a primeira minuta (03/12/2026)
+
+Pendência do A1 fechada com a reapuração v2 de Christian (22.10.2026). Derivado conferido: hash `67e59dc6…aa8f` confere; `ratio_estatisticas.py` reproduz a nota (52 conversas, 26 com minuta, mediana de 10,6 min, IC 95% de 4,3 a 38,0).
+- Rastro: "10,6 min / Janela mediana até a primeira minuta (26 de 52 conversas; IC 95% de 4,3 a 38,0 min) / RATIO / Derivada / `metricas_ratio_publica.md`" / "10.6 min / Median window to first draft (26 of 52 conversations; 95% CI 4.3 to 38.0 min)". Substitui "10 min … Três feixes (valor declarado)".
+- Lastro: `ratio_minuta_derivada.csv`, `ratio_minuta_derivada.sha256`, `ratio_estatisticas.py` e `metricas_ratio_publica.md`; README atualizado.
+- Christian escolheu publicar a mediana da nota (10,6), com as 2 conversas de decisão colada declaradas como limite (sem elas: 11,9 min em 24, IC 4,6 a 43,2).
+- Os scripts que leem o export (`indexar.py`, `analisar.py`, `ratio_gpt.py`) não saem.
+- Pendente no CV, em tarefa separada: "primeira minuta em cerca de 10 min (mediana)" omite que metade das conversas chegou à minuta e a largura do intervalo.
