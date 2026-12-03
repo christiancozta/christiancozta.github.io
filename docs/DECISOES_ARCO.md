@@ -103,3 +103,7 @@ Conferência: a nota do Rastro tratava só da `jurimetria.xlsx` (indicadores), s
 Proposta A:
 - Nota do Rastro: "Projeto autoral em contexto profissional, não oficial do TJPR, implantado no gabinete mediante autorização judicial. O corpus reúne jurisprudência de acesso público, do portal do TJPR e da API do DataJud. Os indicadores vêm de extração própria, feita no exercício da função, com acesso regular ao sistema interno; como contêm dados de terceiros, a base não integra os artefatos públicos, que trazem só derivados agregados e o hash de integridade da fonte." / "An independent project developed in a professional context; not an official TJPR publication; deployed in chambers under judicial authorization. The corpus gathers publicly accessible case law, from the TJPR portal and the DataJud API. The indicators come from my own extraction, made in the course of my duties, with regular access to the internal system; because they contain third-party data, the base is excluded from the public artifacts, which carry only aggregated derivatives and the source integrity hash."
 - A nota não afirma autorização para publicar os agregados.
+
+### A11. Linha de objetivo (03/12/2026)
+
+Não aplicado: Christian não quer sinalizar publicamente o que busca. Observação da conferência: a lista de contatos fica na seção Contato, ao fim da página, não no hero.
