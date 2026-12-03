@@ -71,3 +71,10 @@ Proposta A, com correção de denominador. Os 17 atos do lote tinham vício reco
 **A5b (03/12/2026).** Mantido. A seção não tem pergunta única: alterna quatro perguntas de demanda (documentos, dados pessoais, origem das conclusões, fragilidades da tese), e a de LGPD é uma delas. Nenhuma foi trocada ou acrescentada.
 
 **A5c (03/12/2026).** O gatilho da aceleração fica só no ATRIO. A primeira coluna do CERNE passa a "Quem revisava as minutas precisava de critério para examinar o raciocínio, além do texto." / "Those reviewing the drafts needed criteria to examine the reasoning, beyond the text." A troca também tira da página "fila de correções", que colidia com "fila" (A6).
+
+### A9. Defensabilidade da API (03/12/2026)
+
+Proposta B: a API fica na seção, declarada. Coerente com `FT_ATRIO.md`, que já registra implementação com apoio intensivo de IA (Claude Code e Codex), sob especificação e revisão do autor.
+- "O que construiu": "Corpus de 115.114 registros processuais do TJPR e API especificada em OpenAPI 3.1 e implementada com assistência de IA: 31 rotas e 188 testes automatizados." / "A corpus of 115,114 TJPR case records and an API specified in OpenAPI 3.1 and implemented with AI assistance: 31 routes and 188 automated tests."
+- A frase do A3 "A API foi construída depois, em 2026." permanece.
+- Lastro e Rastro mantêm a API como estão.
