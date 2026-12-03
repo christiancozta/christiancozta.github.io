@@ -38,3 +38,5 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 - Rastro: saem as três linhas do TROIA (fonte "Três feixes (valor declarado)"). As linhas do RATIO ficam; as de 3, 18 e 9 têm a ficha técnica como fonte.
 - Pendente: Christian fornece, ao fim da rodada, o lastro do "10 min / tempo mediano até a primeira minuta" do RATIO, que no Rastro ainda cita "Três feixes (valor declarado)", fonte que deixou de existir.
 - Observação de grade, anterior a este ajuste: "115.114" invade a coluna vizinha em até 6 px entre 1200 e 1260 px.
+
+**CERNE (03/12/2026).** "67 / perguntas entregues ao revisor" / "questions delivered to the reviewer". "17 atos auditados" (A6) e "11,1 min / mediana por ato" ficam. "11 lentes de auditoria" aguarda o A12c (reserva da contagem de lentes em `METRICAS_CERNE_5.0.md`).
