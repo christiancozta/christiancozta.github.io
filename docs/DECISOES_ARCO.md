@@ -63,3 +63,7 @@ Proposta A, com correção de denominador. Os 17 atos do lote tinham vício reco
 - "O que mediu": "Em 12 atos com o vício legível no texto e depois reconhecido em embargos, 7 receberam pergunta sobre o ponto corrigido e 2, sobre outro ponto corroborado. 15 de 17 atos concluídos na primeira tentativa." / "In 12 rulings whose defect was legible in the text and later recognized on a motion for clarification, 7 received a question on the corrected point and 2 on another, corroborated point. 15 of 17 rulings completed on the first attempt."
 - Não entraram: a linha de base (7 contra 2,1 esperadas ao acaso) e o grupo AVALIAÇÃO na Fronteira.
 - Fora do site, só registro: o passo seguinte da frente é uma rodada de controle negativo (atos sem vício), a decidir por Christian.
+
+### A5. Rótulos e narrativa das seções
+
+**A5a (03/12/2026).** Na seção do ATRIO, o rótulo "O que mediu" passa a "O que construiu" / "What it built": corpus e API são inventário. O CERNE mantém "O que mediu". O texto da coluna fica para o A9.
