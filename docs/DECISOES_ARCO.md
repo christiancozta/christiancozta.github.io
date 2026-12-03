@@ -11,6 +11,7 @@ Origem: handoff de 02/12/2026, r1. Uma decisão por item, fechada por Christian.
 **Corpus (02/12/2026).** O conjunto de 115.114 passa a se chamar "registros processuais" em todo o site, por coincidir com o hero, a seção Legal Engineering, o Rastro e `diagnostico_corpus_publico.md`. "Julgados" sai porque o diagnóstico público não sustenta que todos os registros sejam decisões.
 - Faixa do ATRIO: "registros processuais no corpus" / "case records in the corpus".
 - Lastro: "Corpus de 115.114 registros processuais do TJPR: …" / "A corpus of 115,114 TJPR case records: …".
+- Reconfirmado em 03/12/2026, depois do diagnóstico completo do `corpus_coda.jsonl` (carga de 23/07/2026): 102.051 acórdãos e 13.063 decisões monocráticas, uma linha por número CNJ. A unidade é o processo, não a decisão; "julgados" exigiria ressalva. Fica "registros processuais", sem mudança no site.
 
 **CERNE (03/12/2026).** "Atos" é a unidade auditada; "rodada" fica só onde o texto fala de execução (tempo de rodada por ato, a falha que encerra a rodada). Base: `cerne_rodadas_derivada.csv`, 17 linhas, uma por ato.
 - Faixa: "17 atos auditados" / "17 rulings audited".
