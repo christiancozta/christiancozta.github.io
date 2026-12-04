@@ -29,11 +29,11 @@ Este diretório reúne derivados públicos mínimos das fontes usadas nas métri
 | 899 votos / 1.761 despachos = 51,05% | derivada | `jurimetria_derivada.csv` |
 | 881 / 1.711 = 51,49% no recorte integral | derivada | `jurimetria_derivada.csv` |
 | 899 / 1.896 = 47,42% como denominador adversarial rejeitado | derivada | `jurimetria_derivada.csv` |
-| série mensal NOV/25–MAI/26 e amplitude de +16,18 p.p. | derivada | `jurimetria_derivada.csv` |
+| série mensal NOV/25–MAI/26 e amplitude de +16,18 p.p. (+36,6% em termos relativos: 60,39 ÷ 44,21 − 1) | derivada | `jurimetria_derivada.csv` |
 | abril sem entrantes = 60,11%, diferença de −0,28 p.p. | agregada | `jurimetria_derivada.csv` |
 | 0 de 6 servidores presentes nas duas pontas recuaram | agregada | `jurimetria_derivada.csv` |
 | 13,2 d / 6,9 d / 10,1 d de fila média publicada | agregada | `jurimetria_derivada.csv` |
-| fora do teto de 30 dias: 36,5% (jan) → 6,7% (abr), −29,8 p.p.; −5,0 p.p. de fev a abr | derivada | `jurimetria_derivada.csv` |
+| fora do teto de 30 dias: 36,5% (jan) → 6,7% (abr), −29,8 p.p.; −5,0 p.p. de fev a abr, sem o recesso (−42,5% em termos relativos: 6,72 ÷ 11,68 − 1) | derivada | `jurimetria_derivada.csv` |
 | 600 saneados em 1.543 triados = 38,9% (256 encaminhados à extinção + 344 saneáveis identificados) | derivada | `exec_fiscais_res547_derivada.csv` |
 | 153 / 258 = 59,30% do autor | derivada | `jurimetria_derivada.csv` |
 | 2.758 ementas catalogadas | direta | `ementario_publico.xlsx` |
@@ -50,7 +50,8 @@ Este diretório reúne derivados públicos mínimos das fontes usadas nas métri
 | 37,6 s de crivo por dúvida | derivada | `cerne_rodadas_derivada.csv` |
 | 218 dúvidas, 11 afastadas, 67 perguntas | direta | `cerne_rodadas_derivada.csv` |
 | 15 de 17 atos concluídos na primeira tentativa | direta | `cerne_rodadas_derivada.csv` |
-| 9 de 12 com ponto embargável; 2,2 esperados ao acaso | direta/derivada | `cerne_rodadas_derivada.csv` |
+| 9 de 12 com ponto embargável; 7 de 12 (58,33%) no ponto corrigido, contra 2,1 esperados ao acaso (soma da cobertura: 2,1451) | direta/derivada | `cerne_rodadas_derivada.csv` |
+| 0 de 4 rodadas com falha entregues como relatório parcial | direta | `metricas_cerne_publica.md` |
 
 ## Limites da verificação
 

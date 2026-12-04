@@ -145,3 +145,14 @@ Revoga o A2. O rótulo da operação acima dos números sai (span `hm-res__op` e
 - 56%: "da fila triada e destinada antes de entrar no fluxo, sendo 1.192 processos (4ª Turma Recursal, set a nov/2025)" / "of the backlog triaged and routed before entering the workflow, totaling 1,192 cases (4th Appellate Panel, Sep to Nov 2025)".
 - −24%: "de estoque sem despacho (backlog), sob o teto de 30 dias (SLA) que instituí (2ª Turma Recursal TJPR, jan a abr/2026)" / "… under the 30-day SLA I instituted (2nd Appellate Panel, TJPR, Jan to Apr 2026)".
 - +23%: "de vazão (throughput), métrica acompanhada ao longo da trajetória até revelar a necessidade de governar o raciocínio (2ª Turma Recursal TJPR, jan a abr/2026)" / "in throughput, tracked until it revealed the need to govern reasoning (2nd Appellate Panel, TJPR, Jan to Apr 2026)".
+
+### Três feixes: produtividade e qualidade (04/12/2026)
+
+Decisão de Christian: as faixas levam só métricas de produtividade e de qualidade, no máximo duas por faixa; as de volume ficam no Rastro. A distribuição segue a unidade e o período em que cada número foi medido, não a área. Copy das legendas fechada com ele.
+- ECHO: "−90% / de assuntos na classificação (de 102 para 10 categorias)" e "56% / da fila destinada antes do fluxo (1.192 processos, set a nov/2025)".
+- ATRIO: "−42% / na parcela acima de 30 dias (de 11,7% para 6,7%, fev a abr/2026)" e "10 min / de mediana até a primeira minuta". O −42% é a versão sem o recesso: janeiro (36,5%) carrega o acúmulo do recesso forense, e o −82% de jan a abr não entra nas faixas.
+- CERNE: "+37% / na finalização da equipe (de 44,2% para 60,4%, dez/2025 a abr/2026)" e "58% / dos atos com pergunta no ponto corrigido em embargos (7 de 12; 2,1 ao acaso)". A linha de base, antes fora (ver acima), entra ao lado do 58%.
+- Resultado do ECHO: o 56% sobe para a faixa e o fechamento passa a "60,1% / de finalização em abril mesmo sem os servidores que entraram no meio: resultado do método, não da composição da equipe (2ª Turma Recursal TJPR, abr/2026)". A citação e o modal da origem ficam. O número vai com uma casa decimal porque 60,11% não cabia na coluna do número até cerca de 1.900 px; o Rastro mantém 60,11%.
+- Saem das faixas: 631, 2.758, 10 de 102, 115.114, 8, 6, 12, 17, 67, 11 e 11,1 min. "6 condições que interrompem a entrada" sai da página (sem fonte publicada).
+- Rastro: novas linhas para +36,6% e −42,5% (variações relativas dos números das faixas), 8 tipos de identificador, 12 hard stops (ficha do LUX), 11 lentes (página do CERNE) e 0 de 4 rodadas com falha entregues como relatório parcial. A linha de base corrigida de 2,2 para 2,1 (soma da cobertura: 2,1451), no índice e no README do lastro. Contadores: 30 diretas, 27 derivadas (antes diziam 29 e 25, já defasados).
+- Pendente: as fichas "O que construiu" (ATRIO) e "O que mediu" (CERNE) ainda trazem números; a copy nova fica para fechar com Christian.
