@@ -2160,43 +2160,64 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-demand-flag{ max-height:calc(100dvh - 16px); overflow:auto; }
 
 /* ==========================================================================
-   ECHO: estante ornamental (02/12/2026)
-   Em repouso, a gravura da estante com a partitura pousada, em imagem
-   (partitura-repouso.webp, fundo transparente: a retícula aparece nos vãos),
-   tão grande quanto a altura útil da tela permite (do menu ao pé, com o
-   rótulo). O clique abre um <dialog> sobre o mesmo papel e a mesma retícula:
-   a folha sai da estante e cresce até a tela; a estante não aparece.
-   A imagem de repouso é composta a partir da gravura sem folha (estante.webp,
-   1045 × 1186) e do PLAY no quadro A4 da estante (1028 × 727).
+   ECHO: o metrônomo (05/12/2026)
+   Em repouso, o metrônomo em gravura, em camadas (assets/echo/metronomo,
+   gravura.py): o corpo, a escala (só os números, em romanos, em SVG), a haste
+   no âmbar do ECHO e a tampa do eixo, por cima do pé da haste. A haste gira
+   em torno do eixo (arco-metronomo.js). As medidas são as da GEOMETRIA do
+   gravura.py, em % da gravura (1086 × 1448). Os dois botões ladeiam o
+   metrônomo, à altura do peso: a partitura à esquerda, o montador à direita.
+   O clique num botão abre um <dialog> sobre o mesmo papel e a mesma retícula:
+   a folha sai do botão e cresce até a tela.
    Variáveis (arco-partitura.js): --zx/--zy/--zw/--zh  a folha aberta;
-   --q  escala do quadro do PLAY; --ph-*  a folha da imagem de repouso.
+   --q  escala do quadro do PLAY.
    ========================================================================== */
-.hm-part__gatilho{
+.hm-metro{
+  /* a altura útil da tela, descontados o menu e a folga, até 660 px */
+  --metro-h:clamp(320px, calc(100dvh - var(--rail-h, 0px) - 9rem), 660px);
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:start;
+  column-gap:0;
+}
+/* à altura do peso (29% da gravura); o vão transparente da gravura nessa
+   altura (27,7% da largura) é descontado, para o botão ficar perto do trilho */
+.hm .hm-metro .hm-metro__acao{
+  --vao:calc(var(--metro-h) * .75 * .277 - clamp(20px, 3vw, 48px));
+  margin:calc(var(--metro-h) * .29 - var(--acao-h) / 2) 0 0;
+  position:relative; z-index:1;   /* sobre a caixa (transparente) do metrônomo */
+}
+.hm .hm-metro .hm-metro__acao--e{ justify-self:end; transform:translateX(var(--vao)); }
+.hm .hm-metro .hm-metro__acao--d{ justify-self:start; transform:translateX(calc(var(--vao) * -1)); }
+.hm-metro__inst{
   appearance:none; -webkit-appearance:none;
-  display:flex; flex-direction:column; align-items:center;
-  /* a imagem (1672 × 1360) ocupa a altura útil, descontados o menu, a folga
-     de cima e o rótulo; a largura acompanha, até a da coluna */
-  width:min(100%, calc((100dvh - var(--rail-h, 54px) - 7.5rem) * 1672 / 1360));
-  margin:0 auto; padding:0;
-  border:0; background:none; color:var(--ink); font:inherit; cursor:pointer;
+  position:relative; display:block; height:var(--metro-h); aspect-ratio:1086 / 1448;
+  margin:0; padding:0; border:0; background:none; cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.hm-part__miniatura{
-  display:block; width:100%; height:auto;
-  transition:transform var(--fast) var(--ease);
+.hm-metro__inst:focus-visible{ outline:2px solid var(--ink); outline-offset:6px; }
+.hm-metro__corpo,
+.hm-metro__escala{ position:absolute; inset:0; display:block; width:100%; height:100%; }
+.hm-metro__escala text{
+  font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  font-size:18px; font-weight:500; font-variation-settings:"opsz" 8;
+  text-anchor:middle; fill:var(--ink); fill-opacity:.6;
 }
-.hm-part__rotulo{
-  display:inline-flex; align-items:center; min-height:32px; margin-top:1.1rem;
-  padding:.5em 1.1em .45em; border:1px solid currentColor; background:var(--paper);
-  font-family:var(--f-micro); font-size:.6875rem; font-weight:600;
-  line-height:1.3; letter-spacing:.14em; text-transform:uppercase;
+.hm-metro__haste{
+  position:absolute; left:43.0018%; top:20.1657%; width:14.1805%; height:54.1436%;
+  transform-origin:48.701% 99.911%; transform:rotate(-16.16deg);
+  will-change:transform;
 }
-.hm-part__gatilho:hover .hm-part__miniatura,
-.hm-part__gatilho:focus-visible .hm-part__miniatura{ transform:translateY(-2px); }
-.hm-part__gatilho:hover .hm-part__rotulo,
-.hm-part__gatilho:focus-visible .hm-part__rotulo{ text-decoration:underline; text-underline-offset:.3em; }
-.hm-part__gatilho:focus-visible{ outline:none; }
-.hm-part__gatilho:focus-visible .hm-part__rotulo{ outline:2px solid var(--ink); outline-offset:3px; }
+.hm-metro__eixo{ position:absolute; left:47.7901%; top:72.6519%; width:4.3278%; height:3.2459%; }
+@media (width < 760px){
+  .hm-metro{
+    --metro-h:min(60svh, 460px);
+    grid-template-columns:1fr 1fr; grid-template-areas:"inst inst" "e d";
+    row-gap:calc(var(--acao-gap) * .6); column-gap:12px; align-items:stretch;
+  }
+  .hm-metro__inst{ grid-area:inst; justify-self:center; }
+  .hm .hm-metro .hm-metro__acao{ margin:0; min-width:0; max-width:100%; padding-inline:.7em; letter-spacing:.08em; white-space:normal; transform:none; }
+  .hm .hm-metro .hm-metro__acao--e{ grid-area:e; }
+  .hm .hm-metro .hm-metro__acao--d{ grid-area:d; }
+}
 
 .hm-part-modal{
   position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none;
@@ -2235,16 +2256,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   width:var(--zw, 0px); height:var(--zh, 0px);
   transform-origin:0 0;
 }
-/* enquanto o PLAY carrega, a folha da imagem de repouso segura o lugar, no mesmo ponto */
-.hm-part-modal[data-modo="quadro"] .hm-part__caixa{
-  background:url("../showcase/partitura-repouso.webp") no-repeat
-    var(--ph-x, 0px) var(--ph-y, 0px) / var(--ph-w, 100%) auto;
-}
-.hm-part-modal[data-modo="folha"] .hm-part__caixa{
+/* enquanto o PLAY carrega, a folha em branco segura o lugar */
+.hm-part-modal .hm-part__caixa{
   background:var(--paper);
   box-shadow:0 0 0 .5px rgba(44,44,44,.42), 0 8px 16px -10px rgba(44,44,44,.34);
 }
-/* com o PLAY pronto, a folha de repouso sai de trás: o desdobramento não a revela */
+/* com o PLAY pronto, a folha em branco sai de trás: o desdobramento não a revela */
 .hm-part-modal .hm-part__caixa:has(.hm-part__frame[data-pronto]){ background:none; box-shadow:none; }
 .hm-part-modal .hm-part__q{
   position:absolute; left:0; top:0; width:100%; height:100%;
@@ -2259,7 +2276,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 }
 .hm-part-modal .hm-part__frame[data-pronto]{ opacity:1; }
 
-/* abertura: o papel do palco acende; a folha vem do seu lugar na estante */
+/* abertura: o papel do palco acende; a folha vem do botão que a abriu */
 .hm-part-modal[data-anima] .hm-part-modal__palco::before,
 .hm-part-modal[data-anima] .hm-part__top{ animation:hm-part-acende .45s var(--ease) both; }
 .hm-part-modal[data-anima="fecha"] .hm-part-modal__palco::before,
@@ -2267,7 +2284,6 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 @keyframes hm-part-acende{ from{ opacity:0; } }
 
 @media (prefers-reduced-motion: reduce){
-  .hm-part__miniatura{ transition:none; }
   .hm-part-modal[data-anima] .hm-part-modal__palco::before,
   .hm-part-modal[data-anima] .hm-part__top{ animation:none; }
   .hm-part-modal .hm-part__frame{ transition:none; }
@@ -2511,10 +2527,6 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm .hm-acao:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 @media (prefers-reduced-motion: reduce){ .hm .hm-acao{ transition:none; } }
 
-/* ECHO: a estante e, abaixo, os dois botões */
-.hm-part__repouso{ display:flex; flex-direction:column; align-items:center; }
-.hm-part__gatilho{ cursor:pointer; }
-.hm-acoes{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:var(--acao-gap); }
 
 /* "Conheça a origem": o fio, no hover, no accent do projeto */
 .hm .hm-res--echo .hm-res__go:hover{ text-decoration-color:var(--echo); }
