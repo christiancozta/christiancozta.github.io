@@ -642,6 +642,7 @@
     if (!force && w === lastWidth && r === lastRow && Math.abs(heroH() - lastHero) < .5) return;
     lastWidth = w; lastRow = r;
     fit();
+    fitEq();
     scoreFit();
     snapAll();
     ancora();
@@ -750,6 +751,49 @@
       li.style.top = topo + "px";
       li.style.left = (x0 + i * passo) + "px";
     });
+  }
+
+  /* Equivalências de Narro: escala unificada para as cinco inscrições
+     respeitando o corredor horizontal de colunas 2 a 7 (ou largura útil no
+     celular) e a extensão do maior enunciado. Entrada cinética da direita
+     para a esquerda por movimento narrativo, com permanência definitiva
+     após a entrada (sem animação de saída). */
+  const narro = home.querySelector(".hm-narro");
+  function fitEq(){
+    if (!narro) return;
+    const eq = narro.querySelector(".hm-eq");
+    const items = [...narro.querySelectorAll(".hm-eq__item")];
+    if (!eq || !items.length) return;
+    const cs = getComputedStyle(eq);
+    const room = eq.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(room > 0)) return;
+    const ref = 48;
+    narro.style.setProperty("--eq-fs", ref + "px");
+    const widest = Math.max(...items.map(el => el.getBoundingClientRect().width));
+    if (!(widest > 0)) return;
+    const cap = stacked.matches ? 28 : 60;
+    const fs = Math.min(cap, Math.max(13, ref * (room * .96) / widest));
+    narro.style.setProperty("--eq-fs", fs.toFixed(2) + "px");
+  }
+  if (narro && !reduce && "IntersectionObserver" in window){
+    const blocos = [...narro.querySelectorAll(".hm-nr__prose")];
+    if (blocos.length){
+      narro.classList.add("is-eq-armed");
+      let pintou = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => { pintou = true; }));
+      const revelar = el => {
+        if (pintou) el.classList.add("is-eq-in");
+        else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-eq-in")));
+      };
+      const eqIo = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          revelar(entry.target);
+          obs.unobserve(entry.target);
+        });
+      }, {threshold:.35, rootMargin:"0px 0px -8% 0px"});
+      blocos.forEach(el => eqIo.observe(el));
+    }
   }
 
   /* ---------- ECHO e CERNE: o quadro da vitrine ----------
