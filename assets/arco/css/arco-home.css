@@ -2533,3 +2533,120 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm .hm-res--atrio .hm-res__go:hover{ text-decoration-color:var(--atrio); }
 .hm .hm-res--cerne .hm-res__go:hover{ text-decoration-color:var(--cerne); }
 .hm .hm-res__go:hover{ text-decoration-thickness:2px; }
+
+/* ==========================================================================
+   TRÊS FEIXES, v4 (08/12/2026)
+   --------------------------------------------------------------------------
+   Cada feixe em três zonas: a tese (a distinção em destaque e o O quê?),
+   as perguntas (Onde?, Como?, Por quê?, uma por linha, com o rótulo na
+   margem) e a prova (um número do sistema, com legenda curta). Texto
+   alinhado à esquerda, sem hifenização. Os indicadores da operação saem
+   dos feixes e dos fechamentos das seções e vão para o bloco .hm-op.
+   ========================================================================== */
+.hm-fr--v3 .hm-fr__bd{
+  grid-template-columns:minmax(0, .95fr) minmax(0, 1.8fr) minmax(0, .85fr);
+  grid-template-areas:
+    "oque onde   mx"
+    "oque como   mx"
+    "oque porque mx";
+  column-gap:calc(var(--g) * 2); row-gap:0;
+  align-items:start;
+}
+.hm-fr--v3 .hm-fr__c{ grid-area:oque; display:flex; flex-direction:column; }
+.hm-fr--v3 > .hm-fr__beam + .hm-fr__beam{ margin-top:calc(var(--u) * 3.5); }
+.hm-fr--v3 .hm-fr__ds{ order:-1; margin:0 0 .85rem; position:static; top:auto; align-self:start; }
+.hm .hm-fr--v3 .hm-fr__ds .hm-d__par{ font-size:clamp(1.4rem, 1.9vw, 1.85rem); }
+.hm .hm-fr--v3 .hm-fr__tx{
+  text-align:left; -webkit-hyphens:manual; hyphens:manual; text-wrap:pretty;
+  font-size:.875rem; line-height:1.5;
+}
+.hm-fr--v3 .hm-fr__q{ position:relative; padding:.55rem 0 .55rem 5.5rem; }
+.hm-fr--v3 .hm-fr__q--onde{ padding-top:.35rem; }
+.hm-fr--v3 .hm-fr__q + .hm-fr__q{ border-top:1px solid rgba(44,44,44,.14); }
+.hm .hm-fr--v3 .hm-fr__q .hm-fr__lb{ position:absolute; left:0; width:5rem; }
+.hm .hm-fr--v3 .hm-fr__q--onde .hm-fr__lb{ top:.35rem; }
+.hm .hm-fr--v3 .hm-fr__q:not(.hm-fr__q--onde) .hm-fr__lb{ top:.55rem; }
+.hm-fr--v3 .hm-fr__mx{ padding-top:.35rem; }
+.hm-fr--v3 .hm-fr__ms{ grid-template-columns:minmax(0, 1fr); row-gap:1.1rem; }
+.hm .hm-fr--v3 .hm-fr__ml{ max-width:24ch; }
+/* a pauta do ECHO, com os compassos um sobre o outro: barra simples nos
+   primeiros, barra final no último */
+.hm-fr--v3 .hm-fr__ms--echo li::after{ border-right:1px solid var(--ink); }
+.hm-fr--v3 .hm-fr__ms--echo li:last-child::after{
+  height:calc(var(--pauta) + 1px); border-right:3px solid var(--ink);
+  background:
+    linear-gradient(to left, transparent 3px, var(--ink) 3px 4px, transparent 4px),
+    repeating-linear-gradient(to bottom, rgba(44,44,44,.16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
+}
+.hm-fr--v3 .hm-fr__ms--echo li:not(:last-child)::after{
+  background:repeating-linear-gradient(to bottom, rgba(44,44,44,.16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
+}
+@media (min-width:901px) and (max-width:1180px){
+  .hm-fr--v3 .hm-fr__bd{
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.55fr);
+    grid-template-areas: "oque onde" "oque como" "mx porque" "mx .";
+    row-gap:0;
+  }
+  .hm-fr--v3 .hm-fr__mx{ max-width:none; padding-top:1rem; }
+}
+@media (max-width:900px){
+  .hm-fr--v3 .hm-fr__bd{ grid-template-columns:minmax(0, 1fr); grid-template-areas:"oque" "onde" "como" "porque" "mx"; row-gap:0; }
+  .hm-fr--v3 .hm-fr__q{ padding-left:0; }
+  .hm .hm-fr--v3 .hm-fr__q .hm-fr__lb{ position:static; display:inline; width:auto; }
+  .hm-fr--v3 .hm-fr__c{ padding-bottom:.6rem; }
+  .hm-fr--v3 .hm-fr__mx{ padding-top:1rem; }
+}
+
+/* ---------- a operação: os quatro indicadores do currículo ----------
+   A frase do CV, no corpo das citações (Mozilla Text, sem itálico); os
+   números no desenho dos resultados (Martian Mono 800, sem accent: são da
+   operação, não de um sistema). Abaixo, o fio e o caminho até o Rastro. */
+.hm-op{
+  grid-column:2 / 8; grid-row:4; align-self:start;
+  padding:calc(var(--u) * 6) var(--g) calc(var(--u) * 2);
+}
+.hm .hm-op__f{
+  margin:0; max-width:34ch;
+  font-family:var(--f-body); font-weight:400; font-style:normal;
+  font-size:clamp(1.35rem, 2.6vw, 2.7rem); line-height:1.22; letter-spacing:-.022em;
+  color:var(--ink); text-wrap:pretty;
+}
+.hm .hm-op__n{
+  font-family:"Martian Mono", ui-monospace, monospace; font-weight:800; font-stretch:100%;
+  font-size:1.04em; letter-spacing:-.02em; white-space:nowrap;
+  font-variant-numeric:lining-nums; font-feature-settings:"lnum";
+}
+.hm-op__o{
+  display:flex; flex-wrap:wrap; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  margin:calc(var(--u) * 3) 0 0;
+}
+.hm-op__o::before{
+  content:""; flex:none; width:clamp(3.5rem, 6vw, 6rem); height:1px; background:var(--ink);
+}
+.hm .hm-op__nota{
+  font-family:"Martian Mono", ui-monospace, monospace; font-weight:400; font-stretch:112.5%;
+  font-size:.6875rem; line-height:1.5; letter-spacing:0; color:var(--ink);
+}
+.hm .hm-op__go{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-family:var(--f-micro); font-size:.6875rem; font-weight:600; font-stretch:87.5%;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em;
+  text-decoration-color:rgba(44,44,44,.35);
+}
+.hm .hm-op__go:hover{ text-decoration-color:currentColor; text-decoration-thickness:2px; }
+.hm .hm-op__go:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+/* a nota quebra dentro de si; o fio e o caminho até o Rastro ficam na linha */
+@media (min-width:901px){
+  .hm-op__o{ flex-wrap:nowrap; }
+  .hm .hm-op__nota{ flex:0 1 auto; min-width:0; }
+  .hm .hm-op__go{ flex:none; }
+}
+@media (max-width:900px){
+  .hm-op{ padding:calc(var(--u) * 5) var(--g) calc(var(--u) * 2); }
+  .hm .hm-op__f{ font-size:clamp(1.35rem, 6.4vw, 1.8rem); }
+}
+
+/* fechamentos das seções sem número: a citação ocupa a linha, na largura
+   que tinha ao lado do número */
+.hm-res > .hm-res__c:first-child{ grid-column:1 / -1; max-width:44rem; }
