@@ -2669,7 +2669,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-narro{ overflow-x:clip; }
 .hm-nr{
   grid-column:1 / -1; grid-row:3; align-self:start;
-  list-style:none; margin:0; padding:calc(var(--cell) * .22) 0 0;
+  list-style:none; margin:0; padding:calc(var(--cell) * .2) 0 0;
 }
 .hm-nr__mov{
   --c:var(--rule); --c-ink:var(--ink);
@@ -2679,38 +2679,49 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-nr__mov--echo{ --c:var(--echo); --c-ink:var(--ink); }
 .hm-nr__mov--atrio{ --c:var(--atrio); --c-ink:#FCFCFC; }
 .hm-nr__mov--cerne{ --c:var(--cerne); --c-ink:#FCFCFC; }
-.hm-nr__mov + .hm-nr__mov{ margin-top:clamp(2.75rem, 4.8vw, 4.75rem); }
+.hm-nr__mov + .hm-nr__mov{ margin-top:clamp(2.25rem, 3.6vw, 3.5rem); }
 
-/* movimento narrativo e plano de fundo de equivalências */
+/* movimento narrativo e plano de fundo de equivalências:
+   padding-top e padding-bottom reservam as faixas superior e inferior para
+   as equivalências (=) de acordo com --eq-fs, eliminando sobreposição sobre
+   o texto narrativo e mantendo respiro editorial proporcional */
 .hm-nr__prose{
   grid-column:1 / -1; position:relative; overflow:clip;
   display:grid; grid-template-columns:repeat(8, minmax(0, 1fr));
-  padding:clamp(2.5rem, 4.4vw, 4.25rem) 0 clamp(2.25rem, 3.8vw, 3.5rem);
+  padding:
+    calc(var(--eq-fs, 44px) * .95 + 1.45rem)
+    0
+    calc(var(--eq-fs, 44px) * .9 + 1.25rem);
+}
+.hm-nr__mov--cerne .hm-nr__prose{
+  padding-bottom:clamp(1.35rem, 2.2vw, 2rem);
 }
 .hm-nr__tx{
   grid-column:2 / 8; position:relative; z-index:1;
-  margin:0; padding:0 var(--g); max-width:46ch;
+  margin:0; padding:0 var(--g); max-width:54ch;
   font-family:var(--f-body); font-weight:400; font-style:normal;
-  font-size:clamp(1.125rem, 1.55vw, 1.48rem); line-height:1.55; letter-spacing:-.012em;
+  font-size:clamp(1.125rem, 1.5vw, 1.44rem); line-height:1.55; letter-spacing:-.012em;
   color:var(--ink); text-wrap:pretty;
 }
 .hm-nr__tx em{ font-style:italic; }
 
 /* equivalências: mesma voz tipográfica de .hm-neq (Rastro), menor densidade,
    alinhadas à borda direita do campo (coluna 7) e escala unificada pelo
-   maior enunciado (fitEq). Todas entram da direita para a esquerda e
-   permanecem em suas posições definitivas. */
+   maior enunciado (fitEq). Nos movimentos com par (ECHO e ATRIO), a primeira
+   abre a faixa superior e a segunda fecha a faixa inferior; no CERNE, a
+   equivalência única ocupa a faixa superior. Todas entram da direita para a
+   esquerda e permanecem em suas posições definitivas. */
 .hm-eq{
   position:absolute; inset:0; z-index:0; margin:0;
-  padding:0 calc(var(--cell) + var(--g));
+  padding:.75rem calc(var(--cell) + var(--g)) .6rem;
   list-style:none; pointer-events:none; user-select:none;
-  display:flex; flex-direction:column; justify-content:center; align-items:flex-end;
-  gap:clamp(1.25rem, 2.4vw, 2.35rem);
+  display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end;
   font-family:"Schibsted Grotesk", var(--f-body); font-weight:700; text-transform:uppercase;
   font-size:var(--eq-fs, clamp(1.2rem, 2.9vw, 3rem));
   letter-spacing:-.015em; line-height:1;
-  color:rgba(44,44,44,.07);
+  color:rgba(44,44,44,.085);
 }
+.hm-eq--solo{ justify-content:flex-start; }
 .hm-eq__item{
   white-space:nowrap; line-height:1; text-box:trim-both cap alphabetic;
   will-change:transform, opacity;
@@ -2759,11 +2770,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-narro .hm-fr__f .hm-fr__go{ color:inherit; }
 .hm-narro .hm-fr__f .hm-fr__go:focus-visible{ outline:2px solid var(--c-ink); outline-offset:3px; }
 
-/* três colunas imediatamente abaixo da faixa:
+/* três colunas imediatamente abaixo da faixa, alinhadas aos três pares de
+   macrocolunas (2–3 | 4–5 | 6–7), como nas fichas de abertura e no Lastro:
    [Logotipo] NOME / Distinção | Definição | Métrica / Qualificador */
 .hm-narro .hm-fr__bd{
   display:grid;
-  grid-template-columns:minmax(0, 1.1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns:repeat(3, minmax(0, 1fr));
   column-gap:calc(var(--g) * 2); align-items:start;
   padding:calc(var(--u) * 2.5) 0 0;
 }
@@ -2820,7 +2832,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* definição sem rótulo, na coluna central */
 .hm-nr__def{
-  margin:0; padding-top:.2rem; min-width:0; max-width:34ch;
+  margin:0; padding-top:.2rem; min-width:0; max-width:30ch;
   font-family:var(--f-body); font-weight:400;
   font-size:clamp(.9375rem, 1.05vw, 1.02rem); line-height:1.5;
   color:var(--ink); text-wrap:pretty;
@@ -2846,17 +2858,24 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 @media (min-width:901px) and (max-width:1120px){
   .hm-narro .hm-fr__bd{
-    grid-template-columns:minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns:repeat(3, minmax(0, 1fr));
     column-gap:calc(var(--g) * 1.25);
   }
 }
 @media (max-width:900px){
   .hm-nr{ padding-top:var(--g); }
   .hm-nr__mov{ display:block; }
-  .hm-nr__mov + .hm-nr__mov{ margin-top:calc(var(--u) * 5); }
-  .hm-nr__prose{ display:block; padding:clamp(2.1rem, 8vw, 3rem) var(--g); }
+  .hm-nr__mov + .hm-nr__mov{ margin-top:calc(var(--u) * 4.5); }
+  .hm-nr__prose{
+    display:block;
+    padding:
+      calc(var(--eq-fs, 18px) + 1.2rem)
+      var(--g)
+      calc(var(--eq-fs, 18px) + 1rem);
+  }
+  .hm-nr__mov--cerne .hm-nr__prose{ padding-bottom:calc(var(--u) * 2); }
   .hm-nr__tx{ padding:0; max-width:none; font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
-  .hm-eq{ padding:0 var(--g); gap:clamp(.75rem, 3.2vw, 1.2rem); color:rgba(44,44,44,.095); }
+  .hm-eq{ padding:.45rem var(--g) .4rem; color:rgba(44,44,44,.11); }
   .hm-narro.is-eq-armed .hm-nr__prose .hm-eq__item{
     transform:translateX(calc(100% + var(--g) + 32px));
   }
