@@ -2531,25 +2531,25 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    duas partes: em cima, a cor do sistema que o atendeu, com a área de
    mercado; embaixo, entre bordas grossas da mesma cor e fundo liso, o
    símbolo (nas cores dele) e o nome e, à direita, as competências do
-   Lastro ligadas a ele. A prosa e o ato descem para baixo do bloco. As equivalências (=) abrem a
-   estação que traduzem, em linha única e na voz das inequações do Rastro
-   (.hm-neq: Schibsted Grotesk em caixa alta), com outro peso e outro corpo:
-   são o contraponto delas. Nas colunas 3 a 5, a prosa e o ato.
+   Lastro ligadas a ele. A prosa e o ato descem para baixo do bloco, nas
+   colunas 3 a 7, uma frase por linha. As equivalências (=) são inscrições,
+   como as inequações do Rastro (.hm-neq): mesmo corpo (--ins-fs, medido lá
+   por arco-home.js), peso e contraste, fora do fluxo e sem movimento.
    Os indicadores entram como interlúdios (1, 3, 1): um fio vaza da borda
    esquerda da página, cruza o trilho e leva ao número, nas colunas 6 e 7;
    turma e período ficam no Rastro. O fio pousa numa linha da retícula
    (--es-snap, arco-home.js).
-   Movimento (JS, sem movimento reduzido): as equivalências entram da
-   direita, a cor do gargalo se estende a partir do trilho e o fio se
-   desenha da borda até o número; tudo permanece depois da entrada.
+   Movimento (JS, sem movimento reduzido): a cor do gargalo se estende a
+   partir do trilho e o fio se desenha da borda até o número; tudo permanece
+   depois da entrada. As inscrições não se movem.
    ========================================================================== */
 .hm-narro{ overflow-x:clip; }
 .hm-es{
-  --es-off:var(--cell); --es-nx:22px; --es-eq-x:40px;
+  --es-off:var(--cell); --es-nx:22px; --es-no-y:31px;
   grid-column:1 / -1; grid-row:3; align-self:start; min-width:0;
   padding:calc(var(--cell) * .15) 0 0;
 }
-.hm-es__cab, .hm-es__st, .hm-es__in{
+.hm-es__st, .hm-es__in{
   display:grid; grid-template-columns:repeat(8, minmax(0, 1fr));
   position:relative; min-width:0; margin:0;
 }
@@ -2558,7 +2558,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   content:""; position:absolute; top:0; bottom:0;
   left:calc(var(--es-off) + var(--es-nx)); width:1.5px; background:var(--ink);
 }
-.hm-es__st--ini::before{ top:27px; }
+.hm-es__st--ini::before{ top:var(--es-no-y); }
 .hm-es__st--fim{ min-height:58px; }
 .hm-es__st--fim::before{ bottom:auto; height:30px; }
 .hm-es__st--fim::after{
@@ -2566,25 +2566,33 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   border:5px solid transparent; border-top:7px solid var(--ink); border-bottom:0;
 }
 .hm-es__no{
-  position:absolute; z-index:1; left:calc(var(--es-off) + var(--es-nx) - 4.25px); top:22px;
+  position:absolute; z-index:1; left:calc(var(--es-off) + var(--es-nx) - 4.25px); top:calc(var(--es-no-y) - 5px);
   width:10px; height:10px; box-sizing:border-box;
   border:1.5px solid var(--ink); background:var(--paper);
 }
 .hm-es__st--fim .hm-es__no{ top:18px; }
 
-/* equivalência: linha única, à direita do trilho, na voz das inequações */
-.hm-es__eq{
-  display:block; white-space:nowrap;
-  font-family:"Schibsted Grotesk", var(--f-body); font-weight:500;
-  font-size:clamp(.8125rem, 1.02vw, .9375rem); line-height:1.2; letter-spacing:-.01em;
-  text-transform:uppercase; color:var(--ink);
+/* equivalências: inscrições, como as inequações do Rastro. Ficam atrás do
+   texto, fora do fluxo (não empurram nada) e não se movem. GABINETE e
+   ACERVO saem da direita do primeiro texto, desalinhadas e vazando a margem;
+   DECISÕES, da direita do texto do ATRIO, no meio dele; GOVERNANÇA, a única
+   que não traduz, no vão do interlúdio do meio, com o sinal no eixo */
+.hm-ins{ position:absolute; z-index:0; margin:0; pointer-events:none; }
+.hm-es .hm-ins__l{
+  display:block; margin:0; white-space:nowrap;
+  font-family:"Schibsted Grotesk", var(--f-body); font-weight:700; text-transform:uppercase;
+  font-size:var(--ins-fs, calc(var(--cell) * .27)); line-height:1; letter-spacing:-.01em;
+  color:rgba(44,44,44,.07); text-box:trim-both cap alphabetic;
 }
-.hm-es__eq .hm-eq__x{ margin:0 .42em; }
-.hm-es__st > .hm-es__eq{ grid-column:2 / 6; margin:0; padding:20px var(--g) 0 var(--es-eq-x); }
-/* GOVERNANÇA = GOVERNANÇA: a única que não traduz; centrada na página, com o
-   sinal no eixo, e com o peso das inequações */
-.hm-es__st--cerne > .hm-es__eq{ grid-column:1 / -1; padding-left:0; padding-right:0; text-align:center; font-weight:700; }
-.hm-es__cab .hm-es__eq{ grid-column:2 / 6; margin:0; padding:0 var(--g) 10px var(--es-eq-x); }
+.hm-es .hm-ins__l .hm-eq__x{ margin:0 .42em; }
+.hm-ins--ini, .hm-ins--atrio{
+  top:50%; right:calc(var(--cell) * -.55); transform:translateY(-50%);
+  display:flex; flex-direction:column; align-items:flex-end; gap:calc(var(--cell) * .012);
+}
+.hm-es .hm-ins--ini .hm-ins__l + .hm-ins__l{ margin-right:calc(var(--cell) * .38); }
+.hm-ins--atrio{ right:calc(var(--cell) * -.3); }
+.hm-ins--gov{ grid-column:1 / 6; grid-row:3; position:relative; align-self:stretch; }
+.hm-es .hm-ins--gov .hm-ins__l{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); }
 
 /* o gargalo: a cor do sistema sobre o trilho e, abaixo, a marca entre bordas */
 .hm-es__sp{ grid-column:2 / 8; position:relative; min-width:0; padding:22px 0 8px 40px; }
@@ -2618,8 +2626,9 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-es__g:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
 /* a prosa e o ato */
-.hm-es__tx{ grid-column:3 / 6; min-width:0; padding:20px var(--g) 30px; }
-.hm-es__tx p{
+.hm-es__tx{ grid-column:3 / 8; position:relative; min-width:0; padding:20px var(--g) 30px; }
+.hm-es__tx > p{
+  position:relative; z-index:1;
   margin:0; font-family:var(--f-body); font-weight:400;
   font-size:clamp(1.0625rem, 1.35vw, 1.3rem); line-height:1.55; letter-spacing:-.012em;
   color:var(--ink); text-wrap:pretty;
@@ -2630,6 +2639,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   font-family:var(--f-display); font-weight:600;
   font-size:clamp(1.25rem, 1.75vw, 1.65rem); line-height:1.2; letter-spacing:-.022em;
 }
+.hm .hm-es__tx .hm-es__ato:first-child{ margin-top:0; }
 .hm-es__ato b{ font-weight:800; }
 
 /* competências do Lastro ligadas ao movimento: no interior do bloco, na
@@ -2651,7 +2661,6 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* interlúdios: o fio vem da borda, cruza o trilho e leva ao número */
 .hm-es__in{ padding:calc(26px + var(--es-snap, 0px)) 0 42px; }
-.hm-es__dd{ grid-column:2 / 6; grid-row:1; margin:0; padding:0 var(--g) 14px var(--es-eq-x); }
 .hm-es__lin{ grid-column:1 / -1; grid-row:2; display:flex; align-items:baseline; margin:0; }
 .hm-es__fio{ flex:none; width:calc(var(--cell) * 5); height:1.5px; background:var(--ink); transform-origin:left center; }
 .hm-es__v{
@@ -2682,17 +2691,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm .hm-es__go:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
 /* movimento: estado armado pelo JS; cada fileira entra uma vez e fica */
-.hm-es.is-armed .hm-es__eq{ opacity:0; transform:translateX(40px); }
 .hm-es.is-armed .hm-es__cor{ clip-path:inset(0 100% 0 0); }
 .hm-es.is-armed .hm-es__fio{ transform:scaleX(0); }
 .hm-es.is-armed .hm-es__in .hm-es__v,
 .hm-es.is-armed .hm-es__ns,
 .hm-es.is-armed .hm-es__tags,
 .hm-es.is-armed .hm-es__nota{ opacity:0; }
-.hm-es.is-armed .is-in .hm-es__eq{
-  opacity:1; transform:none;
-  transition:transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .75s cubic-bezier(.16, 1, .3, 1);
-}
 .hm-es.is-armed .is-in .hm-es__cor{ clip-path:inset(0); transition:clip-path .9s cubic-bezier(.65, 0, .35, 1); }
 .hm-es.is-armed .is-in .hm-es__fio{ transform:none; transition:transform 1.1s cubic-bezier(.65, 0, .35, 1); }
 .hm-es.is-armed .is-in .hm-es__v,
@@ -2700,7 +2704,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-es.is-armed .is-in .hm-es__tags,
 .hm-es.is-armed .is-in .hm-es__nota{ opacity:1; transition:opacity .6s ease .75s; }
 @media (prefers-reduced-motion: reduce), print{
-  .hm-es .hm-es__eq, .hm-es .hm-es__cor, .hm-es .hm-es__fio,
+  .hm-es .hm-es__cor, .hm-es .hm-es__fio,
   .hm-es .hm-es__v, .hm-es .hm-es__ns, .hm-es .hm-es__tags, .hm-es .hm-es__nota{
     opacity:1!important; transform:none!important; clip-path:none!important; transition:none!important;
   }
@@ -2724,21 +2728,17 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* celular: o trilho corre na margem esquerda; o fio vai de borda a borda e
    o número fica à direita, contra o texto alinhado à esquerda */
 @media (max-width:900px){
-  .hm-es{ --es-off:0px; --es-nx:calc(var(--g) + 8px); --es-eq-x:calc(var(--g) + 26px); padding-top:var(--g); }
-  .hm-es__cab, .hm-es__st, .hm-es__in{ display:block; }
-  .hm-es__cab .hm-es__eq{ padding-bottom:6px; }
-  .hm-es__st > .hm-es__eq{ padding-top:18px; }
-  .hm-es__eq{ font-size:clamp(.75rem, 3.4vw, .875rem); }
-  .hm-es__no{ top:20px; }
-  .hm-es__st--ini::before{ top:25px; }
+  .hm-es{ --es-off:0px; --es-nx:calc(var(--g) + 8px); --es-no-y:21px; padding-top:var(--g); }
+  .hm-es__st, .hm-es__in{ display:block; }
+  /* como as inequações do Rastro, as inscrições não vão ao celular */
+  .hm-ins{ display:none; }
   .hm-es__sp{ position:static; padding:18px var(--g) 8px calc(var(--g) + 26px); }
   .hm-es__bl{ margin:0; }
   .hm-es__cor{ height:40px; }
-  .hm-es__tx{ padding:6px var(--g) 26px calc(var(--g) + 26px); }
-  .hm-es__tx p{ font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
+  .hm-es__tx{ position:static; padding:6px var(--g) 26px calc(var(--g) + 26px); }
+  .hm-es__tx > p{ font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
   .hm .hm-es__tx .hm-es__ato{ font-size:clamp(1.2rem, 5.2vw, 1.4rem); }
   .hm-es__in{ padding:calc(18px + var(--es-snap, 0px)) 0 30px; }
-  .hm-es__dd{ padding:0 var(--g) 12px var(--es-eq-x); }
   .hm-es__fio{ flex:1 1 auto; width:auto; }
   .hm-es__lin .hm-es__v{ margin:0 var(--g) 0 12px; }
   .hm-es__v{ font-size:clamp(2rem, 9vw, 2.6rem); }
@@ -2759,7 +2759,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    sob as inequações, nas mesmas colunas, e abre o índice acima das abas.
    ========================================================================== */
 .hm-guia p{
-  margin:0; max-width:44ch;
+  margin:0;
   font-family:var(--f-body); font-weight:400;
   font-size:clamp(.95rem, 1.08vw, 1.06rem); line-height:1.55; letter-spacing:-.008em;
   color:var(--ink); text-wrap:pretty;
@@ -2772,18 +2772,22 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .lx__c--1{ grid-column:1; grid-row:1; }
 .lx__c--2{ grid-column:2; grid-row:1; }
 .lx__c--3{ grid-column:3; grid-row:1; }
+/* no Lastro, centrada na altura das competências, um pouco afastada delas e
+   até a margem; o filete continua no alto */
 .lx__guia{
-  grid-column:2 / 4; grid-row:1; align-self:start; min-width:0;
-  padding:calc(var(--u) * 1.25) var(--g) calc(var(--u) * 2);
+  grid-column:2 / 4; grid-row:1; align-self:stretch; min-width:0;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:calc(var(--u) * 1.25) var(--g) calc(var(--u) * 2) calc(var(--cell) * .4 + var(--g));
   border-top:1px solid var(--ink);
 }
 .lx.tem-lista .lx__guia{ display:none; }
-/* no Rastro, sob as inequações e nas mesmas colunas da do Lastro (a terça
-   do índice), antes das abas */
-.hm-rx__guia{ margin-left:calc(100% / 3); padding:var(--row) var(--g) calc(var(--u) * 3); }
+/* no Rastro, a legenda da seção: começa na linha menor logo abaixo da linha
+   de base do título (arco-home.js), desalinhada dele, sobre as inequações,
+   que são fundo; vai até a margem e abre o índice acima das abas */
+.hm-rx__guia{ position:relative; z-index:1; margin-left:calc(100% / 3); padding:calc(var(--cell) / 5 - var(--g)) var(--g) calc(var(--u) * 3); }
 @media (max-width:900px){
   .lx__c--1, .lx__c--2, .lx__c--3{ grid-column:1; grid-row:auto; }
-  .lx__guia{ grid-column:1; grid-row:auto; order:-1; padding:0 var(--g) calc(var(--u) * 2.5); border-top:0; }
+  .lx__guia{ grid-column:1; grid-row:auto; order:-1; display:block; padding:0 var(--g) calc(var(--u) * 2.5); border-top:0; }
   .lx.tem-lista .lx__guia{ display:block; }
   .hm-rx__guia{ margin-left:0; padding:0 0 calc(var(--u) * 2.5); }
   .hm-guia p{ font-size:clamp(.95rem, 4.1vw, 1.05rem); }
