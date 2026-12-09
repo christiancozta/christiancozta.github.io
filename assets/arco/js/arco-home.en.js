@@ -646,6 +646,7 @@
     ancora();
     feixe?.mede();
     lockFigures();
+    liftGuia();
     alignTabs();
     raiseTitles();
   }
@@ -656,18 +657,55 @@
   /* altura medida a partir da origem da retícula, não do topo da home */
   const yIn = el => el.getBoundingClientRect().bottom - home.getBoundingClientRect().top - retY;
 
-  /* a linha do seletor de Rastro desce até a próxima linha da retícula */
+  /* a linha do seletor de Rastro desce até a próxima linha menor da
+     retícula (um quinto do quadrado): sobe junto com a legenda da seção */
   function alignTabs(){
     const top = home.querySelector(".hm-rx__top");
     if (!top) return;
     top.style.marginTop = "";
     if (stacked.matches) return;
-    const c = cellPx(), y = yIn(top) - 1;
+    const c = cellPx() / 5, y = yIn(top) - 1;
     const alvo = Math.ceil((y - .5) / c) * c;
     if (alvo - y > .5){
       top.style.marginTop = (alvo - y) + "px";
       snap(top.closest(".hm-panel"));
     }
+  }
+
+  /* a linha da retícula logo acima da linha de base de um título (sem
+     deslocamento aplicado): nunca acima do topo do próprio painel; se a
+     linha de cima o tiraria do painel (a linha de base quase pousada na
+     linha seguinte), desce até a seguinte */
+  function alvoDoTitulo(t, c){
+    let base = t.querySelector(".hm-base");
+    if (!base){
+      base = document.createElement("span");
+      base.className = "hm-base";
+      base.setAttribute("aria-hidden", "true");
+      base.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      (t.querySelector(".hm-fit") || t).append(base);
+    }
+    const y = yIn(base);
+    let alvo = Math.floor((y - 1) / c) * c;
+    const painel = t.closest(".hm-panel");
+    if (painel && t.getBoundingClientRect().top + (alvo - y) < painel.getBoundingClientRect().top) alvo += c;
+    return { y, alvo, painel };
+  }
+
+  /* Rastro: a legenda da seção começa na linha menor (um quinto do
+     quadrado) logo abaixo da linha de base do título. As inequações são
+     fundo e não ocupam espaço; as abas sobem junto */
+  function liftGuia(){
+    const guia = home.querySelector(".hm-rx__guia");
+    const t = guia?.closest(".hm-panel")?.querySelector(".hm-title");
+    if (!guia || !t) return;
+    guia.style.paddingTop = "";
+    if (stacked.matches) return;
+    const c = cellPx();
+    t.style.transform = "";
+    const { alvo } = alvoDoTitulo(t, c);
+    const topo = guia.getBoundingClientRect().top - home.getBoundingClientRect().top - retY;
+    guia.style.paddingTop = Math.max(0, alvo + c / 5 - topo).toFixed(2) + "px";
   }
 
   /* títulos sobem até a linha da retícula logo acima da sua linha de base,
@@ -683,21 +721,7 @@
       const pergunta = t.closest(".hm-panel")?.querySelector(".hm-demand--proj");
       if (pergunta) pergunta.style.marginTop = "";
       if (stacked.matches) return;
-      let base = t.querySelector(".hm-base");
-      if (!base){
-        base = document.createElement("span");
-        base.className = "hm-base";
-        base.setAttribute("aria-hidden", "true");
-        base.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-        (t.querySelector(".hm-fit") || t).append(base);
-      }
-      const y = yIn(base);
-      let alvo = Math.floor((y - 1) / c) * c;
-      /* nunca acima do topo do próprio painel: se a linha de cima o tiraria
-         do painel (a linha de base quase pousada na linha seguinte), desce
-         até a seguinte */
-      const painel = t.closest(".hm-panel");
-      if (painel && t.getBoundingClientRect().top + (alvo - y) < painel.getBoundingClientRect().top) alvo += c;
+      const { y, alvo, painel } = alvoDoTitulo(t, c);
       if (Math.abs(y - alvo) > .5){
         t.style.transform = `translateY(${alvo - y}px)`;
         if (pergunta) pergunta.style.marginTop = `${alvo - y - 12}px`;
@@ -707,13 +731,13 @@
     });
   }
 
-  /* Distinções de leitura do Rastro (Schibsted Grotesk 900, maiúsculas). L é a linha da retícula onde pousa o
-     título. As quatro primeiras ficam na faixa do título, a primeira no
-     mesmo lugar de sempre (0,86 quadrado acima de L); as duas últimas descem
-     para a faixa de baixo, a penúltima a partir de L e a última terminando
-     a 40% dessa faixa. Daí sai a altura das maiúsculas (h) com um vão
-     ínfimo (g) entre as linhas; cada linha começa um passo mais longe do
-     título, sem passar da borda da tela. */
+  /* Distinções de leitura do Rastro (Schibsted Grotesk 700, maiúsculas). L é a linha da retícula onde pousa o
+     título. Todas ficam na faixa do título: a primeira no mesmo lugar de
+     sempre (0,86 quadrado acima de L) e a última com a linha de base em L,
+     a mesma do título; o vão entre elas se reparte por igual. A altura das
+     maiúsculas (h) é a de sempre; cada linha começa um passo mais longe do
+     título, sem passar da borda da tela. A legenda da seção começa abaixo
+     de L, livre delas. */
   function placeNeq(neq, titulo, alvo, c){
     const itens = [...neq.children];
     if (!itens.length) return;
@@ -741,12 +765,12 @@
       neq.style.setProperty("--neq-fs", fs + "px");
       passo = minimo;
     }
+    /* as equivalências do Narro, inscrições como estas, levam o mesmo corpo */
+    home.style.setProperty("--ins-fs", fs + "px");
     const hReal = itens[0].getBoundingClientRect().height;
+    const vao = itens.length > 1 ? Math.max(g, (L - T1 - itens.length * hReal) / (itens.length - 1)) : 0;
     itens.forEach((li, i) => {
-      const topo = i < 4 ? T1 + i * (hReal + g)
-        : i === 4 ? L
-        : L + c * .4 - hReal;
-      li.style.top = topo + "px";
+      li.style.top = (T1 + i * (hReal + vao)) + "px";
       li.style.left = (x0 + i * passo) + "px";
     });
   }
@@ -755,8 +779,8 @@
      linha da retícula: cada interlúdio ganha, no topo, a folga que leva o
      fio à próxima linha menor (um quinto do quadrado), de cima para baixo;
      depois o painel volta a fechar em quadrados inteiros. Movimento: cada
-     fileira entra uma vez (equivalência da direita, gargalo a partir do
-     trilho, fio da borda até o número) e permanece. */
+     fileira entra uma vez (gargalo a partir do trilho, fio da borda até o
+     número) e permanece; as equivalências, inscritas, não se movem. */
   const narro = home.querySelector(".hm-narro");
   function esSnap(){
     if (!narro) return;
@@ -778,7 +802,7 @@
   }
   if (narro && !reduce && "IntersectionObserver" in window){
     const es = narro.querySelector(".hm-es");
-    const alvos = es ? [...es.querySelectorAll(".hm-es__cab, .hm-es__st, [data-es-in]")] : [];
+    const alvos = es ? [...es.querySelectorAll(".hm-es__st, [data-es-in]")] : [];
     if (alvos.length){
       es.classList.add("is-armed");
       let pintou = false;
