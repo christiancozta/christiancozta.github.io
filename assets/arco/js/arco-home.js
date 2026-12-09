@@ -730,13 +730,13 @@
     });
   }
 
-  /* Distinções de leitura do Rastro (Schibsted Grotesk 900, maiúsculas). L é a linha da retícula onde pousa o
-     título. As quatro primeiras ficam na faixa do título, a primeira no
-     mesmo lugar de sempre (0,86 quadrado acima de L); as duas últimas descem
-     para a faixa de baixo, a penúltima a partir de L e a última terminando
-     a 40% dessa faixa. Daí sai a altura das maiúsculas (h) com um vão
-     ínfimo (g) entre as linhas; cada linha começa um passo mais longe do
-     título, sem passar da borda da tela. */
+  /* Distinções de leitura do Rastro (Schibsted Grotesk 700, maiúsculas). L é a linha da retícula onde pousa o
+     título. Todas ficam na faixa do título: a primeira no mesmo lugar de
+     sempre (0,86 quadrado acima de L) e a última com a linha de base em L,
+     a mesma do título; o vão entre elas se reparte por igual. A altura das
+     maiúsculas (h) é a de sempre; cada linha começa um passo mais longe do
+     título, sem passar da borda da tela. A legenda da seção começa abaixo
+     de L, livre delas. */
   function placeNeq(neq, titulo, alvo, c){
     const itens = [...neq.children];
     if (!itens.length) return;
@@ -767,11 +767,9 @@
     /* as equivalências do Narro, inscrições como estas, levam o mesmo corpo */
     home.style.setProperty("--ins-fs", fs + "px");
     const hReal = itens[0].getBoundingClientRect().height;
+    const vao = itens.length > 1 ? Math.max(g, (L - T1 - itens.length * hReal) / (itens.length - 1)) : 0;
     itens.forEach((li, i) => {
-      const topo = i < 4 ? T1 + i * (hReal + g)
-        : i === 4 ? L
-        : L + c * .4 - hReal;
-      li.style.top = topo + "px";
+      li.style.top = (T1 + i * (hReal + vao)) + "px";
       li.style.left = (x0 + i * passo) + "px";
     });
   }

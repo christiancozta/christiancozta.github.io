@@ -2573,8 +2573,9 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-es__st--fim .hm-es__no{ top:18px; }
 
 /* equivalências: inscrições, como as inequações do Rastro. Ficam atrás do
-   texto, fora do fluxo (não empurram nada) e não se movem. GABINETE e
-   ACERVO saem da direita do primeiro texto, desalinhadas e vazando a margem;
+   texto, fora do fluxo (não empurram nada) e não se movem. GABINETE fica
+   acima do primeiro texto e ACERVO sai da direita dele, desalinhadas e
+   vazando a margem;
    DECISÕES, da direita do texto do ATRIO, no meio dele; GOVERNANÇA, a única
    que não traduz, no vão do interlúdio do meio, com o sinal no eixo */
 .hm-ins{ position:absolute; z-index:0; margin:0; pointer-events:none; }
@@ -2585,11 +2586,11 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   color:rgba(44,44,44,.07); text-box:trim-both cap alphabetic;
 }
 .hm-es .hm-ins__l .hm-eq__x{ margin:0 .42em; }
-.hm-ins--ini, .hm-ins--atrio{
-  top:50%; right:calc(var(--cell) * -.55); transform:translateY(-50%);
-  display:flex; flex-direction:column; align-items:flex-end; gap:calc(var(--cell) * .012);
-}
-.hm-es .hm-ins--ini .hm-ins__l + .hm-ins__l{ margin-right:calc(var(--cell) * .38); }
+/* GABINETE pousa logo acima da primeira linha (o texto começa 20px abaixo
+   do topo do bloco, no padding de .hm-es__tx) */
+.hm-ins--cab{ top:20px; right:calc(var(--cell) * -.55); transform:translateY(calc(-100% - var(--cell) * .06)); }
+.hm-ins--ini, .hm-ins--atrio{ top:50%; transform:translateY(-50%); }
+.hm-ins--ini{ right:calc(var(--cell) * -.17); }
 .hm-ins--atrio{ right:calc(var(--cell) * -.3); }
 .hm-ins--gov{ grid-column:1 / 6; grid-row:3; position:relative; align-self:stretch; }
 .hm-es .hm-ins--gov .hm-ins__l{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); }
