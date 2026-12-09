@@ -120,6 +120,10 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       try { await preparaLentes(caso, previaLentes(caso)); } catch { /* O erro da rodada é mostrado pelo quadro. */ }
     }
     raiz.hidden = false;
+    if ("ResizeObserver" in window) {
+      sessao.medidas = new ResizeObserver(() => { if (atual === sessao) ajusta(sessao); });
+      sessao.medidas.observe(quadro);
+    }
     raiz.setAttribute("aria-label", TXT[tipo]);
     solta(sessao);
     enquadra(sessao);
@@ -136,6 +140,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     sessao.estado = "fechando";
     clearTimeout(sessao.lento);
     clearTimeout(sessao.limite);
+    sessao.medidas?.disconnect();
     sessao.link.send("stop");
     sessao.link.dispose();
     const { raiz, gatilho, tipo } = sessao;
