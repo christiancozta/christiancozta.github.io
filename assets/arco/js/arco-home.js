@@ -94,8 +94,7 @@
     panel.style.gridTemplateRows = units.map(u => u * r + "px").join(" ");
   }
   const snapAll = () => panels.forEach(snap);
-  /* um quadro que muda de altura sozinho (a partitura do ECHO) pede ao seu
-     painel que volte a fechar em quadrados inteiros */
+  /* O encaixe da superfície do CERNE recompõe as fileiras do painel. */
   document.addEventListener("arco:medida", e => {
     const p = e.target.closest?.(".hm-panel");
     if (p) snap(p);
@@ -641,7 +640,6 @@
     if (!force && w === lastWidth && r === lastRow && Math.abs(heroH() - lastHero) < .5) return;
     lastWidth = w; lastRow = r;
     fit();
-    scoreFit();
     snapAll();
     esSnap();
     ancora();
@@ -799,146 +797,6 @@
     }
   }
 
-  /* ---------- ECHO e CERNE: o quadro da vitrine ----------
-     Folha de rosto, números e Explorar são da própria página, na vitrine
-     (play.html?vitrine, cerne.html?vitrine). Aqui só se mede o quadro, pelo
-     que a página expõe em window.vitrine: folha(), a altura da folha de
-     rosto; conteudo(), a altura do que está aberto (0: ocupa a tela).
-     Fechado, o quadro tem a altura exata da folha, para ficar perto da
-     coluna de texto. Aberto (aviso ECHO_VITRINE ou CERNE_VITRINE, com estado
-     diferente de "folha"), a altura útil da tela em fileiras inteiras: se o
-     conteúdo não cabe, o quadro vira uma janela maior reduzida em escala,
-     sem rolagem dentro dele; e, ao abrir, sobe ao alto da tela. No celular,
-     o Explorar pede página inteira (data-explorar="pagina"), para não haver
-     rolagem dentro da rolagem. Sem JS, valem as alturas do CSS.
-     Ampliar: um botão ao lado do quadro (sobre ele, no celular), sempre à
-     vista, põe a própria página em tela cheia sobre fundo escuro, sem
-     recarregá-la (o quadro fica no lugar; só o iframe se fixa). Lá, nada se
-     reduz em escala e o Explorar abre ali mesmo, também no celular. Esc
-     (pedido "reduzir" da página, ou da home), o botão ou o fundo voltam. A
-     página também pode pedir "ampliar" (o Montador do ECHO abre em tela cheia). */
-  const railH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rail-h")) || 0;
-  const altura = () => {
-    const r = rowPx(), util = innerHeight - railH();
-    return Math.max(r * 4, Math.floor(util / r) * r);
-  };
-  const quadros = [...home.querySelectorAll(".hm-score")].map(score => {
-    const quadro = score.querySelector(".hm-score__frame");
-    if (!quadro) return null;
-    const panel = score.closest(".hm-panel");
-    const inTab = score.getAttribute("role") === "tabpanel";
-    const vit = () => { try{ return quadro.contentWindow.vitrine || null; }catch(_){ return null; } };
-    const mede = k => { try{ return Math.ceil(vit()?.[k]?.() || 0); }catch(_){ return 0; } };
-    let aberto = false, amplo = false, inertes = [];
-    const desescala = () => { quadro.style.width = quadro.style.height = quadro.style.transform = quadro.style.transformOrigin = ""; };
-    const escala = () => {
-      const util = altura(), largura = score.clientWidth;
-      desescala();
-      /* a página pode crescer o que mostra até caber na altura útil (ECHO) */
-      try{ vit()?.ajusta?.(util); }catch(_){}
-      let n = mede("conteudo");
-      if (!n) return util;
-      let s = Math.min(1, util / n);
-      for (let i = 0; i < 2 && s < 1; i++){
-        /* na janela mais larga o texto quebra menos: mede de novo */
-        quadro.style.width = (largura / s) + "px";
-        n = mede("conteudo") || n;
-        s = Math.min(1, util / n);
-      }
-      quadro.style.width = (largura / s) + "px";
-      quadro.style.height = n + "px";
-      quadro.style.transformOrigin = "0 0";
-      quadro.style.transform = s < 1 ? `scale(${s})` : "";
-      return Math.ceil(n * s);
-    };
-    const fit = () => {
-      if (score.hidden) return;
-      if (amplo){ desescala(); delete quadro.dataset.explorar; return; }
-      /* a folha é medida na largura do campo, nunca na janela escalada */
-      if (stacked.matches || !aberto) desescala();
-      const h = mede("folha");
-      if (stacked.matches){
-        score.style.removeProperty("--score-h");
-        if (!inTab) quadro.dataset.explorar = "pagina";
-        const height = inTab && aberto ? mede("conteudo") || altura() : h;
-        if (height) score.style.setProperty("--vit-h", height + "px");
-      } else {
-        delete quadro.dataset.explorar;
-        score.style.setProperty("--score-h", (aberto ? escala() : (h || altura())) + "px");
-      }
-      snap(panel);
-    };
-    const botao = document.createElement("button");
-    botao.type = "button";
-    botao.className = "hm-amplia";
-    botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hm-amplia__mais" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="hm-amplia__menos" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
-    const rotulo = () => {
-      const t = amplo ? "Reduzir" : "Ampliar";
-      botao.setAttribute("aria-label", t); botao.title = t;
-      botao.setAttribute("aria-pressed", String(amplo));
-    };
-    rotulo();
-    score.prepend(botao);
-    /* em tela cheia, o resto da página fica inerte: o foco não sai do quadro */
-    const isola = v => {
-      inertes.forEach(el => { el.inert = false; });
-      inertes = [];
-      if (!v) return;
-      for (let el = score; el && el !== document.body; el = el.parentElement)
-        for (const irmao of el.parentElement.children)
-          if (irmao !== el && !irmao.inert && irmao.tagName !== "SCRIPT"){ irmao.inert = true; inertes.push(irmao); }
-    };
-    const amplia = v => {
-      if (v === amplo) return;
-      amplo = v; rotulo();
-      score.classList.toggle("is-amplo", v);
-      document.documentElement.classList.toggle("hm-amplo", v);
-      isola(v);
-      /* no celular, ao reduzir, a página volta à folha de rosto: o quadro tem a altura dela */
-      try{ quadro.contentWindow.postMessage({ type:"ARCO_AMPLIA", amplo:v, fecha:!v && stacked.matches }, location.origin); }catch(_){}
-      fit();
-      (v ? quadro : botao).focus({preventScroll:true});
-    };
-    botao.addEventListener("click", () => amplia(!amplo));
-    score.addEventListener("click", e => { if (amplo && e.target === score) amplia(false); });
-    quadro.addEventListener("load", () => { aberto = false; fit(); });
-    if (inTab) panel.addEventListener("arco:tabchange", () => {
-      if (score.hidden) snap(panel);
-      else fit();
-    });
-    return { score, quadro, fit, amplia, amplo: () => amplo,
-      abre: v => { const antes = aberto; aberto = v; fit(); return v && !antes && !amplo; } };
-  }).filter(Boolean);
-  let scoreFit = () => quadros.forEach(q => q.fit());
-  if (quadros.length){
-    addEventListener("message", e => {
-      if (e.origin !== location.origin || !e.data || !/^[A-Z]+_VITRINE$/.test(e.data.type || "")) return;
-      const q = quadros.find(x => x.quadro.contentWindow === e.source);
-      if (!q || q.score.hidden) return;
-      if (e.data.pedido === "reduzir"){ q.amplia(false); return; }
-      if (e.data.pedido === "ampliar"){ q.amplia(true); return; }
-      const topo = q.score.getBoundingClientRect().top;
-      if (q.abre(e.data.estado !== "folha") && !stacked.matches){
-        const y = q.score.getBoundingClientRect().top + scrollY - railH();
-        scrollTo({top:y, behavior: reduce ? "auto" : "smooth"});
-      } else if (!q.amplo()){
-        /* o quadro fica onde estava: a ancoragem de rolagem do navegador, ao
-           refazer as fileiras do painel, empurraria a página */
-        const d = q.score.getBoundingClientRect().top - topo;
-        if (Math.abs(d) >= 1) scrollBy({top:d, behavior:"instant"});
-      }
-    });
-    addEventListener("keydown", e => {
-      if (e.key !== "Escape") return;
-      const q = quadros.find(x => x.amplo());
-      if (q){ e.preventDefault(); q.amplia(false); }
-    });
-    /* a altura da janela decide o quadro: muda sem mudar a largura */
-    let hRaf = 0;
-    addEventListener("resize", () => { if (!hRaf) hRaf = requestAnimationFrame(() => { hRaf = 0; scoreFit(); }); }, {passive:true});
-    scoreFit();
-  }
-
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => layout()); };
   addEventListener("resize", schedule, {passive:true});
   if ("ResizeObserver" in window && heroRoot) new ResizeObserver(schedule).observe(heroRoot);
@@ -992,17 +850,6 @@
     if (panelLink){
       event.preventDefault();
       go(panelLink.getAttribute("href").slice(1));
-      return;
-    }
-    const viewLink = el.closest("a[data-hm-view]");
-    if (viewLink){
-      event.preventDefault();
-      const view = viewLink.dataset.hmView;
-      const railLink = document.querySelector(`.rail__link[data-view="${view}"]`);
-      /* pelo cordão, quando ele tem a entrada; senão a própria casca já abriu a
-         view pelo data-view do link, quando a vista não está no cordão) */
-      if (railLink) railLink.click();
-      else if (!viewLink.dataset.view) location.hash = view;
       return;
     }
   });

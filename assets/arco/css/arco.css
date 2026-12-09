@@ -368,11 +368,6 @@ body{
 .stage:focus{ outline:none; }
 .view{ display:none; }
 .view[data-active="true"]{ display:block; }
-/* troca de vista pelo menu: a nova entra por transparência, sem deslocamento.
-   Só depois da primeira troca — a chegada à página não espera animação. */
-.view-swap .view[data-active="true"]{ animation:view-in 280ms var(--ease) backwards; }
-@keyframes view-in{ from{ opacity:0; } }
-
 /* ===========================================================================
    HOME — papel branco. A mãe fala com a voz dela.
    =========================================================================== */
@@ -1066,49 +1061,6 @@ body{
 }
 
 /* ===========================================================================
-   FILHOS — iframe no palco, um por vez.   [SISTEMA INTOCADO]
-   =========================================================================== */
-.child{ display:flex; flex-direction:column; height:100dvh; }
-/* filete de comando: só o suficiente para caber a saída. Tinta, não papel —
-   o filho abre direto embaixo, sem faixa branca separando. */
-.child__bar{
-  position:relative;
-  display:flex; align-items:center; justify-content:flex-end;
-  padding:.36rem max(clamp(.9rem,3vw,1.8rem), env(safe-area-inset-right, 0px))
-          .36rem max(clamp(.9rem,3vw,1.8rem), env(safe-area-inset-left, 0px));
-  background:var(--ink);
-  flex:none;
-}
-.child__full{
-  font-family:var(--f-body); font-size:.684rem; font-weight:500;
-  text-decoration:none; color:var(--pp-72);
-  display:inline-flex; align-items:center; gap:.405rem; white-space:nowrap;
-  transition:color var(--fast) var(--ease);
-}
-.child__full:hover{ color:var(--paper); }
-/* a seta aponta para fora: a página inteira abre em outra aba */
-.child__full .arrow{ display:inline-block; font-family:var(--f-micro); transform:rotate(-45deg); transition:transform 260ms var(--ease); }
-.child__full:hover .arrow{ transform:translate(2px,-2px) rotate(-45deg); }
-
-/* fio de carga: some quando o filho termina de entrar */
-.child__load{
-  position:absolute; left:0; right:0; bottom:0; height:1px;
-  background:var(--paper); transform-origin:0 50%; transform:scaleX(0);
-  opacity:0; transition:opacity var(--fast) linear;
-}
-.child[data-loading="true"] .child__load{ opacity:1; animation:load 1.4s var(--ease) infinite; }
-@keyframes load{
-  0%{ transform:scaleX(0); }
-  60%{ transform:scaleX(.85); }
-  100%{ transform:scaleX(1); opacity:0; }
-}
-.child__frame{ flex:1; border:0; width:100%; background:var(--bg); transition:opacity 420ms var(--ease); }
-/* a página interna só aparece pronta: sem quadro pela metade */
-.child[data-loading="true"] .child__frame{ opacity:0; animation:frame-safe 0s 6s forwards; }
-/* salvaguarda: se o load nunca chegar, a página aparece mesmo assim */
-@keyframes frame-safe{ to{ opacity:1; } }
-
-/* ===========================================================================
    CONCEPT READER — o registro poético. Só a mãe ousa aqui.
    =========================================================================== */
 .reader{
@@ -1136,7 +1088,7 @@ body{
 .reader__close:hover{ color:var(--ink); }
 
 /* Tátil */
-.rail__link:active, .passage:active, .child__full:active, .reader__close:active{ transform:translateY(1px); }
+.rail__link:active, .passage:active, .reader__close:active{ transform:translateY(1px); }
 
 /* ===========================================================================
    RESPONSIVO
@@ -1185,7 +1137,6 @@ body{
   .rail__link[aria-current="true"]::after{ clip-path:inset(0); }
   .rail__foot{ display:none; }
   /* o filho ocupa o que sobra da tela: uma superfície de rolagem, não duas */
-  .child{ height:calc(100dvh - var(--rail-h)); }
   .home{ --home-top:2.475rem; }
 }
 @media (max-width:820px){
@@ -2371,8 +2322,7 @@ body{
 }
 /* foco sobre a faixa preta: o contorno precisa ser papel — inclusive na seta,
    que pousa na faixa mas mora na view */
-.rail :focus-visible,
-.view .child__full:focus-visible{ outline-color:var(--paper); }
+.rail :focus-visible{ outline-color:var(--paper); }
 
 .rail__end{ display:none; }
 
@@ -2425,17 +2375,7 @@ body{
   /* a oferta do hero cede ao cordão */
   .narr-zone .arco-lang{ display:none; }
 
-  /* página inteira: o filete do filho some; a saída vira uma seta na faixa,
-     antes do idioma. O texto continua sendo o nome acessível do link. */
-  .child__bar{ height:0; padding:0; background:none; }
-  .view[data-active="true"] .child__full{
-    position:fixed; z-index:calc(var(--z-rail) + 1);
-    top:0; height:var(--rail-h);
-    right:calc(var(--pad) + 3.96rem + .9rem);
-    padding:0 .225rem; font-size:0 !important; color:var(--pp-72);
-  }
-  .view[data-active="true"] .child__full .arrow{ font-size:1.08rem; line-height:1; }
-  .view[data-active="true"] .child__full:hover{ color:var(--paper); }
+
 }
 
 @media (max-width:820px){

@@ -46,74 +46,21 @@
 <link rel="icon" href="../assets/arco/brand/distincao-16x16.png?v=20261205" type="image/png" sizes="16x16">
 <link rel="shortcut icon" href="../assets/arco/brand/favicon-distincao.ico?v=20261205" type="image/x-icon">
 
-<script>
-(() => {
-  const VIEW_FAVICONS = {
-    data: "../assets/data/brand/favicon.svg?v=20261014",
-    echo: "../assets/echo/brand/favicon.svg?v=20261014",
-    atrio: "../assets/arco/brand/favicon-atrio.svg?v=20261112-v25",
-    cerne: "../assets/cerne/brand/favicon.svg?v=20261124-marca"
-  };
-
-  const icons = [...document.querySelectorAll('link[rel~="icon"]')];
-
-  icons.forEach((icon) => {
-    icon.dataset.arcoHref = icon.getAttribute("href") || "";
-    icon.dataset.arcoType = icon.getAttribute("type") || "";
-    icon.dataset.arcoSizes = icon.getAttribute("sizes") || "";
-  });
-
-  const syncFavicon = () => {
-    const activeView =
-      document.querySelector('.view[data-active="true"]')?.dataset.view || "home";
-    const viewFavicon = VIEW_FAVICONS[activeView];
-
-    icons.forEach((icon) => {
-      if (viewFavicon) {
-        icon.setAttribute("href", viewFavicon);
-        icon.setAttribute("type", "image/svg+xml");
-        icon.setAttribute("sizes", "any");
-      } else {
-        icon.setAttribute("href", icon.dataset.arcoHref);
-        if (icon.dataset.arcoType) icon.setAttribute("type", icon.dataset.arcoType);
-        else icon.removeAttribute("type");
-        if (icon.dataset.arcoSizes) icon.setAttribute("sizes", icon.dataset.arcoSizes);
-        else icon.removeAttribute("sizes");
-      }
-    });
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const stage = document.querySelector(".stage");
-    if (stage) {
-      new MutationObserver(syncFavicon).observe(stage, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["data-active"]
-      });
-    }
-    syncFavicon();
-  });
-})();
-</script>
-
-
 <!-- fontes da primeira tela: pedidas já no início, antes dos CSS que as declaram -->
 <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/mozilla-text-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/arco/css/fonts.css?v=20261201-instrumentos">
-<link rel="stylesheet" href="../assets/arco/css/arco.css?v=20261202-legenda">
+<link rel="stylesheet" href="../assets/arco/css/arco.css?v=arco-demo-v1">
 <script src="../assets/arco/js/arco-analytics.js?v=20261113-a" defer></script>
-<script src="../assets/arco/js/arco-shell.en.js?v=20261201-instrumentos" defer></script>
-<script src="../assets/arco/js/arco-rail-final.js?v=20261118-kit" defer></script>
-<link rel="stylesheet" href="../assets/arco/css/arco-home.css?v=20261209-esteira3">
-<script src="../assets/arco/js/arco-home.en.js?v=20261209-esteira3" defer></script>
-<link rel="stylesheet" href="../assets/atrio/demonstracao/repouso.css?v=20261202-botoes">
-<script type="module" src="../assets/atrio/demonstracao/gatilho.js?v=20261202-reticula"></script>
+<script src="../assets/arco/js/arco-shell.en.js?v=arco-demo-v1" defer></script>
+<link rel="stylesheet" href="../assets/arco/css/arco-home.css?v=arco-demo-v1">
+<script src="../assets/arco/js/arco-home.en.js?v=arco-demo-v1" defer></script>
+<link rel="stylesheet" href="../assets/atrio/demonstracao/repouso.css?v=arco-demo-v1">
+<script type="module" src="../assets/arco/js/arco-demonstracoes.js"></script>
 <link rel="stylesheet" href="../assets/cerne/css/cerne-lentes.css?v=20261202-botoes">
 <script src="../assets/arco/js/arco-origem.js?v=20261127-resultado" defer></script>
-<script src="../assets/arco/js/arco-partitura.js?v=20261205-metronomo" defer></script>
+<script type="module" src="../assets/arco/js/arco-partitura.js?v=arco-demo-v1"></script>
 <script src="../assets/arco/js/arco-metronomo.js?v=20261205" defer></script>
 </head>
 <body>
@@ -319,7 +266,7 @@
 
         <!-- 02 — LEGAL OPERATIONS / ECHO: a área no título; a ficha em três blocos lado a lado,
              como nas demais seções; abaixo, o metrônomo, que dá acesso ao playbook oficial
-             (play.html, não a vitrine), em duas abas: a partitura, em folha única, e o
+             (echo.html), em duas abas: a partitura, em folha única, e o
              montador, em duas folhas. As abas só trocam a vista do mesmo quadro
              (assets/arco/js/arco-partitura.js). -->
         <section class="hm-panel hm-proj hm-proj--echo" id="legal-operations" aria-labelledby="t-echo">
@@ -342,7 +289,7 @@
                  A escala traz só os números, em romanos. O clique no metrônomo o pausa e o
                  retoma (assets/arco/js/arco-metronomo.js). O clique num botão abre o modal na
                  vista escolhida: a folha sai do botão e cresce até a tela; só então o PLAY
-                 (play.html?estante) é carregado. -->
+                 (echo.html?estante) é carregado. -->
             <div class="hm-metro" data-hm-metro>
               <button class="hm-acao hm-acao--echo hm-metro__acao hm-metro__acao--e" type="button" aria-haspopup="dialog" aria-controls="echo-modal" data-hm-part-abre data-vista="partitura" data-lado="-1">Open the score</button>
               <button class="hm-metro__inst" type="button" aria-pressed="false" aria-label="Pause the metronome" data-hm-metro-pausa>
@@ -373,7 +320,7 @@
                 </div>
                 <div class="hm-part__caixa">
                   <div class="hm-part__q" id="echo-playbook" role="tabpanel" aria-labelledby="echo-tab-partitura">
-                    <iframe class="hm-part__frame" data-src="play.html?estante" allow="clipboard-write" title="ECHO: methodology playbook"></iframe>
+                    <iframe class="hm-part__frame" data-src="echo.html?estante" allow="clipboard-write" title="ECHO: methodology playbook"></iframe>
                   </div>
                 </div>
               </div>
@@ -409,7 +356,7 @@
                do painel (#demonstracao). Antes do clique só existem o acionador e o espaço
                vazio da superfície; a demonstração (scripts, dados e estilos) é importada
                sob demanda. Desenho em assets/atrio/demonstracao/repouso.css; acionamento
-               em assets/atrio/demonstracao/gatilho.js. -->
+               em assets/arco/js/arco-demonstracoes.js. -->
           <div class="ld-repouso">
             <button class="ld-gatilho" type="button" data-ld-gatilho aria-controls="demonstracao" aria-expanded="false">
               <span class="ld-relogio" aria-hidden="true">
@@ -428,7 +375,7 @@
               <span class="ld-gatilho__topo">
                 <span class="ld-gatilho__rotulo">Start the demonstration</span>
                 <!-- seta de grafite, à direita do rótulo, subindo reta para o lado do
-                     humano; o prumo vem de gatilho.js, conforme a largura do relógio -->
+                     humano; o prumo vem de arco-demonstracoes.js, conforme a largura do relógio -->
                 <span class="ld-gatilho__seta" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><path d="M2 14.5 H38 V3 L62 20 L38 37 V25.5 H2 Z"/></svg></span>
               </span>
             </button>
@@ -439,7 +386,7 @@
              clique no relógio. Desce a partir da base do painel, nas margens da página, e
              desloca o que vem depois. ATRIO → RATIO → TROIA numa só jornada; o CERNE é o 4º estado,
              com linguagem própria, aberto pelo foróptero do painel AI Governance. -->
-        <div class="ld" id="demonstracao" data-ld hidden></div>
+        <div class="ld" id="demonstracao" data-ld data-src="atrio.html" hidden></div>
 
         <!-- Resultado do ATRIO: depois da demonstração, num painel próprio, para que
              a superfície (#demonstracao) desça entre o relógio e o número. -->
@@ -498,13 +445,13 @@
                   <li><button type="button" data-cl-caso="stj-sfh-atraso-obra" aria-controls="demonstracao-cerne"><span>Construction delay under the SFH housing system</span><small>STJ</small></button></li>
                   <li><button type="button" data-cl-caso="honorarios-recorrida-revel" aria-controls="demonstracao-cerne"><span>Attorney’s fees for a party without a lawyer</span><small>TJPR</small></button></li>
                   <li><button type="button" data-cl-caso="ms-gratuidade-nao-apreciada" aria-controls="demonstracao-cerne"><span>Unaddressed fee waiver in a writ of mandamus</span><small>TJPR</small></button></li>
-                  <li><button type="button" data-cl-caso="0012345" aria-controls="demonstracao-cerne"><span>Journey case 0012345</span><small>Round 5.1.0</small></button></li>
+                  <li><button type="button" data-cl-caso="0012345" aria-current="true" aria-controls="demonstracao-cerne"><span>Journey case 0012345</span><small>Round 5.1.0</small></button></li>
                 </ul>
               </details>
               <a class="cl__relatorio" href="relatorio-cerne.html">Report on the 17 rulings</a>
             </div>
             <p class="arx-sr" role="status" data-cl-status></p>
-            <div class="ld ld--cerne" id="demonstracao-cerne" data-ld-cerne hidden></div>
+            <div class="ld ld--cerne" id="demonstracao-cerne" data-ld-cerne data-src="cerne.html" hidden></div>
           </figure>
           <div class="hm-res hm-res--cerne">
             <div class="hm-res__c">
@@ -946,7 +893,7 @@
                   <tr class="is-extra" data-tipo="derivada"><td class="hm-ix__v">12.2 min</td><td class="hm-ix__o">Mean round time per ruling</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Derived</span></td><td class="hm-ix__s"><span class="hm-ix__calc">mean of duracao_min</span></td></tr>
                   <tr class="is-extra" data-tipo="direta"><td class="hm-ix__v">15 of 17</td><td class="hm-ix__o">Rulings completed on the first attempt</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Direct</span></td><td class="hm-ix__s"><a href="../assets/data/lastro/cerne_rodadas_derivada.csv">cerne_rodadas_derivada.csv</a></td></tr>
                   <tr class="is-extra" data-tipo="direta"><td class="hm-ix__v">0 of 4</td><td class="hm-ix__o">Failed rounds delivered as a partial report</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Direct</span></td><td class="hm-ix__s"><a href="../assets/data/lastro/metricas_cerne_publica.md">metricas_cerne_publica.md</a></td></tr>
-                  <tr class="is-extra" data-tipo="direta"><td class="hm-ix__v">11</td><td class="hm-ix__o">Audit lenses, plus one source-integrity unit</td><td class="hm-ix__l">CERNE</td><td class="hm-ix__t"><span>Direct</span></td><td class="hm-ix__s"><a href="cerne.html">CERNE page</a></td></tr>
+                  <tr class="is-extra" data-tipo="direta"><td class="hm-ix__v">11</td><td class="hm-ix__o">Audit lenses, plus one source-integrity unit</td><td class="hm-ix__l">CERNE</td><td class="hm-ix__t"><span>Direct</span></td><td class="hm-ix__s"><a href="cerne-mesa.html">CERNE page</a></td></tr>
                   <tr class="is-extra" data-tipo="direta"><td class="hm-ix__v">9 of 12</td><td class="hm-ix__o">Rulings with a question on a point open to a motion for clarification</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Direct</span></td><td class="hm-ix__s"><a href="../assets/data/lastro/cerne_rodadas_derivada.csv">cerne_rodadas_derivada.csv</a></td></tr>
                   <tr class="is-extra" data-tipo="derivada" data-card="cerne"><td class="hm-ix__v">58.33%</td><td class="hm-ix__o">Match on corrected points</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Derived</span></td><td class="hm-ix__s"><span class="hm-ix__calc">7 ÷ 12 (7 on the corrected point; 2 more on another corroborated point)</span></td></tr>
                   <tr class="is-extra" data-tipo="derivada"><td class="hm-ix__v">11.1 min</td><td class="hm-ix__o">Median round time per ruling</td><td class="hm-ix__l">TJPR/STJ</td><td class="hm-ix__t"><span>Derived</span></td><td class="hm-ix__s"><span class="hm-ix__calc">median of duracao_min</span></td></tr>
@@ -1138,47 +1085,6 @@
         </div>
       </dialog>
 
-      </div>
-    </section>
-
-    <!-- ===================== FILHO: ECHO =====================
-         O playbook (play.html) é o ECHO; o echo.html antigo fica fora do ARCO. -->
-    <section class="view" data-view="echo" aria-label="ECHO">
-      <div class="child child--echo">
-        <div class="child__bar">
-          <span class="child__load" aria-hidden="true"></span>
-        </div>
-        <iframe class="child__frame" title="ECHO: full page" src="about:blank" data-src="play.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </div>
-    </section>
-
-    <!-- ===================== FILHO: PLAY ===================== -->
-    <section class="view" id="play" data-view="play" aria-label="ECHO: methodology playbook">
-      <div class="child child--play">
-        <div class="child__bar">
-          <span class="child__load" aria-hidden="true"></span>
-        </div>
-        <iframe class="child__frame" title="ECHO: methodology playbook" src="about:blank" data-src="play.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </div>
-    </section>
-
-    <!-- ===================== FILHO: ATRIO ===================== -->
-    <section class="view" data-view="atrio" aria-label="ATRIO">
-      <div class="child child--atrio">
-        <div class="child__bar">
-          <span class="child__load" aria-hidden="true"></span>
-        </div>
-        <iframe class="child__frame" title="ATRIO: full page" src="about:blank" data-src="atrio.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      </div>
-    </section>
-
-    <!-- ===================== FILHO: CERNE ===================== -->
-    <section class="view" id="cerne" data-view="cerne" aria-label="CERNE: ATRIO module">
-      <div class="child child--cerne">
-        <div class="child__bar">
-          <span class="child__load" aria-hidden="true"></span>
-        </div>
-        <iframe class="child__frame" title="CERNE: ATRIO module" src="about:blank" data-src="cerne.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
       </div>
     </section>
 

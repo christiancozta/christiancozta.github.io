@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CERNE na demonstração: o 4º estado da superfície (módulo ES, importado por
-   demonstracao.js, só depois do clique).
+   CERNE 0012345: rodada impressa, usada pelo replay de cerne.html.
 
    Linguagem própria, fora do percurso ATRIO → RATIO → TROIA: a superfície
    perde o grafite e deixa ver a retícula da home; a rodada sai impressa em

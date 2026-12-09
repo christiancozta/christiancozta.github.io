@@ -9,7 +9,7 @@ Fonte canônica (editar aqui):
   assets/play/fonte/build/pagina.html    estrutura da página
 
 Build (gerado, não editar à mão):
-  play.html                                 página publicada na raiz do site
+  echo.html                                 página publicada na raiz do site
   assets/play/play.css                     folhas de estilo concatenadas
   assets/play/play.js                      interface
   assets/play/play-dados.js                textos e bases leves em JSON (window.PLAY), com as contagens
@@ -148,8 +148,8 @@ def main():
     css = '\n'.join((BUILD / 'css' / n).read_text(encoding='utf-8') for n in ['familia.css', 'componentes.css', 'interface.css'])
     (PB / 'play.css').write_text('/* Gerado por fonte/build/build.py. Não editar. */\n' + css, encoding='utf-8')
     (PB / 'play.js').write_text('/* Gerado por fonte/build/build.py. Não editar. */\n' + (BUILD / 'interface.js').read_text(encoding='utf-8'), encoding='utf-8')
-    (RAIZ / 'play.html').write_text((BUILD / 'pagina.html').read_text(encoding='utf-8'), encoding='utf-8')
-    print(f"play.html | {n['fun']} fundamentos | {n['eme']} registros do Ementário | {len(data['cal'])} dias | {len(data['tpl'])} modelos")
+    (RAIZ / 'echo.html').write_text((BUILD / 'pagina.html').read_text(encoding='utf-8'), encoding='utf-8')
+    print(f"echo.html | {n['fun']} fundamentos | {n['eme']} registros do Ementário | {len(data['cal'])} dias | {len(data['tpl'])} modelos")
 
 
 if __name__ == '__main__':

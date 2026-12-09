@@ -276,86 +276,8 @@
 
 .hm-sig:focus-visible{ outline:2px solid var(--ink); outline-offset:-2px; }
 
-/* ECHO e CERNE: o quadro da vitrine ---------------------------------------
-   Folha de rosto, números e Explorar são da própria página, na vitrine
-   (play.html?vitrine, cerne.html?vitrine); aqui, só o quadro. A altura vem
-   de arco-home.js (--score-h): a da folha, fechado; a útil da tela em
-   fileiras inteiras, aberto. Sem JS, a da tela menos a barra. No celular,
-   a da folha (--vit-h). */
-.hm-score{
-  grid-column:1 / -1; position:relative;
-  height:var(--score-h, calc(100dvh - var(--rail-h, 54px)));
-}
-.hm-score__frame{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:transparent; color-scheme:normal; }
-/* Ampliar (arco-home.js): o botão vem antes do quadro, sem ocupar altura, e
-   acompanha a rolagem pelo quadro inteiro. No desktop fica fora, à direita
-   do campo (na meia coluna livre antes da narrativa); no celular, sobre o
-   canto do quadro. Em tela cheia, só o iframe se fixa, sobre fundo escuro;
-   o quadro guarda o lugar na página. */
-.hm-amplia{
-  position:sticky; top:calc(var(--rail-h, 0px) + 8px); z-index:3;
-  display:grid; place-items:center; width:40px; height:40px;
-  margin:0 0 -40px calc(100% + 10px); padding:0;
-  border:0; border-radius:0; background:var(--ink); color:var(--paper);
-  cursor:pointer; transition:background-color var(--fast) var(--ease);
-}
-.hm-amplia svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:square; }
-.hm-amplia__menos{ display:none; }
-.hm-amplia:hover{ background:#000; }
-.hm-amplia:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
-html.hm-amplo{ overflow:hidden; }
-.hm-score.is-amplo::before{
-  content:""; position:fixed; inset:0; z-index:1000;
-  background:rgba(18,18,18,.88); cursor:zoom-out;
-}
-.hm-score.is-amplo .hm-score__frame{
-  position:fixed; z-index:1001;
-  top:24px; bottom:auto; left:50%; right:auto;
-  width:min(1240px, calc(100vw - 144px)); height:calc(100dvh - 48px);
-  transform:translateX(-50%);
-}
-.hm-score.is-amplo .hm-amplia{
-  position:fixed; z-index:1002; top:24px; right:16px; margin:0;
-  background:var(--paper); color:var(--ink);
-}
-.hm-score.is-amplo .hm-amplia:hover{ background:#fff; }
-.hm-score.is-amplo .hm-amplia:focus-visible{ outline-color:var(--paper); }
-.hm-score.is-amplo .hm-amplia__mais{ display:none; }
-.hm-score.is-amplo .hm-amplia__menos{ display:inline; }
-@media (max-width:900px){
-  .hm-amplia{ margin-left:calc(100% - 48px); }
-  .hm-score.is-amplo .hm-score__frame{ top:64px; left:0; width:100%; height:calc(100dvh - 64px); transform:none; }
-  .hm-score.is-amplo .hm-amplia{ top:12px; right:12px; }
-}
-
-/* ECHO e CERNE em duas colunas (desktop): o quadro ocupa o campo da imagem
-   (2 a 4), na altura de --score-h (arco-home.js). A narrativa fica numa
-   coluna de dois módulos centrada na coluna 6: suas margens são os meios das
-   colunas vizinhas (5 e 7). Sob o texto, o papel (#FCFCFC) cobre a retícula
-   visível só pela extensão do texto. No celular, a ordem do documento:
-   narrativa, depois o quadro. */
 .hm-trilho, .hm-lado{ min-width:0; }
 @media (min-width:901px){
-  /* quatro fileiras: rótulo, título, campo e respiro. Quadro e narrativa
-     dividem uma fileira só, que mede o mais alto dos dois: repartidos em
-     várias, cada fileira arredondaria para cima e sobraria papel no pé */
-  .hm-proj--vit{ grid-template-rows:repeat(4, minmax(var(--row), auto)); }
-  /* o trilho é a fileira do quadro: a narrativa presa ao alto desliza só
-     por ela, sem invadir o fecho nem o respiro */
-  .hm-proj--vit .hm-trilho{ grid-column:5 / 8; grid-row:3; align-self:stretch; }
-  .hm-proj--vit .hm-lado{
-    margin:0 calc(var(--cell) / 2);
-    position:sticky; top:var(--rail-h, 0px);
-  }
-  .hm-proj--vit .hm-narr{
-    columns:1; padding:var(--g) 0;
-    background:var(--paper);
-  }
-  .hm-proj--vit .hm-score{
-    grid-column:2 / 5; grid-row:3; align-self:start;
-    margin:0 0 0 1px;
-  }
-  .hm-proj--vit::after{ content:""; grid-column:1 / -1; grid-row:4; height:var(--row); }
   /* ECHO: o fecho ganha uma fileira, sobre as duas colunas, antes do respiro */
   .hm-proj--echo{ grid-template-rows:repeat(5, minmax(var(--row), auto)); }
   .hm-proj--echo .hm-coda{ grid-column:2 / 8; grid-row:4; }
@@ -887,7 +809,6 @@ html.hm-amplo{ overflow:hidden; }
 }
 
 @media (max-width:900px){
-  .hm-score{ grid-row:auto; height:var(--vit-h, 640px); }
 }
 @media (prefers-reduced-motion:reduce){
   .hm *{ transition:none!important; }
