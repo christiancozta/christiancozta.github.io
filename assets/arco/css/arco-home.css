@@ -2605,19 +2605,24 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    NARRO: a esteira do gabinete (09/12/2026)
    --------------------------------------------------------------------------
    Duas colunas sobre a matriz de 8. Na coluna 2, a esteira: um trilho
-   vertical com as cinco estações; o gargalo de cada movimento é um bloco na
-   cor do sistema que o atendeu, e as equivalências (=) ficam em verbete
-   junto da estação que traduzem. Nas colunas 3 a 5, a prosa e o ato.
+   vertical, sem rótulos de estação, com nó na entrada e seta na saída. O
+   gargalo de cada movimento é um bloco em duas partes: em cima, a cor do
+   sistema que o atendeu; embaixo, entre bordas grossas da mesma cor e fundo
+   liso, o símbolo (nas cores dele) e o nome. As equivalências (=) abrem a
+   estação que traduzem, em linha única e na voz das inequações do Rastro
+   (.hm-neq: Schibsted Grotesk em caixa alta), com outro peso e outro corpo:
+   são o contraponto delas. Nas colunas 3 a 5, a prosa e o ato.
    Os indicadores entram como interlúdios (1, 3, 1): um fio vaza da borda
-   esquerda da página, cruza o trilho e leva ao número, nas colunas 6 e 7.
-   O fio pousa numa linha da retícula (--es-snap, arco-home.js).
+   esquerda da página, cruza o trilho e leva ao número, nas colunas 6 e 7;
+   turma e período ficam no Rastro. O fio pousa numa linha da retícula
+   (--es-snap, arco-home.js).
    Movimento (JS, sem movimento reduzido): as equivalências entram da
-   direita, o bloco do gargalo se preenche a partir do trilho e o fio se
+   direita, a cor do gargalo se estende a partir do trilho e o fio se
    desenha da borda até o número; tudo permanece depois da entrada.
    ========================================================================== */
 .hm-narro{ overflow-x:clip; }
 .hm-es{
-  --es-off:var(--cell); --es-nx:22px;
+  --es-off:var(--cell); --es-nx:22px; --es-eq-x:40px;
   grid-column:1 / -1; grid-row:3; align-self:start; min-width:0;
   padding:calc(var(--cell) * .15) 0 0;
 }
@@ -2625,64 +2630,56 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   display:grid; grid-template-columns:repeat(8, minmax(0, 1fr));
   position:relative; min-width:0; margin:0;
 }
-/* o trilho: cada fileira desenha o seu trecho, do nó de Entrada ao de Saída */
+/* o trilho: cada fileira desenha o seu trecho, do nó de entrada à seta */
 .hm-es__st::before, .hm-es__in:not(.hm-es__in--fim)::before{
   content:""; position:absolute; top:0; bottom:0;
   left:calc(var(--es-off) + var(--es-nx)); width:1.5px; background:var(--ink);
 }
-.hm-es__st--ini::before{ top:30px; }
-.hm-es__st--fim::before{ bottom:auto; height:42px; }
+.hm-es__st--ini::before{ top:27px; }
+.hm-es__st--fim{ min-height:58px; }
+.hm-es__st--fim::before{ bottom:auto; height:30px; }
 .hm-es__st--fim::after{
-  content:""; position:absolute; top:40px; left:calc(var(--es-off) + var(--es-nx) - 4.25px);
+  content:""; position:absolute; top:28px; left:calc(var(--es-off) + var(--es-nx) - 4.25px);
   border:5px solid transparent; border-top:7px solid var(--ink); border-bottom:0;
 }
-.hm-es__sp{ grid-column:2; position:relative; min-width:0; padding:22px var(--u) 30px 40px; }
 .hm-es__no{
-  position:absolute; z-index:1; left:calc(var(--es-nx) - 4.25px); top:25px;
+  position:absolute; z-index:1; left:calc(var(--es-off) + var(--es-nx) - 4.25px); top:22px;
   width:10px; height:10px; box-sizing:border-box;
   border:1.5px solid var(--ink); background:var(--paper);
 }
-.hm-es__nm{
-  display:block; font-family:var(--f-micro); font-size:.656rem; font-stretch:112.5%;
-  line-height:1.2; text-transform:uppercase; color:inherit;
-}
-/* equivalência em verbete: o segundo termo desce para a linha de baixo */
+.hm-es__st--fim .hm-es__no{ top:18px; }
+
+/* equivalência: linha única, à direita do trilho, na voz das inequações */
 .hm-es__eq{
-  display:block; margin-top:10px;
-  font-family:var(--f-micro); font-weight:500; font-stretch:75%;
-  font-size:clamp(.6875rem, .9vw, .8125rem); line-height:1.3;
+  display:block; white-space:nowrap;
+  font-family:"Schibsted Grotesk", var(--f-body); font-weight:500;
+  font-size:clamp(.8125rem, 1.02vw, .9375rem); line-height:1.2; letter-spacing:-.01em;
   text-transform:uppercase; color:var(--ink);
 }
-.hm-es__eq .hm-eq__x{ margin-left:.35em; }
-.hm-es__eq .hm-eq__x::after{ content:"\A"; white-space:pre; }
-.hm-es__cab .hm-es__eq{ grid-column:2; margin:0; padding:0 var(--u) 0 40px; }
+.hm-es__eq .hm-eq__x{ margin:0 .42em; }
+.hm-es__st > .hm-es__eq{ grid-column:2 / 6; margin:0; padding:20px var(--g) 0 var(--es-eq-x); }
+.hm-es__cab .hm-es__eq{ grid-column:2 / 6; margin:0; padding:0 var(--g) 10px var(--es-eq-x); }
 
-/* o gargalo: bloco na cor do sistema, assentado sobre o trilho */
-.hm-es__st--echo{ --c:var(--echo); --c-ink:var(--ink); }
-.hm-es__st--atrio{ --c:var(--atrio); --c-ink:#FCFCFC; }
-.hm-es__st--cerne{ --c:var(--cerne); --c-ink:#FCFCFC; }
+/* o gargalo: a cor do sistema sobre o trilho e, abaixo, a marca entre bordas */
+.hm-es__sp{ grid-column:2; position:relative; min-width:0; padding:22px var(--u) 30px 40px; }
+.hm-es__st--echo{ --c:var(--echo); }
+.hm-es__st--atrio{ --c:var(--atrio); }
+.hm-es__st--cerne{ --c:var(--cerne); }
 .hm-es__g{
-  position:relative; z-index:1;
-  display:flex; flex-direction:column; justify-content:space-between; gap:14px;
-  min-height:118px; box-sizing:border-box; margin:-4px 0 0 -32px; padding:12px;
-  background:var(--c); color:var(--c-ink); text-decoration:none;
+  position:relative; z-index:1; display:flex; flex-direction:column;
+  margin:-4px 0 0 -32px; color:var(--ink); text-decoration:none;
 }
-.hm-es__g:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
-.hm-es__ar{
-  display:block; margin-top:5px;
-  font-family:var(--f-micro); font-size:.5625rem; font-stretch:87.5%;
-  line-height:1.25; text-transform:uppercase; opacity:.85;
-}
+.hm-es__cor{ display:block; height:clamp(44px, calc(var(--cell) * .3), 58px); background:var(--c); }
 .hm-es__sy{
-  display:flex; align-items:center; gap:8px;
+  display:flex; align-items:center; gap:8px; min-width:0;
+  padding:12px; border:4px solid var(--c); border-top:0; background:var(--paper);
   font-family:var(--f-display); font-weight:700; font-size:1.375rem; line-height:1; letter-spacing:-.02em;
 }
 .hm-es__sy img{ display:block; width:24px; height:24px; flex:none; }
-.hm-es__st--atrio .hm-es__sy img, .hm-es__st--cerne .hm-es__sy img{ filter:brightness(0) invert(1); }
 .hm-es__sy .hm-wm{ font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:1.2rem; letter-spacing:.03em; }
-.hm-es__sy .hm-wm em{ color:var(--ink); }
 .hm-es__sy .hm-wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:1.05rem; letter-spacing:.02em; }
 .hm-es__g:hover .hm-es__sy > span:last-child{ text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1.5px; }
+.hm-es__g:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
 /* a prosa e o ato */
 .hm-es__tx{ grid-column:3 / 6; min-width:0; padding:20px var(--g) 30px; }
@@ -2701,8 +2698,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* interlúdios: o fio vem da borda, cruza o trilho e leva ao número */
 .hm-es__in{ padding:calc(26px + var(--es-snap, 0px)) 0 42px; }
-.hm-es__dd{ grid-column:1; grid-row:1; margin:0; padding:0 var(--u) 12px var(--g); }
-.hm-es__dd .hm-es__eq{ margin:0; }
+.hm-es__dd{ grid-column:2 / 6; grid-row:1; margin:0; padding:0 var(--g) 14px var(--es-eq-x); }
 .hm-es__lin{ grid-column:1 / -1; grid-row:2; display:flex; align-items:baseline; margin:0; }
 .hm-es__fio{ flex:none; width:calc(var(--cell) * 5); height:1.5px; background:var(--ink); transform-origin:left center; }
 .hm-es__v{
@@ -2718,11 +2714,6 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .hm-es__n{ margin:24px 0 0; }
 .hm-es__n .hm-es__v{ display:block; }
 .hm-es__n .hm-es__lg{ margin-top:8px; }
-.hm-es__pr{
-  margin:14px 0 0; font-family:var(--f-micro); font-size:.625rem; font-stretch:112.5%;
-  line-height:1.4; color:var(--soft); white-space:nowrap;
-}
-.hm-es__pr i{ font-style:normal; margin:0 .3em; }
 .hm-es__nota{ grid-column:3 / 6; grid-row:3; min-width:0; padding:10px var(--g) 0; }
 .hm-es__nota p{
   margin:0; max-width:46ch; font-family:var(--f-body);
@@ -2739,7 +2730,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 
 /* movimento: estado armado pelo JS; cada fileira entra uma vez e fica */
 .hm-es.is-armed .hm-es__eq{ opacity:0; transform:translateX(40px); }
-.hm-es.is-armed .hm-es__g{ clip-path:inset(0 100% 0 0); }
+.hm-es.is-armed .hm-es__cor{ clip-path:inset(0 100% 0 0); }
 .hm-es.is-armed .hm-es__fio{ transform:scaleX(0); }
 .hm-es.is-armed .hm-es__in .hm-es__v,
 .hm-es.is-armed .hm-es__ns,
@@ -2748,22 +2739,21 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   opacity:1; transform:none;
   transition:transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .75s cubic-bezier(.16, 1, .3, 1);
 }
-.hm-es.is-armed .is-in .hm-es__g{ clip-path:inset(0); transition:clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+.hm-es.is-armed .is-in .hm-es__cor{ clip-path:inset(0); transition:clip-path .9s cubic-bezier(.65, 0, .35, 1); }
 .hm-es.is-armed .is-in .hm-es__fio{ transform:none; transition:transform 1.1s cubic-bezier(.65, 0, .35, 1); }
 .hm-es.is-armed .is-in .hm-es__v,
 .hm-es.is-armed .is-in .hm-es__ns,
 .hm-es.is-armed .is-in .hm-es__nota{ opacity:1; transition:opacity .6s ease .75s; }
 @media (prefers-reduced-motion: reduce), print{
-  .hm-es .hm-es__eq, .hm-es .hm-es__g, .hm-es .hm-es__fio,
+  .hm-es .hm-es__eq, .hm-es .hm-es__cor, .hm-es .hm-es__fio,
   .hm-es .hm-es__v, .hm-es .hm-es__ns, .hm-es .hm-es__nota{
     opacity:1!important; transform:none!important; clip-path:none!important; transition:none!important;
   }
 }
 
-/* larguras intermediárias: o quadrado encolhe e o bloco do gargalo aperta a marca */
+/* larguras intermediárias: o quadrado encolhe e a marca aperta */
 @media (min-width:901px) and (max-width:1180px){
-  .hm-es__g{ padding:10px; }
-  .hm-es__sy{ gap:6px; font-size:1.15rem; }
+  .hm-es__sy{ gap:6px; padding:10px; font-size:1.15rem; }
   .hm-es__sy img{ width:20px; height:20px; }
   .hm-es__sy .hm-wm{ font-size:.95rem; letter-spacing:.02em; }
   .hm-es__sy .hm-wm--cerne{ font-size:.85rem; }
@@ -2777,26 +2767,25 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* celular: o trilho corre na margem esquerda; o fio vai de borda a borda e
    o número fica à direita, contra o texto alinhado à esquerda */
 @media (max-width:900px){
-  .hm-es{ --es-off:0px; --es-nx:calc(var(--g) + 8px); padding-top:var(--g); }
+  .hm-es{ --es-off:0px; --es-nx:calc(var(--g) + 8px); --es-eq-x:calc(var(--g) + 26px); padding-top:var(--g); }
   .hm-es__cab, .hm-es__st, .hm-es__in{ display:block; }
-  .hm-es__cab .hm-es__eq{ padding:0 var(--g) 4px calc(var(--g) + 26px); }
-  .hm-es__sp{ position:static; padding:20px var(--g) 8px calc(var(--g) + 26px); }
-  .hm-es__no{ top:23px; }
-  .hm-es__st--ini::before{ top:28px; }
-  .hm-es__st--fim::before{ height:40px; }
-  .hm-es__st--fim::after{ top:38px; }
-  .hm-es__g{ margin:0; min-height:96px; }
-  .hm-es__eq{ font-size:.75rem; }
+  .hm-es__cab .hm-es__eq{ padding-bottom:6px; }
+  .hm-es__st > .hm-es__eq{ padding-top:18px; }
+  .hm-es__eq{ font-size:clamp(.75rem, 3.4vw, .875rem); }
+  .hm-es__no{ top:20px; }
+  .hm-es__st--ini::before{ top:25px; }
+  .hm-es__sp{ position:static; padding:18px var(--g) 8px calc(var(--g) + 26px); }
+  .hm-es__g{ margin:0; }
+  .hm-es__cor{ height:40px; }
   .hm-es__tx{ padding:6px var(--g) 26px calc(var(--g) + 26px); }
   .hm-es__tx p{ font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
   .hm .hm-es__tx .hm-es__ato{ font-size:clamp(1.2rem, 5.2vw, 1.4rem); }
   .hm-es__in{ padding:calc(18px + var(--es-snap, 0px)) 0 30px; }
-  .hm-es__dd{ padding:0 var(--g) 10px calc(var(--g) + 26px); }
+  .hm-es__dd{ padding:0 var(--g) 12px var(--es-eq-x); }
   .hm-es__fio{ flex:1 1 auto; width:auto; }
   .hm-es__lin .hm-es__v{ margin:0 var(--g) 0 12px; }
   .hm-es__v{ font-size:clamp(2rem, 9vw, 2.6rem); }
   .hm-es__ns{ padding:8px var(--g) 0; text-align:right; }
   .hm-es__lg{ margin-left:auto; }
-  .hm-es__pr{ white-space:normal; }
   .hm-es__nota{ padding:20px var(--g) 0; }
 }
