@@ -1,5 +1,5 @@
 /* Integração visual do painel de reprodução do ATRIO. */
-import * as replays from "./replays.js?v=20261201-d1";
+import * as replays from "./replays.js?v=20261209-isolamento";
 
 const SIMBOLOS = {
   ATRIO: new URL("../brand/atrio-rei.svg?v=20261201-brand", import.meta.url).href,

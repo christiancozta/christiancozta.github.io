@@ -1,7 +1,7 @@
 /* Apresentação das superfícies entre os painéis e na retícula do ARCO. */
-import { embed } from "../../shared/js/demo-frame.js";
-import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js";
-import { preparaLentes } from "../../cerne/js/cerne-lentes.js";
+import { embed } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
+import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js?v=20261209-isolamento";
+import { preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261209-isolamento";
 
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
@@ -45,24 +45,11 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     return anim;
   }
 
-  function inicia(sessao) {
-    if (sessao.estado !== "aberta" || !sessao.pronta || sessao.falhou || sessao.iniciada) return;
-    sessao.iniciada = true;
-    clearTimeout(sessao.lento);
-    clearTimeout(sessao.limite);
-    sessao.aviso.remove();
-    sessao.link.send("open");
-  }
+  const limpaTempos = (sessao) => [sessao.lento, sessao.limite, sessao.carregou].forEach(clearTimeout);
 
-  function falha(sessao) {
-    if (atual !== sessao || sessao.estado === "fechando" || sessao.falhou) return;
-    sessao.falhou = true;
-    clearTimeout(sessao.lento);
-    clearTimeout(sessao.limite);
-    sessao.link.dispose();
-    sessao.quadro.removeAttribute("src");
-    sessao.aviso.hidden = false;
-    sessao.aviso.textContent = TXT.falha;
+  /* o × de uma superfície que demora ou falha */
+  function saida(sessao) {
+    if (sessao.saida) return;
     const botao = document.createElement("button");
     botao.type = "button";
     botao.textContent = "×";
@@ -70,6 +57,34 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     botao.className = "ld-aviso__fecha";
     botao.addEventListener("click", () => fecha(sessao));
     sessao.aviso.after(botao);
+    sessao.saida = botao;
+  }
+
+  function inicia(sessao) {
+    if (sessao.estado !== "aberta" || !sessao.pronta || sessao.falhou || sessao.iniciada) return;
+    sessao.iniciada = true;
+    limpaTempos(sessao);
+    sessao.aviso.remove();
+    sessao.saida?.remove();
+    sessao.link.send("open");
+  }
+
+  /* rede lenta não é falha: o aviso de carregamento continua e ganha a saída */
+  function demora(sessao) {
+    if (atual !== sessao || sessao.estado === "fechando" || sessao.falhou || sessao.iniciada) return;
+    sessao.aviso.hidden = false;
+    saida(sessao);
+  }
+
+  function falha(sessao) {
+    if (atual !== sessao || sessao.estado === "fechando" || sessao.falhou) return;
+    sessao.falhou = true;
+    limpaTempos(sessao);
+    sessao.link.dispose();
+    sessao.quadro.removeAttribute("src");
+    sessao.aviso.hidden = false;
+    sessao.aviso.textContent = TXT.falha;
+    saida(sessao);
   }
 
   async function abre(tipo, caso = PADRAO) {
@@ -115,7 +130,14 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       if (mensagem === "close") fecha(sessao);
       if (mensagem === "face" && tipo === "jornada") relogio.dataset.vez = valor;
     });
-    sessao.limite = setTimeout(() => falha(sessao), 15000);
+    /* Aos 15 s sem resposta, o aviso oferece a saída. Falha é o documento
+       carregado que não responde em 20 s, ou o erro que ele mesmo declara. */
+    sessao.limite = setTimeout(() => demora(sessao), 15000);
+    quadro.addEventListener("load", () => {
+      if (atual !== sessao || sessao.pronta || sessao.falhou || !quadro.getAttribute("src")) return;
+      clearTimeout(sessao.carregou);
+      sessao.carregou = setTimeout(() => falha(sessao), 20000);
+    });
     if (tipo === "cerne") {
       try { await preparaLentes(caso, previaLentes(caso)); } catch { /* O erro da rodada é mostrado pelo quadro. */ }
     }
@@ -138,8 +160,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
   async function fecha(sessao, troca = false) {
     if (sessao.estado !== "aberta") return;
     sessao.estado = "fechando";
-    clearTimeout(sessao.lento);
-    clearTimeout(sessao.limite);
+    limpaTempos(sessao);
     sessao.medidas?.disconnect();
     sessao.link.send("stop");
     sessao.link.dispose();

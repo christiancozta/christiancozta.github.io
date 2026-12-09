@@ -5,7 +5,7 @@
    vista do PLAY (partitura em folha única, montador em duas folhas, o
    desdobramento dela). Ao fechar, a folha volta ao botão e o PLAY é
    descarregado. */
-import { embed } from "../../shared/js/demo-frame.js";
+import { embed } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
 
 (() => {
   "use strict";

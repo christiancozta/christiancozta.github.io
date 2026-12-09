@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>
-if (location.hash && !/^#(?:atrio|ratio|troia)$/i.test(location.hash)) location.replace("atrio-arquivo.html" + location.hash);
+/* Fragmentos institucionais vão ao arquivo. A visita direta, fora do ARCO e sem ?avulso, volta ao painel de Legal Engineering. */
+(() => {
+  const busca = new URLSearchParams(location.search);
+  if (location.hash && !/^#(?:atrio|ratio|troia)$/i.test(location.hash)) location.replace("atrio-arquivo.html" + location.hash);
+  else if (window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#legal-engineering");
+})();
 </script>
 <title>ATRIO</title>
 <!-- i18n:alternates -->
@@ -16,8 +21,8 @@ if (location.hash && !/^#(?:atrio|ratio|troia)$/i.test(location.hash)) location.
 <!-- /i18n:alternates -->
 <link rel="icon" href="assets/arco/brand/favicon-atrio.svg">
 <link rel="stylesheet" href="assets/arco/css/fonts.css?v=20261201-instrumentos">
-<link rel="stylesheet" href="assets/atrio/demonstracao/pagina.css">
-<script type="module" src="assets/atrio/demonstracao/atrio-demo.js"></script>
+<link rel="stylesheet" href="assets/atrio/demonstracao/pagina.css?v=20261209-isolamento">
+<script type="module" src="assets/atrio/demonstracao/atrio-demo.js?v=20261209-isolamento"></script>
 </head>
 <body data-demo="atrio">
 <div class="demo-controls" hidden>

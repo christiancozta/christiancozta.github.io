@@ -21,13 +21,13 @@ A base é o commit `74b36852f128529217a617c22a977c6ac3068939` da `main`. Os HTML
 
 As páginas em `en/` são geradas das mesmas fontes. O ARCO define a altura do ATRIO e do CERNE pela viewport útil, descontando o cordão. O preenchimento do ATRIO e o recálculo do painel do CERNE mantêm a retícula. O ECHO preserva a folha A4 escalada no quadro fixo e a rolagem já existente no modo para telas estreitas.
 
-O CERNE abre diretamente no caso 0012345. A página avulsa oferece um seletor para os cinco casos. No ARCO, a escolha é feita acima do foróptero e determina a URL inicial do iframe. O foróptero lê as prévias públicas dos registros históricos para sua animação. Os registros de execução e a retomada são responsabilidade do documento CERNE. O Rastro do caso 0012345 conserva as 17 passagens registradas, inclusive a descrição estática das etapas anteriores à auditoria.
+O CERNE abre diretamente no caso 0012345. A página avulsa (`cerne.html?avulso`) oferece um seletor para os cinco casos. No ARCO, a escolha é feita acima do foróptero e determina a URL inicial do iframe. O foróptero lê as prévias públicas dos registros históricos para sua animação. Os registros de execução e a retomada são responsabilidade do documento CERNE. O Rastro do caso 0012345 conserva as 17 passagens registradas, inclusive a descrição estática das etapas anteriores à auditoria.
 
 A TROIA termina na própria superfície. O texto de encaminhamento descreve o registro apresentado. A indicação CERNE no cabeçalho é temática e deixou de ser um controle. Arquivos, dados em memória e minutas da reprodução do ATRIO ficam no ATRIO.
 
 ## Contrato de incorporação
 
-`assets/shared/js/demo-frame.js` implementa o contrato. O ARCO atribui a URL ao abrir a superfície e gera um identificador aleatório por montagem em `arco-frame`. A configuração inicial de caso usa o parâmetro `caso`. Sem anfitrião, os documentos inicializam pelos próprios controles. O protocolo utiliza apenas mensagens com origem exata, janela remetente esperada, identificador da montagem e estrutura validada. Os quatro campos são `channel: "arco-demo/v1"`, `token`, `type` e `value`.
+`assets/shared/js/demo-frame.js` implementa o contrato. O ARCO atribui a URL ao abrir a superfície e gera um identificador aleatório por montagem em `arco-frame`. A configuração inicial de caso usa o parâmetro `caso`. Sem anfitrião e com `?avulso`, os documentos inicializam pelos próprios controles. O protocolo utiliza apenas mensagens com origem exata, janela remetente esperada, identificador da montagem e estrutura validada. Os quatro campos são `channel: "arco-demo/v1"`, `token`, `type` e `value`.
 
 | Sentido | Mensagem | Valor e efeito |
 | --- | --- | --- |
@@ -38,6 +38,8 @@ A TROIA termina na própria superfície. O texto de encaminhamento descreve o re
 | ARCO → demo | `focus` | `null`. Entrega o foco à superfície ativa quando solicitado. |
 | Demo → ARCO | `close` | `null`. Recolhe o iframe e o ARCO devolve o foco ao acionador. |
 | Demo → ARCO | `error` | `null`. Mostra a falha de carregamento da superfície. |
+
+Aos 15 s sem `ready`, o aviso de carregamento continua e ganha o botão de saída: rede lenta não conta como falha. A falha vem do `error` declarado pelo documento ou do documento já carregado que não responde em 20 s.
 | ARCO → ECHO | `format` | `quadro` ou `folha`. Seleciona o enquadramento. |
 | ARCO ↔ ECHO | `view` | `partitura` ou `montador`. Sincroniza as abas editoriais. |
 | ATRIO → ARCO | `face` | `humano` ou `ia`. Atualiza o mostrador do relógio. |
@@ -56,7 +58,7 @@ O reset de incorporação ocorre pelo descarte da instância e uma nova URL ao r
 | Remoções | Vistas antigas e o código de estilos, carregamento, título e rodapé dos filhos. Arquivos `arco-rail-final.js`, `gatilho.js`, `play-vitrine.js` e `demonstracao-classico.js`. O replay próprio do CERNE sucede a parte ainda ativa do motor clássico. O ECHO institucional anterior já redirecionava a visita direta ao ARCO e não era montado nas vistas existentes. |
 | Arquivos de referência | `atrio-arquivo.html` mantém a arquitetura e os registros técnicos anteriores. `cerne-mesa.html` mantém a mesa dos 17 atos e as referências do relatório e do Lastro. Ambos têm variante EN. |
 
-`arco.html#echo` e `#play` resolvem em `#legal-operations`, `#atrio` em `#legal-engineering`, e `#cerne` em `#ai-governance`. Os aliases preservam o idioma. `play.html` sem destino específico vai à seção do ECHO. Seus fragmentos continuam na implementação única em `echo.html`, incluindo `#templates`. Fragmentos institucionais do ATRIO e da mesa do CERNE redirecionam para os arquivos correspondentes. Sem fragmento, as três URLs de projeto abrem as demos autônomas conforme o novo contrato.
+`arco.html#echo` e `#play` resolvem em `#legal-operations`, `#atrio` em `#legal-engineering`, e `#cerne` em `#ai-governance`. Os aliases preservam o idioma. `play.html` sem destino específico vai à seção do ECHO. Seus fragmentos continuam na implementação única em `echo.html`, incluindo `#templates`. Fragmentos institucionais do ATRIO e da mesa do CERNE redirecionam para os arquivos correspondentes. Sem fragmento, a visita direta a `atrio.html`, `cerne.html` ou `echo.html`, fora do ARCO e sem `?avulso`, volta ao painel correspondente (`#legal-engineering`, `#ai-governance`, `#legal-operations`), como antes do isolamento. O mesmo vale para `atrio.html#atrio`, `#ratio` e `#troia`. As demos autônomas ficam em `?avulso`.
 
 ## Reprodução da validação
 

@@ -6,7 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>
-if (location.hash) location.replace("cerne-mesa.html" + location.hash);
+/* Fragmentos vão à mesa dos 17 atos. A visita direta, fora do ARCO e sem ?avulso, volta ao painel de AI Governance. */
+(() => {
+  const busca = new URLSearchParams(location.search);
+  if (location.hash) location.replace("cerne-mesa.html" + location.hash);
+  else if (window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#ai-governance");
+})();
 </script>
 <title>CERNE</title>
 <!-- i18n:alternates -->
@@ -17,10 +22,10 @@ if (location.hash) location.replace("cerne-mesa.html" + location.hash);
 <!-- /i18n:alternates -->
 <link rel="icon" href="../assets/cerne/brand/favicon.svg">
 <link rel="stylesheet" href="../assets/arco/css/fonts.css?v=20261201-instrumentos">
-<link rel="stylesheet" href="../assets/atrio/demonstracao/pagina.css">
-<link rel="stylesheet" href="../assets/atrio/demonstracao/demonstracao.css">
-<link rel="stylesheet" href="../assets/atrio/demonstracao/cerne.css">
-<script type="module" src="../assets/cerne/js/cerne-demo.js"></script>
+<link rel="stylesheet" href="../assets/atrio/demonstracao/pagina.css?v=20261209-isolamento">
+<link rel="stylesheet" href="../assets/atrio/demonstracao/demonstracao.css?v=20261209-isolamento">
+<link rel="stylesheet" href="../assets/atrio/demonstracao/cerne.css?v=20261209-isolamento">
+<script type="module" src="../assets/cerne/js/cerne-demo.js?v=20261209-isolamento"></script>
 </head>
 <body data-demo="cerne">
 <div class="demo-controls" hidden>

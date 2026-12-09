@@ -2,6 +2,13 @@
 <!-- GERADO por i18n/build.mjs a partir de echo.html e i18n/catalogs/echo.en.json | não editar à mão. -->
 <html lang="en">
 <head>
+<script>
+/* A visita direta sem fragmento, fora do ARCO e sem ?avulso, volta ao painel de Legal Operations. */
+(() => {
+  const busca = new URLSearchParams(location.search);
+  if (!location.hash && window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#legal-operations");
+})();
+</script>
 <meta name="robots" content="noindex">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD0Q3Z4KQ9"></script>
@@ -255,6 +262,6 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
   <button type="button" class="eco-virada" data-eco-voltar>← Back to the Score</button>
 </div>
 <script src="../assets/play/play.en.js?v=arco-demo-v1"></script>
-<script type="module" src="../assets/play/echo-demo.js"></script>
+<script type="module" src="../assets/play/echo-demo.js?v=20261209-isolamento"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { acceptHost } from "../../shared/js/demo-frame.js";
-import { PADRAO } from "./cerne-casos.js";
+import { acceptHost } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
+import { PADRAO } from "./cerne-casos.js?v=20261209-isolamento";
 
 const sup = document.querySelector(".ld-sup");
 const controles = document.querySelector(".demo-controls");
@@ -37,8 +37,8 @@ function fecha() {
 }
 
 async function prepara(id) {
-  if (id === PADRAO) return { motor: await import("../../atrio/demonstracao/cerne-replay.js") };
-  const motor = await import("./cerne-historicos.js");
+  if (id === PADRAO) return { motor: await import("../../atrio/demonstracao/cerne-replay.js?v=20261209-isolamento") };
+  const motor = await import("./cerne-historicos.js?v=20261209-isolamento");
   return { motor, dados: await motor.carrega(id) };
 }
 

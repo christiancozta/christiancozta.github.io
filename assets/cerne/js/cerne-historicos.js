@@ -1,4 +1,4 @@
-import { carregaRegistro } from "./cerne-casos.js";
+import { carregaRegistro } from "./cerne-casos.js?v=20261209-isolamento";
 
 /* Monta a impressora e a timeline da mesa 5.0.0 com um único registro do ARCO. */
 const url = (path) => new URL(path, import.meta.url);
