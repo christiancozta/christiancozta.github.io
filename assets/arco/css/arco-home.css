@@ -2541,7 +2541,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    as perguntas (Onde?, Como?, Por quê?, uma por linha, com o rótulo na
    margem) e a prova (um número do sistema, com legenda curta). Texto
    alinhado à esquerda, sem hifenização. Os indicadores da operação saem
-   dos feixes e dos fechamentos das seções e vão para o bloco .hm-op.
+   dos feixes e dos fechamentos das seções e vão para os interlúdios do Narro.
    ========================================================================== */
 .hm-fr--v3 .hm-fr__bd{
   grid-template-columns:minmax(0, .95fr) minmax(0, 1.8fr) minmax(0, .85fr);
@@ -2597,296 +2597,206 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-fr--v3 .hm-fr__mx{ padding-top:1rem; }
 }
 
-/* ---------- a operação: os quatro indicadores do currículo ----------
-   A frase do CV, no corpo das citações (Mozilla Text, sem itálico); os
-   números no desenho dos resultados (Martian Mono 800, sem accent: são da
-   operação, não de um sistema). Abaixo, o fio e o caminho até o Rastro. */
-.hm-op{
-  grid-column:2 / 8; grid-row:4; align-self:start;
-  padding:calc(var(--u) * 6) var(--g) calc(var(--u) * 2);
-}
-.hm .hm-op__f{
-  margin:0; max-width:34ch;
-  font-family:var(--f-body); font-weight:400; font-style:normal;
-  font-size:clamp(1.35rem, 2.6vw, 2.7rem); line-height:1.22; letter-spacing:-.022em;
-  color:var(--ink); text-wrap:pretty;
-}
-.hm .hm-op__n{
-  font-family:"Martian Mono", ui-monospace, monospace; font-weight:800; font-stretch:100%;
-  font-size:1.04em; letter-spacing:-.02em; white-space:nowrap;
-  font-variant-numeric:lining-nums; font-feature-settings:"lnum";
-}
-.hm-op__o{
-  display:flex; flex-wrap:wrap; align-items:center; column-gap:1.1rem; row-gap:.4rem;
-  margin:calc(var(--u) * 3) 0 0;
-}
-.hm-op__o::before{
-  content:""; flex:none; width:clamp(3.5rem, 6vw, 6rem); height:1px; background:var(--ink);
-}
-.hm .hm-op__nota{
-  font-family:"Martian Mono", ui-monospace, monospace; font-weight:400; font-stretch:112.5%;
-  font-size:.6875rem; line-height:1.5; letter-spacing:0; color:var(--ink);
-}
-.hm .hm-op__go{
-  display:inline-flex; align-items:center; min-height:44px;
-  font-family:var(--f-micro); font-size:.6875rem; font-weight:600; font-stretch:87.5%;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
-  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em;
-  text-decoration-color:rgba(44,44,44,.35);
-}
-.hm .hm-op__go:hover{ text-decoration-color:currentColor; text-decoration-thickness:2px; }
-.hm .hm-op__go:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
-/* a nota quebra dentro de si; o fio e o caminho até o Rastro ficam na linha */
-@media (min-width:901px){
-  .hm-op__o{ flex-wrap:nowrap; }
-  .hm .hm-op__nota{ flex:0 1 auto; min-width:0; }
-  .hm .hm-op__go{ flex:none; }
-}
-@media (max-width:900px){
-  .hm-op{ padding:calc(var(--u) * 5) var(--g) calc(var(--u) * 2); }
-  .hm .hm-op__f{ font-size:clamp(1.35rem, 6.4vw, 1.8rem); }
-}
-
 /* fechamentos das seções sem número: a citação ocupa a linha, na largura
    que tinha ao lado do número */
 .hm-res > .hm-res__c:first-child{ grid-column:1 / -1; max-width:44rem; }
 
 /* ==========================================================================
-   NARRO: (08/12/2026)
+   NARRO: a esteira do gabinete (09/12/2026)
    --------------------------------------------------------------------------
-   Reformulação da primeira virada (#frentes): narrativa profissional contínua
-   em primeira pessoa, em três movimentos sem títulos intermediários,
-   intercalada pela apresentação horizontal de ECHO, ATRIO e CERNE.
-   - Plano de fundo narrativo: cinco equivalências (=), referência visual e
-     cinética ao Rastro (.hm-neq), em menor densidade, escala unificada
-     (fitEq em arco-home.js), entrada da direita para a esquerda e
-     permanência definitiva após a entrada (sem animação de saída).
-   - Faixa de sistema: só a área profissional sobre o filete na cor do
-     projeto; logotipo + nome descem para a coluna esquerda, com a distinção
-     logo abaixo em tamanho e peso inferiores; centro com definição sem
-     rótulo; direita com a métrica e seu qualificador.
+   Duas colunas sobre a matriz de 8. Na coluna 2, a esteira: um trilho
+   vertical com as cinco estações; o gargalo de cada movimento é um bloco na
+   cor do sistema que o atendeu, e as equivalências (=) ficam em verbete
+   junto da estação que traduzem. Nas colunas 3 a 5, a prosa e o ato.
+   Os indicadores entram como interlúdios (1, 3, 1): um fio vaza da borda
+   esquerda da página, cruza o trilho e leva ao número, nas colunas 6 e 7.
+   O fio pousa numa linha da retícula (--es-snap, arco-home.js).
+   Movimento (JS, sem movimento reduzido): as equivalências entram da
+   direita, o bloco do gargalo se preenche a partir do trilho e o fio se
+   desenha da borda até o número; tudo permanece depois da entrada.
    ========================================================================== */
 .hm-narro{ overflow-x:clip; }
-.hm-nr{
-  grid-column:1 / -1; grid-row:3; align-self:start;
-  list-style:none; margin:0; padding:calc(var(--cell) * .2) 0 0;
+.hm-es{
+  --es-off:var(--cell); --es-nx:22px;
+  grid-column:1 / -1; grid-row:3; align-self:start; min-width:0;
+  padding:calc(var(--cell) * .15) 0 0;
 }
-.hm-nr__mov{
-  --c:var(--rule); --c-ink:var(--ink);
+.hm-es__cab, .hm-es__st, .hm-es__in{
   display:grid; grid-template-columns:repeat(8, minmax(0, 1fr));
-  min-width:0;
+  position:relative; min-width:0; margin:0;
 }
-.hm-nr__mov--echo{ --c:var(--echo); --c-ink:var(--ink); }
-.hm-nr__mov--atrio{ --c:var(--atrio); --c-ink:#FCFCFC; }
-.hm-nr__mov--cerne{ --c:var(--cerne); --c-ink:#FCFCFC; }
-.hm-nr__mov + .hm-nr__mov{ margin-top:clamp(2.25rem, 3.6vw, 3.5rem); }
+/* o trilho: cada fileira desenha o seu trecho, do nó de Entrada ao de Saída */
+.hm-es__st::before, .hm-es__in:not(.hm-es__in--fim)::before{
+  content:""; position:absolute; top:0; bottom:0;
+  left:calc(var(--es-off) + var(--es-nx)); width:1.5px; background:var(--ink);
+}
+.hm-es__st--ini::before{ top:30px; }
+.hm-es__st--fim::before{ bottom:auto; height:42px; }
+.hm-es__st--fim::after{
+  content:""; position:absolute; top:40px; left:calc(var(--es-off) + var(--es-nx) - 4.25px);
+  border:5px solid transparent; border-top:7px solid var(--ink); border-bottom:0;
+}
+.hm-es__sp{ grid-column:2; position:relative; min-width:0; padding:22px var(--u) 30px 40px; }
+.hm-es__no{
+  position:absolute; z-index:1; left:calc(var(--es-nx) - 4.25px); top:25px;
+  width:10px; height:10px; box-sizing:border-box;
+  border:1.5px solid var(--ink); background:var(--paper);
+}
+.hm-es__nm{
+  display:block; font-family:var(--f-micro); font-size:.656rem; font-stretch:112.5%;
+  line-height:1.2; text-transform:uppercase; color:inherit;
+}
+/* equivalência em verbete: o segundo termo desce para a linha de baixo */
+.hm-es__eq{
+  display:block; margin-top:10px;
+  font-family:var(--f-micro); font-weight:500; font-stretch:75%;
+  font-size:clamp(.6875rem, .9vw, .8125rem); line-height:1.3;
+  text-transform:uppercase; color:var(--ink);
+}
+.hm-es__eq .hm-eq__x{ margin-left:.35em; }
+.hm-es__eq .hm-eq__x::after{ content:"\A"; white-space:pre; }
+.hm-es__cab .hm-es__eq{ grid-column:2; margin:0; padding:0 var(--u) 0 40px; }
 
-/* movimento narrativo e plano de fundo de equivalências:
-   padding-top e padding-bottom reservam as faixas superior e inferior para
-   as equivalências (=) de acordo com --eq-fs, eliminando sobreposição sobre
-   o texto narrativo e mantendo respiro editorial proporcional */
-.hm-nr__prose{
-  grid-column:1 / -1; position:relative; overflow:clip;
-  display:grid; grid-template-columns:repeat(8, minmax(0, 1fr));
-  padding:
-    calc(var(--eq-fs, 44px) * .95 + 1.45rem)
-    0
-    calc(var(--eq-fs, 44px) * .9 + 1.25rem);
+/* o gargalo: bloco na cor do sistema, assentado sobre o trilho */
+.hm-es__st--echo{ --c:var(--echo); --c-ink:var(--ink); }
+.hm-es__st--atrio{ --c:var(--atrio); --c-ink:#FCFCFC; }
+.hm-es__st--cerne{ --c:var(--cerne); --c-ink:#FCFCFC; }
+.hm-es__g{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; justify-content:space-between; gap:14px;
+  min-height:118px; box-sizing:border-box; margin:-4px 0 0 -32px; padding:12px;
+  background:var(--c); color:var(--c-ink); text-decoration:none;
 }
-.hm-nr__mov--cerne .hm-nr__prose{
-  padding-bottom:clamp(1.35rem, 2.2vw, 2rem);
+.hm-es__g:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+.hm-es__ar{
+  display:block; margin-top:5px;
+  font-family:var(--f-micro); font-size:.5625rem; font-stretch:87.5%;
+  line-height:1.25; text-transform:uppercase; opacity:.85;
 }
-.hm-nr__tx{
-  grid-column:2 / 8; position:relative; z-index:1;
-  margin:0; padding:0 var(--g); max-width:54ch;
-  font-family:var(--f-body); font-weight:400; font-style:normal;
-  font-size:clamp(1.125rem, 1.5vw, 1.44rem); line-height:1.55; letter-spacing:-.012em;
+.hm-es__sy{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--f-display); font-weight:700; font-size:1.375rem; line-height:1; letter-spacing:-.02em;
+}
+.hm-es__sy img{ display:block; width:24px; height:24px; flex:none; }
+.hm-es__st--atrio .hm-es__sy img, .hm-es__st--cerne .hm-es__sy img{ filter:brightness(0) invert(1); }
+.hm-es__sy .hm-wm{ font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:1.2rem; letter-spacing:.03em; }
+.hm-es__sy .hm-wm em{ color:var(--ink); }
+.hm-es__sy .hm-wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:1.05rem; letter-spacing:.02em; }
+.hm-es__g:hover .hm-es__sy > span:last-child{ text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1.5px; }
+
+/* a prosa e o ato */
+.hm-es__tx{ grid-column:3 / 6; min-width:0; padding:20px var(--g) 30px; }
+.hm-es__tx p{
+  margin:0; font-family:var(--f-body); font-weight:400;
+  font-size:clamp(1.0625rem, 1.35vw, 1.3rem); line-height:1.55; letter-spacing:-.012em;
   color:var(--ink); text-wrap:pretty;
 }
-.hm-nr__tx em{ font-style:italic; }
+.hm-es__tx em{ font-style:italic; }
+.hm .hm-es__tx .hm-es__ato{
+  margin-top:1rem;
+  font-family:var(--f-display); font-weight:600;
+  font-size:clamp(1.25rem, 1.75vw, 1.65rem); line-height:1.2; letter-spacing:-.022em;
+}
+.hm-es__ato b{ font-weight:800; }
 
-/* equivalências: mesma voz tipográfica de .hm-neq (Rastro), menor densidade,
-   alinhadas à borda direita do campo (coluna 7) e escala unificada pelo
-   maior enunciado (fitEq). Nos movimentos com par (ECHO e ATRIO), a primeira
-   abre a faixa superior e a segunda fecha a faixa inferior; no CERNE, a
-   equivalência única ocupa a faixa superior. Todas entram da direita para a
-   esquerda e permanecem em suas posições definitivas. */
-.hm-eq{
-  position:absolute; inset:0; z-index:0; margin:0;
-  padding:.75rem calc(var(--cell) + var(--g)) .6rem;
-  list-style:none; pointer-events:none; user-select:none;
-  display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end;
-  font-family:"Schibsted Grotesk", var(--f-body); font-weight:700; text-transform:uppercase;
-  font-size:var(--eq-fs, clamp(1.2rem, 2.9vw, 3rem));
-  letter-spacing:-.015em; line-height:1;
-  color:rgba(44,44,44,.085);
+/* interlúdios: o fio vem da borda, cruza o trilho e leva ao número */
+.hm-es__in{ padding:calc(26px + var(--es-snap, 0px)) 0 42px; }
+.hm-es__dd{ grid-column:1; grid-row:1; margin:0; padding:0 var(--u) 12px var(--g); }
+.hm-es__dd .hm-es__eq{ margin:0; }
+.hm-es__lin{ grid-column:1 / -1; grid-row:2; display:flex; align-items:baseline; margin:0; }
+.hm-es__fio{ flex:none; width:calc(var(--cell) * 5); height:1.5px; background:var(--ink); transform-origin:left center; }
+.hm-es__v{
+  font-family:var(--f-micro); font-weight:800; font-stretch:100%;
+  font-size:clamp(2.2rem, 3.1vw, 2.9rem); line-height:1; letter-spacing:-.04em; white-space:nowrap;
 }
-.hm-eq--solo{ justify-content:flex-start; }
-.hm-eq__item{
-  white-space:nowrap; line-height:1; text-box:trim-both cap alphabetic;
-  will-change:transform, opacity;
+.hm-es__lin .hm-es__v{ margin-left:var(--g); }
+.hm-es__ns{ grid-column:6 / 8; grid-row:3; min-width:0; padding:8px var(--g) 0; }
+.hm-es__lg{
+  display:block; margin:0; max-width:30ch;
+  font-family:var(--f-micro); font-size:.656rem; font-stretch:112.5%; line-height:1.45;
 }
-.hm-eq__x{ margin:0 .38em; }
+.hm-es__n{ margin:24px 0 0; }
+.hm-es__n .hm-es__v{ display:block; }
+.hm-es__n .hm-es__lg{ margin-top:8px; }
+.hm-es__pr{
+  margin:14px 0 0; font-family:var(--f-micro); font-size:.625rem; font-stretch:112.5%;
+  line-height:1.4; color:var(--soft); white-space:nowrap;
+}
+.hm-es__pr i{ font-style:normal; margin:0 .3em; }
+.hm-es__nota{ grid-column:3 / 6; grid-row:3; min-width:0; padding:10px var(--g) 0; }
+.hm-es__nota p{
+  margin:0; max-width:46ch; font-family:var(--f-body);
+  font-size:clamp(1rem, 1.15vw, 1.12rem); line-height:1.5; color:var(--ink);
+}
+.hm-es__nota p + p{ margin-top:14px; }
+.hm .hm-es__go{
+  font-family:var(--f-micro); font-weight:600; font-size:.6875rem; font-stretch:87.5%;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.32em;
+}
+.hm .hm-es__go:hover{ text-decoration-thickness:2px; }
+.hm .hm-es__go:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 
-/* estado armado (JS, sem movimento reduzido): todas começam fora da borda
-   direita da tela e deslizam até a posição definitiva (translateX(0)),
-   onde permanecem sem animação de saída */
-.hm-narro.is-eq-armed .hm-nr__prose .hm-eq__item{
-  opacity:0;
-  transform:translateX(calc(100% + var(--cell) + var(--g) + 48px));
+/* movimento: estado armado pelo JS; cada fileira entra uma vez e fica */
+.hm-es.is-armed .hm-es__eq{ opacity:0; transform:translateX(40px); }
+.hm-es.is-armed .hm-es__g{ clip-path:inset(0 100% 0 0); }
+.hm-es.is-armed .hm-es__fio{ transform:scaleX(0); }
+.hm-es.is-armed .hm-es__in .hm-es__v,
+.hm-es.is-armed .hm-es__ns,
+.hm-es.is-armed .hm-es__nota{ opacity:0; }
+.hm-es.is-armed .is-in .hm-es__eq{
+  opacity:1; transform:none;
+  transition:transform 1.15s cubic-bezier(.16, 1, .3, 1), opacity .75s cubic-bezier(.16, 1, .3, 1);
 }
-.hm-narro.is-eq-armed .hm-nr__prose.is-eq-in .hm-eq__item{
-  opacity:1;
-  transform:translateX(0);
-  transition:
-    transform 1.15s cubic-bezier(.16, 1, .3, 1),
-    opacity .75s cubic-bezier(.16, 1, .3, 1);
-}
-.hm-narro.is-eq-armed .hm-nr__prose.is-eq-in .hm-eq__item:nth-child(2){
-  transition-delay:.22s;
-}
-@media (prefers-reduced-motion: reduce){
-  .hm-narro .hm-eq__item{ opacity:1!important; transform:none!important; transition:none!important; }
-}
-
-/* apresentação horizontal do sistema */
-.hm-nr__sys{
-  grid-column:2 / 8; padding:0 var(--g); min-width:0;
-}
-.hm-narro .hm-fr__r{
-  display:block; padding:0; border:0; background:transparent;
-}
-.hm-narro .hm-fr__hd{
-  display:flex; align-items:flex-end;
-  border-bottom:3px solid var(--c);
-}
-.hm .hm-narro .hm-fr__f{
-  display:inline-flex; align-items:center;
-  margin:0 0 -3px; padding:.48rem 1.35rem;
-  background:var(--c); color:var(--c-ink);
-  font-family:var(--f-display); font-weight:600; letter-spacing:-.02em;
-  font-size:clamp(1.0625rem, 1.38vw, 1.35rem); line-height:1.15;
-}
-.hm-narro .hm-fr__f .hm-fr__go{ color:inherit; }
-.hm-narro .hm-fr__f .hm-fr__go:focus-visible{ outline:2px solid var(--c-ink); outline-offset:3px; }
-
-/* três colunas imediatamente abaixo da faixa, alinhadas aos três pares de
-   macrocolunas (2–3 | 4–5 | 6–7), como nas fichas de abertura e no Lastro:
-   [Logotipo] NOME / Distinção | Definição | Métrica / Qualificador */
-.hm-narro .hm-fr__bd{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  column-gap:calc(var(--g) * 2); align-items:start;
-  padding:calc(var(--u) * 2.5) 0 0;
-}
-.hm-nr__id{
-  display:flex; flex-direction:column; align-items:flex-start; min-width:0;
-}
-.hm-narro .hm-fr__p{
-  display:grid; align-items:center; justify-self:start; width:auto; padding:0;
-}
-.hm-narro .hm-fr__r--atrio .hm-fr__p > .hm-st{
-  grid-area:1 / 1; justify-self:start;
-}
-.hm-narro .hm-fr__nm{
-  flex-direction:row; align-items:center; gap:.68rem;
-}
-.hm-narro .hm-fr__ic{ width:44px; height:44px; }
-.hm .hm-narro .hm-fr__nm span{ font-size:1.5rem; }
-.hm .hm-narro .hm-fr__nm .hm-wm--cerne{ font-size:1.3rem; }
-
-/* distinção logo abaixo de [Logotipo] NOME, com tamanho e peso inferiores */
-.hm-narro .hm-fr__ds{
-  grid-column:auto; grid-row:auto; align-self:start;
-  display:block; padding:0; margin:.55rem 0 0; min-width:0;
-}
-.hm-narro .hm-fr__ds .hm-ds__l{ gap:0; }
-.hm-narro .hm-fr__ds .hm-d{ align-items:flex-start; gap:0; }
-.hm .hm-narro .hm-fr__ds .hm-d__par{
-  display:block; width:auto; white-space:nowrap;
-  font-family:var(--f-display); font-weight:400;
-  font-size:clamp(.95rem, 1.08vw, 1.08rem); line-height:1.15; letter-spacing:-.02em;
-  color:var(--ink);
-}
-.hm .hm-narro .hm-fr__ds .hm-d__x{
-  font-size:1.12em; font-weight:600; line-height:.8;
-}
-.hm-narro .hm-fr__ds.is-alt .hm-d .hm-d__x{ visibility:inherit; }
-.hm-narro .hm-fr__ds .hm-ds__sel--tags{
-  display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:6px;
-  margin:.75rem 0 0;
-}
-.hm-narro .hm-fr__ds .hm-ds__sel--tags[hidden]{ display:none; }
-.hm-narro .hm-fr__r--atrio .hm-st,
-.hm-narro .hm-fr__r--atrio .hm-st:not(.is-on),
-.hm-narro .hm-fr__r--atrio .hm-ds.is-alt .hm-d,
-.hm-narro .hm-fr__r--atrio .hm-ds.is-alt .hm-d.is-on{
-  transition:opacity .28s ease, visibility 0s;
-}
-@media (prefers-reduced-motion: reduce){
-  .hm-narro .hm-fr__r--atrio .hm-st,
-  .hm-narro .hm-fr__r--atrio .hm-st:not(.is-on),
-  .hm-narro .hm-fr__r--atrio .hm-ds.is-alt .hm-d,
-  .hm-narro .hm-fr__r--atrio .hm-ds.is-alt .hm-d.is-on{ transition:none; }
-}
-
-/* definição sem rótulo, na coluna central */
-.hm-nr__def{
-  margin:0; padding-top:.2rem; min-width:0; max-width:30ch;
-  font-family:var(--f-body); font-weight:400;
-  font-size:clamp(.9375rem, 1.05vw, 1.02rem); line-height:1.5;
-  color:var(--ink); text-wrap:pretty;
-}
-
-/* métrica e qualificador, na coluna direita */
-.hm-narro .hm-fr__mx{ min-width:0; padding-top:.15rem; }
-.hm-narro .hm-fr__ms{
-  --pauta:24px; grid-template-columns:minmax(0, 1fr); row-gap:1.1rem;
-}
-.hm-narro .hm-fr__mm{ display:grid; }
-.hm .hm-narro .hm-fr__ml{ max-width:26ch; }
-.hm-narro .hm-fr__ms--echo li::after{ border-right:1px solid var(--ink); }
-.hm-narro .hm-fr__ms--echo li:last-child::after{
-  height:calc(var(--pauta) + 1px); border-right:3px solid var(--ink);
-  background:
-    linear-gradient(to left, transparent 3px, var(--ink) 3px 4px, transparent 4px),
-    repeating-linear-gradient(to bottom, rgba(44,44,44,.16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
-}
-.hm-narro .hm-fr__ms--echo li:not(:last-child)::after{
-  background:repeating-linear-gradient(to bottom, rgba(44,44,44,.16) 0 1px, transparent 1px calc((var(--pauta) - 1px) / 4));
-}
-
-@media (min-width:901px) and (max-width:1120px){
-  .hm-narro .hm-fr__bd{
-    grid-template-columns:repeat(3, minmax(0, 1fr));
-    column-gap:calc(var(--g) * 1.25);
+.hm-es.is-armed .is-in .hm-es__g{ clip-path:inset(0); transition:clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+.hm-es.is-armed .is-in .hm-es__fio{ transform:none; transition:transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.hm-es.is-armed .is-in .hm-es__v,
+.hm-es.is-armed .is-in .hm-es__ns,
+.hm-es.is-armed .is-in .hm-es__nota{ opacity:1; transition:opacity .6s ease .75s; }
+@media (prefers-reduced-motion: reduce), print{
+  .hm-es .hm-es__eq, .hm-es .hm-es__g, .hm-es .hm-es__fio,
+  .hm-es .hm-es__v, .hm-es .hm-es__ns, .hm-es .hm-es__nota{
+    opacity:1!important; transform:none!important; clip-path:none!important; transition:none!important;
   }
 }
+
+/* larguras intermediárias: o quadrado encolhe e o bloco do gargalo aperta a marca */
+@media (min-width:901px) and (max-width:1180px){
+  .hm-es__g{ padding:10px; }
+  .hm-es__sy{ gap:6px; font-size:1.15rem; }
+  .hm-es__sy img{ width:20px; height:20px; }
+  .hm-es__sy .hm-wm{ font-size:.95rem; letter-spacing:.02em; }
+  .hm-es__sy .hm-wm--cerne{ font-size:.85rem; }
+}
+@media (min-width:901px) and (max-width:1000px){
+  .hm-es__sy img{ width:18px; height:18px; }
+  .hm-es__sy .hm-wm{ font-size:.85rem; letter-spacing:.01em; }
+  .hm-es__sy .hm-wm--cerne{ font-size:.78rem; }
+}
+
+/* celular: o trilho corre na margem esquerda; o fio vai de borda a borda e
+   o número fica à direita, contra o texto alinhado à esquerda */
 @media (max-width:900px){
-  .hm-nr{ padding-top:var(--g); }
-  .hm-nr__mov{ display:block; }
-  .hm-nr__mov + .hm-nr__mov{ margin-top:calc(var(--u) * 4.5); }
-  .hm-nr__prose{
-    display:block;
-    padding:
-      calc(var(--eq-fs, 18px) + 1.2rem)
-      var(--g)
-      calc(var(--eq-fs, 18px) + 1rem);
-  }
-  .hm-nr__mov--cerne .hm-nr__prose{ padding-bottom:calc(var(--u) * 2); }
-  .hm-nr__tx{ padding:0; max-width:none; font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
-  .hm-eq{ padding:.45rem var(--g) .4rem; color:rgba(44,44,44,.11); }
-  .hm-narro.is-eq-armed .hm-nr__prose .hm-eq__item{
-    transform:translateX(calc(100% + var(--g) + 32px));
-  }
-  .hm-nr__sys{ padding:0 var(--g); }
-  .hm .hm-narro .hm-fr__f{ font-size:1.05rem; padding:.42rem .95rem; }
-  .hm-narro .hm-fr__bd{
-    grid-template-columns:minmax(0, 1fr); row-gap:calc(var(--u) * 2.25);
-    padding-top:calc(var(--u) * 2);
-  }
-  .hm-narro .hm-fr__ic{ width:38px; height:38px; }
-  .hm .hm-narro .hm-fr__nm span{ font-size:1.35rem; }
-  .hm .hm-narro .hm-fr__nm .hm-wm--cerne{ font-size:1.18rem; }
-  .hm-narro .hm-fr__ms--cerne{ padding-left:.5rem; }
+  .hm-es{ --es-off:0px; --es-nx:calc(var(--g) + 8px); padding-top:var(--g); }
+  .hm-es__cab, .hm-es__st, .hm-es__in{ display:block; }
+  .hm-es__cab .hm-es__eq{ padding:0 var(--g) 4px calc(var(--g) + 26px); }
+  .hm-es__sp{ position:static; padding:20px var(--g) 8px calc(var(--g) + 26px); }
+  .hm-es__no{ top:23px; }
+  .hm-es__st--ini::before{ top:28px; }
+  .hm-es__st--fim::before{ height:40px; }
+  .hm-es__st--fim::after{ top:38px; }
+  .hm-es__g{ margin:0; min-height:96px; }
+  .hm-es__eq{ font-size:.75rem; }
+  .hm-es__tx{ padding:6px var(--g) 26px calc(var(--g) + 26px); }
+  .hm-es__tx p{ font-size:clamp(1.0625rem, 4.5vw, 1.25rem); }
+  .hm .hm-es__tx .hm-es__ato{ font-size:clamp(1.2rem, 5.2vw, 1.4rem); }
+  .hm-es__in{ padding:calc(18px + var(--es-snap, 0px)) 0 30px; }
+  .hm-es__dd{ padding:0 var(--g) 10px calc(var(--g) + 26px); }
+  .hm-es__fio{ flex:1 1 auto; width:auto; }
+  .hm-es__lin .hm-es__v{ margin:0 var(--g) 0 12px; }
+  .hm-es__v{ font-size:clamp(2rem, 9vw, 2.6rem); }
+  .hm-es__ns{ padding:8px var(--g) 0; text-align:right; }
+  .hm-es__lg{ margin-left:auto; }
+  .hm-es__pr{ white-space:normal; }
+  .hm-es__nota{ padding:20px var(--g) 0; }
 }

@@ -642,9 +642,9 @@
     if (!force && w === lastWidth && r === lastRow && Math.abs(heroH() - lastHero) < .5) return;
     lastWidth = w; lastRow = r;
     fit();
-    fitEq();
     scoreFit();
     snapAll();
+    esSnap();
     ancora();
     feixe?.mede();
     lockFigures();
@@ -753,46 +753,50 @@
     });
   }
 
-  /* Equivalências de Narro: escala unificada para as cinco inscrições
-     respeitando o corredor horizontal de colunas 2 a 7 (ou largura útil no
-     celular) e a extensão do maior enunciado. Entrada cinética da direita
-     para a esquerda por movimento narrativo, com permanência definitiva
-     após a entrada (sem animação de saída). */
+  /* Narro: a esteira (09/12/2026). Os fios dos interlúdios pousam numa
+     linha da retícula: cada interlúdio ganha, no topo, a folga que leva o
+     fio à próxima linha menor (um quinto do quadrado), de cima para baixo;
+     depois o painel volta a fechar em quadrados inteiros. Movimento: cada
+     fileira entra uma vez (equivalência da direita, gargalo a partir do
+     trilho, fio da borda até o número) e permanece. */
   const narro = home.querySelector(".hm-narro");
-  function fitEq(){
+  function esSnap(){
     if (!narro) return;
-    const eq = narro.querySelector(".hm-eq");
-    const items = [...narro.querySelectorAll(".hm-eq__item")];
-    if (!eq || !items.length) return;
-    const cs = getComputedStyle(eq);
-    const room = eq.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    if (!(room > 0)) return;
-    const ref = 48;
-    narro.style.setProperty("--eq-fs", ref + "px");
-    const widest = Math.max(...items.map(el => el.getBoundingClientRect().width));
-    if (!(widest > 0)) return;
-    const cap = stacked.matches ? 28 : 60;
-    const fs = Math.min(cap, Math.max(13, ref * (room * .96) / widest));
-    narro.style.setProperty("--eq-fs", fs.toFixed(2) + "px");
+    const ins = [...narro.querySelectorAll("[data-es-in]")];
+    if (!ins.length) return;
+    ins.forEach(el => el.style.removeProperty("--es-snap"));
+    snap(narro);
+    const v = cellPx() / 5;
+    if (!(v > 0)) return;
+    const top0 = home.getBoundingClientRect().top + retY;
+    ins.forEach(el => {
+      const fio = el.querySelector(".hm-es__fio");
+      if (!fio) return;
+      const y = fio.getBoundingClientRect().top - top0;
+      const d = Math.ceil((y - .5) / v) * v - y;
+      el.style.setProperty("--es-snap", Math.max(0, d).toFixed(2) + "px");
+    });
+    snap(narro);
   }
   if (narro && !reduce && "IntersectionObserver" in window){
-    const blocos = [...narro.querySelectorAll(".hm-nr__prose")];
-    if (blocos.length){
-      narro.classList.add("is-eq-armed");
+    const es = narro.querySelector(".hm-es");
+    const alvos = es ? [...es.querySelectorAll(".hm-es__cab, .hm-es__st, [data-es-in]")] : [];
+    if (alvos.length){
+      es.classList.add("is-armed");
       let pintou = false;
       requestAnimationFrame(() => requestAnimationFrame(() => { pintou = true; }));
       const revelar = el => {
-        if (pintou) el.classList.add("is-eq-in");
-        else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-eq-in")));
+        if (pintou) el.classList.add("is-in");
+        else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in")));
       };
-      const eqIo = new IntersectionObserver((entries, obs) => {
+      const esIo = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           revelar(entry.target);
           obs.unobserve(entry.target);
         });
-      }, {threshold:.35, rootMargin:"0px 0px -8% 0px"});
-      blocos.forEach(el => eqIo.observe(el));
+      }, {threshold:0, rootMargin:"0px 0px -14% 0px"});
+      alvos.forEach(el => esIo.observe(el));
     }
   }
 
