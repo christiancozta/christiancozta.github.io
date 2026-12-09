@@ -1,5 +1,7 @@
 # Demonstração de Legal Engineering (ATRIO → RATIO → TROIA) e o 4º estado (CERNE)
 
+> Registro histórico do desenho da demonstração anterior ao isolamento. Consulte [a arquitetura atual](ARCO_ISOLAMENTO.md) para integração, rotas e execução.
+
 Substitui a jornada gamificada (tabuleiro, peças, registradora, escolhas certas e erradas). A metáfora fica no repouso; o raciocínio assume o movimento.
 
 ## Repouso

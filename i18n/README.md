@@ -1,5 +1,7 @@
 # Internacionalização do portfólio — PT-BR / EN
 
+> As entradas atuais das demos são `echo.html`, `atrio.html` e `cerne.html`. Os arquivos institucionais `atrio-arquivo.html` e `cerne-mesa.html` também são gerados em EN. O inventário histórico abaixo antecede [o isolamento do ARCO](../docs/ARCO_ISOLAMENTO.md).
+
 ## Escopo
 Páginas: `arco.html`, `echo.html`, `play.html`, `atrio.html`, `cerne.html`, `data.html`.
 Fora do escopo: `atrio-dentro.html` (linkada pelo ARCO; o leitor EN chega à versão PT).
