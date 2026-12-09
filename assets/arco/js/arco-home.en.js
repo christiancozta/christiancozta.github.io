@@ -971,6 +971,8 @@
   /* âncoras dos verbetes do antigo dicionário (#iax-11, #pro-03…): o Lastro
      as resolve abrindo o termo nas três colunas (seção 4) */
   let lastroHash = () => null;
+  /* as tags de competência do Narro abrem o Lastro na competência (seção 4) */
+  let lastroComp = () => null;
   function landOnHash(){
     if (landings++ > 1 || userScrolled) return;
     const h = decodeURIComponent(location.hash.slice(1));
@@ -981,6 +983,12 @@
   home.addEventListener("click", event => {
     const el = event.target instanceof Element ? event.target : null;
     if (!el) return;
+    const compLink = el.closest("a[data-lx-c]");
+    if (compLink && lastroComp(compLink.dataset.lxC)){
+      event.preventDefault();
+      go("lastro");
+      return;
+    }
     const panelLink = el.closest("a[data-hm-go]");
     if (panelLink){
       event.preventDefault();
@@ -1131,6 +1139,8 @@
         b.classList.toggle("is-fora", Boolean(live) && !live.has(b.dataset.c));
       });
       lists.forEach(l => { l.hidden = l !== listEl; });
+      /* em repouso, a instrução de leitura ocupa as colunas vazias */
+      lx.classList.toggle("tem-lista", Boolean(listEl));
       listEl?.querySelectorAll(".lx__i").forEach(b => {
         const on = b.dataset.t === term;
         b.classList.toggle("is-on", on);
@@ -1203,6 +1213,13 @@
       if (!t) return null;
       lxInput.value = "";
       sel = {c:t.comps[0], t:t.id};
+      render();
+      return lx;
+    };
+    lastroComp = cid => {
+      if (!compOf.has(cid)) return null;
+      lxInput.value = "";
+      sel = {c:cid, t:null};
       render();
       return lx;
     };
