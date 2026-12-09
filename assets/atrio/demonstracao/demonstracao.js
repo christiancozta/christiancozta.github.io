@@ -1,11 +1,5 @@
-/* ==========================================================================
-   Legal Engineering: a demonstração (módulo ES, importado só no clique).
-   ATRIO, RATIO e TROIA usam as novas reproduções (replays.js, montadas num
-   shadow root), em português e em inglês (o.en). O CERNE segue no motor
-   anterior (demonstracao-classico.js), inalterado.
-   ========================================================================== */
-import * as classico from "./demonstracao-classico.js?v=20261201-d1";
-import * as replays from "./replays.js?v=20261201-d1";
+/* Integração visual do painel de reprodução do ATRIO. */
+import * as replays from "./replays.js?v=20261209-isolamento";
 
 const SIMBOLOS = {
   ATRIO: new URL("../brand/atrio-rei.svg?v=20261201-brand", import.meta.url).href,
@@ -13,7 +7,7 @@ const SIMBOLOS = {
   TROIA: new URL("../brand/troia-simbolo.svg?v=20261201-brand", import.meta.url).href
 };
 
-function preparaReplay(sombra) {
+function preparaReplay(sombra, sinalizaFace) {
   const montagem = sombra.lastElementChild;
   const estilo = document.createElement("style");
   estilo.textContent = `
@@ -127,15 +121,24 @@ function preparaReplay(sombra) {
   const observador = new MutationObserver(atualiza);
   observador.observe(montagem, { childList: true });
   atualiza();
-  return () => observador.disconnect();
+  let anterior, face = "humano";
+  const acompanha = new MutationObserver(() => {
+    const partes = sombra.querySelector("header")?.textContent.match(/(ATRIO|RATIO|TROIA)\s*(\d{2})\s*\|/);
+    const passo = partes && partes[1] + partes[2];
+    if (!passo || passo === anterior) return;
+    if (anterior) {
+      face = face === "humano" ? "ia" : "humano";
+      sinalizaFace?.(face);
+    }
+    anterior = passo;
+  });
+  acompanha.observe(montagem, { childList: true, subtree: true, characterData: true });
+  return () => { observador.disconnect(); acompanha.disconnect(); };
 }
 
 export function cria(o) {
-  const ini = String(o.inicio || "");
-  if (ini.startsWith("cerne")) return classico.cria(o);
-  delete o.sup.dataset.cap;
   const controle = replays.cria(o);
-  const limpaReplay = preparaReplay(o.sup.firstElementChild.shadowRoot);
+  const limpaReplay = preparaReplay(o.sup.firstElementChild.shadowRoot, o.sinalizaFace);
   return {
     ...controle,
     destroi() {

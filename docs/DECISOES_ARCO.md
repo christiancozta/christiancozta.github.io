@@ -156,3 +156,9 @@ Decisão de Christian: as faixas levam só métricas de produtividade e de quali
 - Saem das faixas: 631, 2.758, 10 de 102, 115.114, 8, 6, 12, 17, 67, 11 e 11,1 min. "6 condições que interrompem a entrada" sai da página (sem fonte publicada).
 - Rastro: novas linhas para +36,6% e −42,5% (variações relativas dos números das faixas), 8 tipos de identificador, 12 hard stops (ficha do LUX), 11 lentes (página do CERNE) e 0 de 4 rodadas com falha entregues como relatório parcial. A linha de base corrigida de 2,2 para 2,1 (soma da cobertura: 2,1451), no índice e no README do lastro. Contadores: 30 diretas, 27 derivadas (antes diziam 29 e 25, já defasados).
 - Pendente: as fichas "O que construiu" (ATRIO) e "O que mediu" (CERNE) ainda trazem números; a copy nova fica para fechar com Christian.
+
+### Isolamento dos demonstrativos (09/12/2026)
+
+PR #45. Decisões de Christian:
+- Fim da TROIA: a jornada termina na própria superfície. Sai o botão "Continuar no CERNE" / "Continue in CERNE", e "CERNE" no cabeçalho da jornada passa a ser indicação temática, sem clique. A nota final fica: "A minuta segue inteira para o CERNE, que a audita sem receber o resultado da TROIA." / "The whole draft goes on to CERNE, which audits it without receiving TROIA's result." Copy aprovada como está.
+- Visitas diretas: `atrio.html`, `cerne.html` e `echo.html`, abertos fora do ARCO, sem fragmento e sem `?avulso`, voltam aos painéis `#legal-engineering`, `#ai-governance` e `#legal-operations`, como antes do isolamento. A demo avulsa fica em `?avulso`.

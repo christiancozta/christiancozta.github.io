@@ -12,7 +12,7 @@ const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const BASE = location.href.split('#')[0];
 const AS = '../assets/play/';
-const ESTANTE = new URLSearchParams(location.search).has('estante') && window.parent !== window;
+const ESTANTE = !new URLSearchParams(location.search).has("inteira");
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
 const ICON = {
   volta: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6 8 12l6 6"/></svg>',
@@ -663,10 +663,9 @@ SELO.addEventListener('click', () => {
   iniciaSom();
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausaSom(); });
-/* O shell do ARCO oculta o iframe ao mudar de módulo sem disparar visibilitychange. */
-window.addEventListener('message', (e) => {
-  if (e.origin !== location.origin || e.source !== window.parent) return;
-  if (e.data?.type === 'ARCO_VIEW_ACTIVE' && e.data.active === false) pausaSom();
+window.addEventListener('echo:stop', pausaSom);
+window.addEventListener('echo:focus', () => {
+  (CAM.hidden ? SIS : $('#camada-t')).focus({ preventScroll: true });
 });
 
 /* A dobra da folha continua sendo um segredo: alterna o repertório sem UI adicional. */
@@ -1122,7 +1121,8 @@ function bindTabs(id, prefix, onChange) {
 function lazyDocs(scope) { $$('[data-doc]', scope).forEach((el) => { if (el.tagName === 'ARTICLE' && !el.dataset.done) { renderDoc(el, el.dataset.doc); el.dataset.done = '1'; } }); }
 
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h;
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const parts = h.split('/'); const v = parts[0]; const sub = parts.slice(1).join('/') || null;
   if (v === 'templates') { fechaGaveta(); if (ESTANTE) fechaParte(); abreCamada(sub); return; }
   fechaCamada(true);
@@ -1803,10 +1803,10 @@ document.addEventListener('keydown', (e) => {
   if (!LEI.hidden) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if ($('#sov').hidden) openSearch(); else closeSearch(); return; }
   if (e.key === 'Escape') {
-    if (!$('#sov').hidden) { closeSearch(); return; }
+    if (!$('#sov').hidden) { e.preventDefault(); closeSearch(); return; }
     if (!CAM.hidden) { if (ESTANTE) e.preventDefault(); fechaCamada(); return; }
-    if (PARTE.classList.contains('on')) { sai(); return; }
-    if (gavAberta) { saiGaveta(); return; }
+    if (PARTE.classList.contains('on')) { e.preventDefault(); sai(); return; }
+    if (gavAberta) { e.preventDefault(); saiGaveta(); return; }
   }
   if (e.key === '/' && $('#sov').hidden && CAM.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
 });

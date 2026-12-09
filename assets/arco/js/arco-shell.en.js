@@ -3,69 +3,44 @@
    ARCO — casca da página (PT)
    --------------------------------------------------------------------------
    Reúne o que a página usa fora do arco arquitetônico:
-   1) cordão → palco: vistas, histórico, âncoras, filhos em iframe;
+   1) cordão → palco: histórico e âncoras;
    2) revelação em scroll, altura do cordão e largura da barra de rolagem;
    3) leituras conceituais (diálogos) e tooltip de lastro dos dados;
    4) indicador de progresso de rolagem;
-   5) rodapé comum e barra estrutural dos filhos.
+   5) rodapé do portfólio.
    A composição da home (retícula, painéis, índice) vive em arco-home.js.
    ========================================================================== */
 (() => {
   "use strict";
-  const VIEWS = ["home","echo","play","atrio","cerne"];
-  const views = [...document.querySelectorAll(".view")];
-  const railLinks = [...document.querySelectorAll(".rail__link[data-view]")];
+  const percurso = document.querySelector('.rail__link[data-view="home"]');
   const anchors = [...document.querySelectorAll(".rail--competencias .rail__link[data-anchor]")];
-  const destinations = anchors.map(link=>({link,node:document.getElementById(link.dataset.anchor)})).filter(p=>p.node);
-  let railRaf=0;
-  function syncRail(){
-    railRaf=0;
-    if(!destinations.length) return;
-    const view=document.querySelector('.view[data-active="true"]')?.dataset.view;
-    let selected=null;
-    if(view==="home"){
-      const rail=document.querySelector(".rail");
-      const marker=Math.max(0,rail?.getBoundingClientRect().bottom||0)+Math.min(100,innerHeight*.12);
-      for(const p of destinations) if(p.node.getBoundingClientRect().top<=marker) selected=p.link;
-      if(window.scrollY>0 && document.documentElement.scrollHeight-window.scrollY-innerHeight<=2) selected=destinations.at(-1).link;
-    }else{
-      const project=view==="play"?"echo":view;
-      selected=anchors.find(link=>link.dataset.proj===project)||null;
-    }
-    anchors.forEach(link=>{if(link===selected)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
-    railLinks.forEach(link=>link.setAttribute("aria-current",String(!selected&&link.dataset.view===view)));
-  }
-  function scheduleRail(){if(!railRaf)railRaf=requestAnimationFrame(syncRail);}
-  window.addEventListener("scroll",scheduleRail,{passive:true});
-  window.addEventListener("resize",scheduleRail,{passive:true});
-  window.addEventListener("hashchange",scheduleRail);
-  window.addEventListener("load",scheduleRail);
-  scheduleRail();
-  const childLinks = [...document.querySelectorAll(".rail__seclink[data-child]")];
-  const railModules = [...document.querySelectorAll(".rail__modlink[data-module]")];
+  const destinations = anchors.map(link => ({link, node: document.getElementById(link.dataset.anchor)})).filter(p => p.node);
   const stage = document.getElementById("stage");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const childKey = view => `arco:child:${view}`;
-  function rememberedChild(view){
-    let target = "";
-    try { target = sessionStorage.getItem(childKey(view)) || ""; } catch {}
-    return childLinks.some(link => link.dataset.child === view && link.dataset.target === target)
-      ? target : "";
-  }
-  function setChildActive(view, target, {persist = true} = {}){
-    childLinks.forEach(link => {
-      if (link.dataset.child !== view) return;
-      if (link.dataset.target === target) link.setAttribute("aria-current", "location");
+  const aliases = new Map([
+    ["echo", "legal-operations"], ["play", "legal-operations"],
+    ["atrio", "legal-engineering"], ["cerne", "ai-governance"]
+  ]);
+  let railRaf = 0;
+  function syncRail() {
+    railRaf = 0;
+    let selected = null;
+    const rail = document.querySelector(".rail");
+    const marker = Math.max(0, rail?.getBoundingClientRect().bottom || 0) + Math.min(100, innerHeight * .12);
+    for (const p of destinations) if (p.node.getBoundingClientRect().top <= marker) selected = p.link;
+    if (scrollY > 0 && document.documentElement.scrollHeight - scrollY - innerHeight <= 2) selected = destinations.at(-1)?.link;
+    anchors.forEach(link => {
+      if (link === selected) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-    if (persist){
-    try {
-      if (target) sessionStorage.setItem(childKey(view), target);
-      else sessionStorage.removeItem(childKey(view));
-    } catch {}
+    percurso?.setAttribute("aria-current", String(!selected));
   }
-  }
+  function scheduleRail() { if (!railRaf) railRaf = requestAnimationFrame(syncRail); }
+  addEventListener("scroll", scheduleRail, { passive:true });
+  addEventListener("resize", scheduleRail, { passive:true });
+  addEventListener("hashchange", scheduleRail);
+  addEventListener("load", scheduleRail);
+  scheduleRail();
 
   /* ---- Revelação em scroll (IntersectionObserver, nunca listener de scroll) ----
      Fica ANTES da rota: show() chama revealNow() e não pode achar io na zona morta. */
@@ -93,187 +68,29 @@
     document.querySelectorAll("[data-reveal]").forEach(i => i.classList.add("is-in"));
   }, 2000);
 
-  /* ---- Casca: cordão → palco ---- */
-  function show(view, {push = true} = {}){
-    if (!VIEWS.includes(view)) view = "home";
-    const current = views.find(v => v.dataset.active === "true");
-    if (current && current.dataset.view !== view) document.documentElement.classList.add("view-swap");
-    /* Ao sair do PLAY ou do ECHO (o playbook), pausar a partitura; ocultar o iframe não emite visibilitychange. */
-    if (["play","echo"].includes(current?.dataset.view) && view !== current.dataset.view) {
-      const playFrame = current.querySelector("iframe");
-      if (playFrame && playFrame.getAttribute("src") !== "about:blank") {
-        try { playFrame.contentWindow?.postMessage({ type: "ARCO_VIEW_ACTIVE", active: false }, location.origin); } catch {}
-      }
+  function route() {
+    const hash = location.hash.slice(1);
+    const alias = aliases.get(hash);
+    const alvo = document.getElementById(alias || hash);
+    if (alias) history.replaceState(history.state, "", "#" + alias);
+    if (alvo) {
+      alvo.scrollIntoView({ block:"start", behavior:"instant" });
+      stage.focus({ preventScroll:true });
+    } else if (!hash || hash === "home") {
+      scrollTo({ top:0, behavior:"instant" });
     }
-    for (const section of views) {
-      const active = section.dataset.view === view;
-      section.dataset.active = String(active);
-      section.inert = !active;
-    }
-    railLinks.forEach(l => l.setAttribute("aria-current", String(l.dataset.view === view)));
-
-    const frame = document.querySelector('.view[data-active="true"] iframe');
-    /* destino de uma só vez: a página avulsa que redireciona ao ARCO (ou a
-       vitrine no celular) deixa aqui a âncora interna, ex.: play → templates */
-    let alvoUnico = "";
-    try { alvoUnico = sessionStorage.getItem("arco:alvo:" + view) || ""; sessionStorage.removeItem("arco:alvo:" + view); } catch {}
-    if (frame && alvoUnico && frame.getAttribute("src") !== "about:blank"){
-      try { frame.contentWindow.location.hash = alvoUnico; } catch {}
-    }
-    if (frame && frame.dataset.src && frame.getAttribute("src") === "about:blank"){
-      const remembered = alvoUnico || rememberedChild(view);
-      if (remembered){
-        const base = frame.dataset.src.split("#")[0];
-        frame.dataset.src = base + "#" + remembered;
-        if (!alvoUnico) setChildActive(view, remembered, {persist:false});
-      }
-      const child = frame.closest(".child");
-      child.dataset.loading = "true";
-      frame.addEventListener("load", () => child.dataset.loading = "false", {once:true});
-      frame.src = frame.dataset.src;
-    }
-
-    document.querySelectorAll('.rail__sec[data-sec]')
-      .forEach(s => s.dataset.on = String(s.dataset.sec === view));
-
-    const wanted = view === "home" ? "" : view;
-    if (push && location.hash.replace("#","") !== wanted){
-      history.pushState({view}, "", wanted ? "#" + wanted : location.pathname);
-    }
-    window.scrollTo(0,0);
-    stage.focus({preventScroll:true});
-    revealNow();
     scheduleRail();
   }
-
-  document.querySelectorAll("[data-child]").forEach(btn =>
-    btn.addEventListener("click", () => {
-      const view = btn.dataset.child, alvo = btn.dataset.target;
-      setChildActive(view, alvo);
-      const frame = document.querySelector(`.view[data-view="${view}"] iframe`);
-      const base = frame ? (frame.dataset.src || "").split("#")[0] : "";
-      const virgem = frame && frame.getAttribute("src") === "about:blank";
-      if (virgem) frame.dataset.src = base + "#" + alvo;
-      show(view);
-      if (!frame || virgem) return;
-      try {
-        if (frame.contentDocument.readyState === "complete" &&
-            frame.contentWindow.location.hash !== "#" + alvo) frame.contentWindow.location.hash = alvo;
-      } catch {}
-      let tentativas = 0;
-      const pousar = () => {
-        let sec = null;
-        try { sec = frame.contentDocument && frame.contentDocument.getElementById(alvo); }
-        catch { return; }
-        if (sec){
-          sec.scrollIntoView({block:"start"});
-          if (Math.abs(sec.getBoundingClientRect().top) < 4) return;
-        }
-        if (++tentativas < 15) setTimeout(pousar, 200);
-      };
-      pousar();
-      /* O modulo so e acionado depois que a secao ja esta em quadro: a jogada
-         precisa acontecer sob o olho, nunca durante o trajeto. */
-      const modulo = btn.dataset.module;
-      if (modulo){
-        railModules.forEach(item =>
-          item.setAttribute("aria-current", item === btn ? "true" : "false"));
-        let espera = 0;
-        const acionar = () => {
-          let fn = null;
-          try { fn = frame.contentWindow && frame.contentWindow.atrioActivateModule; }
-          catch { return; }
-          if (typeof fn === "function"){ fn(modulo); return; }
-          if (++espera < 20) setTimeout(acionar, 200);
-        };
-        acionar();
-      }
-    }));
-
-  /* ---- Subseção corrente dos filhos: clique, hash e rolagem usam o mesmo estado ---- */
-  const childTracking = new WeakMap();
-  function bindChildTracking(frame){
-    const view = frame.closest(".view")?.dataset.view;
-    if (!childLinks.some(link => link.dataset.child === view)) return;
-
-    let win, doc;
-    try { win = frame.contentWindow; doc = frame.contentDocument; }
-    catch { return; }
-    if (!win || !doc) return;
-
-    const sections = childLinks
-      .filter(link => link.dataset.child === view)
-      .map(link => ({id:link.dataset.target, node:doc.getElementById(link.dataset.target)}))
-      .filter(item => item.node);
-    if (!sections.length) return;
-
-    const previous = childTracking.get(frame);
-    if (previous){
-      previous.win.removeEventListener("scroll", previous.schedule);
-      previous.win.removeEventListener("hashchange", previous.schedule);
-    }
-
-    let raf = 0;
-    const sync = () => {
-      raf = 0;
-      const marker = Math.min(160, Math.max(72, win.innerHeight * .18));
-      let active = null;
-    for (const section of sections){
-      if (section.node.getBoundingClientRect().top <= marker) active = section;
-      else break;
-    }
-    setChildActive(view, active ? active.id : "");
-    };
-    const schedule = () => {
-      if (!raf) raf = win.requestAnimationFrame(sync);
-    };
-
-    win.addEventListener("scroll", schedule, {passive:true});
-    win.addEventListener("hashchange", schedule);
-    childTracking.set(frame, {win, schedule});
-    schedule();
-  }
-
-  document.querySelectorAll('.view iframe.child__frame')
-    .forEach(frame => frame.addEventListener("load", () => bindChildTracking(frame)));
-
-  /* O ATRIO já publica a seção realmente visível. A mãe passa a consumir esse
-     sinal para que um estado lembrado (por exemplo, Autoria) nunca permaneça
-     colorido depois que o iframe voltou a outra seção. */
-  addEventListener("message", event => {
-    if (event.origin !== location.origin) return;
-    const frame = document.querySelector('.view[data-view="atrio"] iframe');
-    if (!frame || event.source !== frame.contentWindow) return;
-    const data = event.data;
-    if (!data || data.type !== "ATRIO_SECTION") return;
-    if (data.section === "hero"){
-      setChildActive("atrio", "");
-      return;
-    }
-    const valid = childLinks.some(link =>
-      link.dataset.child === "atrio" && link.dataset.target === data.section);
-    if (valid) setChildActive("atrio", data.section);
-  });
-
-  /* só os controles: as próprias .view também carregam data-view e não podem
-     capturar o clique que borbulha de dentro delas */
-  document.querySelectorAll("button[data-view], a[data-view]").forEach(el =>
-    el.addEventListener("click", () => show(el.dataset.view)));
-
-  /* o hash serve a dois donos: nomeia uma view (#echo, #atrio) ou uma seção da
-     home (#repertorio, vindo do cordão das páginas-filhas). Sem esta separação
-     o roteador tratava a âncora como view inválida, caía na home e o
-     scrollTo(0,0) engolia o salto que o navegador ia dar. */
-  function route(){
-    const h = location.hash.slice(1);
-    if (!h || VIEWS.includes(h)) return show(h || "home", {push:false});
-    show("home", {push:false});
-    const target = document.getElementById(h);
-    if (!target) return;
-    requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
-  }
   addEventListener("popstate", route);
+  addEventListener("hashchange", () => { if (aliases.has(location.hash.slice(1))) route(); });
   if (location.hash) requestAnimationFrame(route);
+  document.querySelectorAll("button[data-view=home]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (location.hash) history.pushState({}, "", location.pathname + location.search);
+      route();
+      stage.focus({ preventScroll:true });
+    });
+  });
 
   /* ---- Altura do cordão no mobile: o palco desce inteiro, sem rolagem dupla ---- */
   const rail = document.querySelector(".rail");
@@ -299,23 +116,14 @@
   document.querySelectorAll("[data-anchor]").forEach(el =>
     el.addEventListener("click", () => {
       const id = el.dataset.anchor;
-      show("home", {push:false});
       if (location.hash !== "#" + id) history.pushState({view:"home"}, "", "#" + id);
       const target = document.getElementById(id);
       target?.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
     }));
 
-  /* A troca de idioma preserva o contexto: numa view (#atrio, #echo...), leva à
-     mesma view no outro idioma; na home, ao repertório se ele estiver em quadro. */
+  /* A troca de idioma preserva o painel em quadro. */
   document.querySelectorAll(".arco-lang a").forEach(link =>
     link.addEventListener("click", () => {
-      const view = document.querySelector('.view[data-active="true"]')?.dataset.view;
-      if (view && view !== "home"){
-        const target = new URL(link.href, location.href);
-        target.hash = view;
-        link.href = target.href;
-        return;
-      }
       syncRail();
       const current = anchors.find(a=>a.getAttribute("aria-current")==="location");
       if(current){
@@ -337,10 +145,10 @@
 })();
 
 /* ---- Duplo mínimo: filete global de navegação (2 CSS px) ---- */
-const arcoDuploCss = (embedded = false) => {
-  const rail = embedded ? '#arco-child-scrollbar' : '#progress-rail';
-  const thumb = embedded ? '.arco-child-scrollbar__fill' : '.progress-rail__fill';
-  const root = embedded ? 'html[data-arco-embedded="true"]' : 'html';
+const arcoDuploCss = () => {
+  const rail = '#progress-rail';
+  const thumb = '.progress-rail__fill';
+  const root = 'html';
   const native = `${root}{scrollbar-width:none!important;-ms-overflow-style:none!important}
 ${root}::-webkit-scrollbar,${root} body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}`;
   return `${native}
@@ -431,10 +239,6 @@ function arcoDuploDrag(win,doc,rail,fill){
   let raf=0;
   const paint=()=>{
     raf=0;
-    if(document.querySelector('.view[data-active="true"]')?.dataset.view!=='home'){
-      rail.hidden=true;
-      return;
-    }
     arcoDuploPaint(window,document,rail,fill);
   };
   const schedule=()=>{if(!raf)raf=requestAnimationFrame(paint);};
@@ -443,8 +247,6 @@ function arcoDuploDrag(win,doc,rail,fill){
   addEventListener('resize',schedule,{passive:true});
   addEventListener('load',schedule);
   document.fonts?.ready.then(schedule);
-  const observer=new MutationObserver(schedule);
-  document.querySelectorAll('.view').forEach(view=>observer.observe(view,{attributes:true,attributeFilter:['data-active']}));
   if(typeof ResizeObserver==='function'){
     const resize=new ResizeObserver(schedule);
     resize.observe(document.body);
@@ -567,19 +369,15 @@ function arcoDuploDrag(win,doc,rail,fill){
   window.addEventListener("resize", hideTooltip, { passive: true });
 })();
 
-/* ---- Rodapé comum e filhos ---- */
+/* ---- Rodapé do portfólio ---- */
 (() => {
   "use strict";
 
   const FOOTER_H = 84;
   const homeView = document.querySelector('.view[data-view="home"]');
-  const stage = document.querySelector('.stage');
-  const childStates = new WeakMap();
 
   cleanupPreviousEndcap();
-  installHostProgressOverride();
   installHomeFooter();
-  installChildFooters();
 
   function cleanupPreviousEndcap(){
     document.querySelector('.arco-global-footer')?.remove();
@@ -598,22 +396,8 @@ function arcoDuploDrag(win,doc,rail,fill){
     return footer;
   }
 
-  function footerCss({embedded = false} = {}){
+  function footerCss(){
     return `
-${embedded ? `
-@font-face{
-  font-family:"Martian Mono";
-  src:url("/assets/fonts/martian-mono-latin.woff2") format("woff2");
-  font-style:normal; font-weight:100 800; font-stretch:75% 112.5%; font-display:swap;
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face{
-  font-family:"Martian Mono";
-  src:url("/assets/fonts/martian-mono-latin-ext.woff2") format("woff2");
-  font-style:normal; font-weight:100 800; font-stretch:75% 112.5%; font-display:swap;
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-` : ''}
 .arco-unified-footer{
   box-sizing:border-box;
   position:relative;
@@ -655,187 +439,21 @@ ${embedded ? `
   .arco-unified-footer__label span{display:block}
 }
 
-${embedded ? 'html[data-arco-embedded="true"] footer.page-footer{display:none!important}' : ''}
 `;
   }
 
-  function installStyle(doc, embedded){
+  function installStyle(doc){
     if (doc.getElementById('arco-unified-footer-style')) return;
     const style = doc.createElement('style');
     style.id = 'arco-unified-footer-style';
-    style.textContent = footerCss({embedded});
+    style.textContent = footerCss();
     doc.head.appendChild(style);
   }
 
   function installHomeFooter(){
     if (!homeView || homeView.querySelector(':scope > .arco-unified-footer')) return;
-    installStyle(document,false);
+    installStyle(document);
     homeView.appendChild(footerMarkup());
-  }
-
-  function installHostProgressOverride(){
-    if (!document.getElementById('arco-child-progress-host-style')){
-      const style = document.createElement('style');
-      style.id = 'arco-child-progress-host-style';
-      style.textContent = 'html[data-arco-child-active="true"] #progress-rail{display:none!important}';
-      document.head.appendChild(style);
-    }
-
-    const sync = () => {
-      const active = document.querySelector('.view[data-active="true"]')?.dataset.view || 'home';
-      document.documentElement.dataset.arcoChildActive = String(active !== 'home');
-    };
-    sync();
-    if (stage){
-      new MutationObserver(sync).observe(stage,{
-        subtree:true,
-        attributes:true,
-        attributeFilter:['data-active']
-      });
-    }
-  }
-
-  function installChildFooters(){
-    document.querySelectorAll('iframe.child__frame').forEach(frame => {
-      const prepare = () => {
-        let win,doc;
-        try {
-          win = frame.contentWindow;
-          doc = frame.contentDocument;
-        } catch {
-          return;
-        }
-        if (!win || !doc?.documentElement || !doc.body) return;
-
-        const view = frame.closest('.view')?.dataset.view;
-        if (!view || !['echo','play','atrio','cerne','data'].includes(view)) return;
-
-        doc.documentElement.dataset.arcoEmbedded = 'true';
-        installStyle(doc,true);
-
-        /* O shell é o dono da navegação entre projetos. Nunca deixar ARCO
-           carregar dentro do próprio iframe. */
-        doc.querySelectorAll('a[href="arco.html"],a[href^="arco.html#"]').forEach(link => {
-          link.setAttribute('target','_top');
-        });
-
-        cleanupChild(view,doc);
-
-        if (!doc.body.querySelector(':scope > .arco-unified-footer')){
-          doc.body.appendChild(footerMarkup());
-        }
-
-        prepareChildScrollbar(frame,win,doc,view);
-      };
-
-      frame.addEventListener('load',prepare);
-      try {
-        if (frame.contentDocument?.readyState === 'complete' && frame.getAttribute('src') !== 'about:blank') prepare();
-      } catch {}
-    });
-  }
-
-  function cleanupChild(view,doc){
-    if (view === 'echo'){
-      const ecosystemLabel = [...doc.querySelectorAll('p')]
-        .find(node => node.textContent.trim() === 'Ecosystem');
-      const ecosystemBlock = ecosystemLabel?.closest('div[data-reveal]') || ecosystemLabel?.parentElement;
-      ecosystemBlock?.remove();
-
-      const legacyFooter = [...doc.querySelectorAll('div')].find(node => {
-        const children = [...node.children];
-        if (children.length !== 3 || children.some(child => child.tagName !== 'SPAN')) return false;
-        return children[0].textContent.trim() === 'ECHO' &&
-          children[1].textContent.trim() === 'Christian da Costa, Curitiba, Brazil' &&
-          children[2].textContent.trim() === '2026';
-      });
-      legacyFooter?.remove();
-    }
-
-  }
-
-  function prepareChildScrollbar(frame,win,doc,view){
-    const previous = childStates.get(frame);
-    if (previous){
-      previous.win.removeEventListener('scroll',previous.schedule);
-      previous.win.removeEventListener('resize',previous.schedule);
-      previous.resizeObserver?.disconnect();
-      previous.cleanupObserver?.disconnect();
-      previous.disposeDrag?.();
-    }
-
-    installChildScrollbarStyle(view,doc);
-    const progress = ensureChildScrollbar(view,doc);
-    const disposeDrag = arcoDuploDrag(win,doc,progress.rail,progress.fill);
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      arcoDuploPaint(win,doc,progress.rail,progress.fill);
-    };
-    const schedule = () => {
-      if (raf) return;
-      raf = win.requestAnimationFrame(update);
-    };
-
-    win.addEventListener('scroll',schedule,{passive:true});
-    win.addEventListener('resize',schedule,{passive:true});
-
-    let resizeObserver = null;
-    if ('ResizeObserver' in win){
-      resizeObserver = new win.ResizeObserver(schedule);
-      resizeObserver.observe(doc.documentElement);
-      resizeObserver.observe(doc.body);
-    }
-
-    /* ECHO é montado por runtime. Durante a estabilização inicial, qualquer
-       recomposição que tente devolver os blocos legados é limpa novamente. */
-    let cleanupRaf = 0;
-    const scheduleCleanup = () => {
-      if (cleanupRaf) return;
-      cleanupRaf = win.requestAnimationFrame(() => {
-        cleanupRaf = 0;
-        cleanupChild(view,doc);
-        schedule();
-      });
-    };
-    let cleanupObserver = null;
-    if ('MutationObserver' in win){
-      cleanupObserver = new win.MutationObserver(scheduleCleanup);
-      cleanupObserver.observe(doc.body,{childList:true,subtree:true});
-      win.setTimeout(() => cleanupObserver?.disconnect(),4000);
-    }
-
-    childStates.set(frame,{win,doc,schedule,resizeObserver,cleanupObserver,disposeDrag});
-    schedule();
-    [60,260,900,2200].forEach(delay => win.setTimeout(scheduleCleanup,delay));
-  }
-
-  function installChildScrollbarStyle(view,doc){
-    let style = doc.getElementById('arco-child-scrollbar-style');
-    if (!style){
-      style = doc.createElement('style');
-      style.id = 'arco-child-scrollbar-style';
-      style.textContent = arcoDuploCss(true) + `
-html[data-arco-embedded="true"] .atrio-progress,
-html[data-arco-embedded="true"] .echo-trace{
-  display:none!important;
-}`;
-      doc.head.appendChild(style);
-    }
-  }
-
-  function ensureChildScrollbar(view,doc){
-    let rail = doc.getElementById('arco-child-scrollbar');
-    if (!rail){
-      rail = doc.createElement('div');
-      rail.id = 'arco-child-scrollbar';
-      rail.className = 'arco-child-scrollbar';
-      rail.setAttribute('aria-hidden','true');
-      rail.innerHTML = '<span class="arco-child-scrollbar__fill"></span>';
-      doc.body.appendChild(rail);
-    }
-    return {rail,fill:rail.querySelector('.arco-child-scrollbar__fill')};
   }
 
 })();

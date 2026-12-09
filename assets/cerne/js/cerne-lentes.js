@@ -1,4 +1,4 @@
-/* O foróptero conserva a prévia da rodada e a retomada do caso da jornada. */
+/* Apresentação editorial do foróptero e das prévias. */
 const fig = document.querySelector("[data-cl]");
 const janela = fig?.querySelector("[data-cl-trechos]");
 const legenda = fig?.querySelector("[data-cl-legenda]");
@@ -7,19 +7,12 @@ const resumo = fig?.querySelector("[data-cl-menu] summary");
 const status = fig?.querySelector("[data-cl-status]");
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
 const en = document.documentElement.lang.toLowerCase().startsWith("en");
-const chave = "arco.cerne.rodada";
 const originais = [...(janela?.children || [])].map((p) => ({
   par: p.querySelector(".cl__par").textContent,
   texto: p.querySelector(".cl__frase").textContent
 }));
-let mem = {};
-try { mem = JSON.parse(sessionStorage.getItem(chave) || "null") || {}; } catch {}
 let atual = 0, timer = 0, visivel = false, troca = false;
 let grupos = [];
-
-export function inicioCerne() {
-  return "cerne" + (Number.isInteger(mem.k) && mem.k > 0 ? "@" + mem.k : "");
-}
 
 function pinta(k) {
   for (const grupo of grupos) {
@@ -85,7 +78,7 @@ export async function preparaLentes(id, carga) {
       ], 400)),
       ...lentes.map((el) => animar(el, [{ scale: "1 1" }, { scale: "1 .05", opacity: .12 }], 400))
     ]);
-    trechos(dados?.previa || originais);
+    trechos(dados || originais);
     fig.querySelectorAll("[data-cl-caso]").forEach((botao) => {
       if (botao.dataset.clCaso === id) botao.setAttribute("aria-current", "true");
       else botao.removeAttribute("aria-current");
@@ -107,10 +100,6 @@ export async function preparaLentes(id, carga) {
   }
 }
 
-export function avisoCerne(mensagem) {
-  if (status) status.textContent = mensagem;
-}
-
 if (fig && originais.length) {
   trechos(originais);
   resumo.parentElement.hidden = false;
@@ -123,11 +112,6 @@ if (fig && originais.length) {
   });
   document.addEventListener("click", (ev) => {
     if (menu.open && !menu.contains(ev.target)) menu.open = false;
-  });
-  document.addEventListener("ld:estado", ({ detail: d }) => {
-    if (d?.cap !== "cerne") return;
-    mem = { k: d.fim ? 0 : d.k };
-    try { sessionStorage.setItem(chave, JSON.stringify(mem)); } catch {}
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; roda(); }).observe(janela);

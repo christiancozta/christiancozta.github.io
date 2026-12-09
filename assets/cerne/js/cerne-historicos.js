@@ -1,3 +1,5 @@
+import { carregaRegistro } from "./cerne-casos.js?v=20261209-isolamento";
+
 /* Monta a impressora e a timeline da mesa 5.0.0 com um único registro do ARCO. */
 const url = (path) => new URL(path, import.meta.url);
 const NS = "http://www.w3.org/2000/svg";
@@ -45,11 +47,8 @@ export async function carrega(id) {
     moldes.catch(() => { moldes = null; });
   }
   const [dados, modelo] = await Promise.all([
-    busca("../casos/" + encodeURIComponent(id) + ".json").then((r) => r.json()), moldes
+    carregaRegistro(id), moldes
   ]);
-  if (dados.id !== id || dados.versao !== "CERNE 5.0.0" || !dados.ato.length || !dados.previa.length) {
-    throw new Error("CERNE: registro indisponível");
-  }
   return { ...dados, modelo };
 }
 
@@ -367,9 +366,9 @@ export function cria({ sup, en, fecha, dados }) {
   frame.addEventListener("load", () => { destroi = monta(frame.contentDocument, dados, en, fecha); }, { once: true });
   sup.replaceChildren(frame);
   return {
+    foca() { frame.focus(); },
     destroi() {
       destroi?.();
-      frame.remove();
     }
   };
 }

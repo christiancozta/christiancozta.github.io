@@ -1,8 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<!-- Acesso só pelo ARCO (24/11/2026): a visita direta vai à âncora do ARCO; dentro do quadro do ARCO, a página segue. -->
-<script>(function(a,v){if(window.top!==window.self)return;var h=location.hash.slice(1);try{if(v&&h)sessionStorage.setItem('arco:alvo:'+v,h)}catch(e){}location.replace('arco.html#'+a)})('play','play');</script>
+<script>
+/* A visita direta sem fragmento, fora do ARCO e sem ?avulso, volta ao painel de Legal Operations. */
+(() => {
+  const busca = new URLSearchParams(location.search);
+  if (!location.hash && window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#legal-operations");
+})();
+</script>
 <meta name="robots" content="noindex">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GD0Q3Z4KQ9"></script>
@@ -18,23 +23,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ECHO | Playbook</title>
 <!-- i18n:alternates -->
-<link rel="canonical" href="https://christiancozta.github.io/play.html">
-<link rel="alternate" hreflang="pt-BR" href="https://christiancozta.github.io/play.html">
-<link rel="alternate" hreflang="en" href="https://christiancozta.github.io/en/play.html">
-<link rel="alternate" hreflang="x-default" href="https://christiancozta.github.io/play.html">
+<link rel="canonical" href="https://christiancozta.github.io/echo.html">
+<link rel="alternate" hreflang="pt-BR" href="https://christiancozta.github.io/echo.html">
+<link rel="alternate" hreflang="en" href="https://christiancozta.github.io/en/echo.html">
+<link rel="alternate" hreflang="x-default" href="https://christiancozta.github.io/echo.html">
 <!-- /i18n:alternates -->
 <meta name="description" content="ECHO: o playbook da metodologia. Manuais, SOPs e instrumentos para gabinete judicial, apresentados como partitura de regência: cada material é uma pauta, e os compassos são a ordem de utilização.">
 <meta property="og:title" content="ECHO | Playbook">
 <meta property="og:description" content="Manuais, SOPs e instrumentos para gabinete judicial. Showcase do acervo instrumental da metodologia de operações jurídicas ECHO.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://christiancozta.github.io/play.html">
+<meta property="og:url" content="https://christiancozta.github.io/echo.html">
 <meta name="theme-color" content="#2C2C2C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;700;800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Shantell+Sans:wght@300&display=swap" rel="stylesheet">
-<script>if(/[?&]partitura\b/.test(location.search))document.documentElement.classList.add('so-partitura');if(/[?&]empilha\b/.test(location.search))document.documentElement.classList.add('empilha');if(/[?&]vitrine\b/.test(location.search))document.documentElement.classList.add('vitrine')</script>
+<script>if(/[?&]partitura\b/.test(location.search))document.documentElement.classList.add('so-partitura');if(/[?&]empilha\b/.test(location.search))document.documentElement.classList.add('empilha')</script>
 <link rel="stylesheet" href="assets/arco/css/fonts.css?v=20261201-instrumentos" media="not all" id="eco-fontes">
-<link rel="stylesheet" href="assets/play/play.css?v=20261202-estante-repouso">
+<link rel="stylesheet" href="assets/play/play.css?v=arco-demo-v1">
 <link rel="icon" href="assets/play/favicon.svg" type="image/svg+xml">
 </head>
 <body class="partitura">
@@ -51,7 +56,7 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
 <svg class="sr" aria-hidden="true" focusable="false"><filter id="tinta" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -.62" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 
 <div class="maco">
-  <a class="clipe" href="arco.html#echo" target="_top" aria-label="Playbook ECHO: abrir a página-mãe">
+  <a class="clipe" href="arco.html#legal-operations" target="_top" aria-label="Playbook ECHO: abrir a página-mãe">
     <!-- Grampo de grampeador: a coroa de aço deitada sobre a folha, no canto, e as duas marcas onde as pernas atravessam o papel. -->
     <svg class="clipe-svg" viewBox="0 0 72 20" aria-hidden="true" focusable="false">
       <defs>
@@ -97,18 +102,7 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
   <section class="rosto" aria-label="Folha de rosto">
     <h1>ECHO</h1>
     <p class="rosto-sub">Showcase do playbook da metodologia ECHO para operações jurídicas</p>
-    <!-- Vitrine: no lugar do subtítulo, a definição. -->
-    <div class="vit-def"><p class="vit-def-t"><span>Metodologia de operações jurídicas</span></p><p class="vit-def-x">voltada a ambientes de alto volume, sob prazos e consistência. Organiza o trabalho jurídico em fluxos, critérios e procedimentos comuns.</p></div>
   </section>
-
-  <!-- Vitrine (play.html?vitrine): os números do ECHO e o pé onde play-vitrine.js põe o Explorar. -->
-  <dl class="vit-nums" aria-label="O ECHO em números">
-    <div class="vit-n"><dt>Ementário</dt><dd><b><span class="vit-mk">2.758</span></b><span class="vit-l">assuntos catalogados</span></dd></div>
-    <div class="vit-n"><dt>Acervo triado</dt><dd><b><span class="vit-mk">1.192</span></b><span class="vit-l">processos triados</span></dd></div>
-    <div class="vit-n"><dt>Taxonomia</dt><dd><b><span class="vit-mk">90,2%</span></b><span class="vit-l">102 assuntos em 10 categorias</span></dd></div>
-    <div class="vit-n"><dt>Precedentes</dt><dd><b><span class="vit-mk">631</span></b><span class="vit-l">temas catalogados</span></dd></div>
-  </dl>
-  <div class="vit-pe" id="vit-pe"></div>
 
   <section class="sistema" id="sistema" tabindex="-1" aria-label="Partitura do acervo">
     <div class="coluna" id="coluna" aria-hidden="true"></div>
@@ -266,7 +260,7 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
   <button type="button" class="eco-virada" data-eco-virar>Virar para o Montador →</button>
   <button type="button" class="eco-virada" data-eco-voltar>← Voltar à Partitura</button>
 </div>
-<script src="assets/play/play.js?v=20261202-estante-repouso"></script>
-<script src="assets/play/play-vitrine.js?v=20261124-marca"></script>
+<script src="assets/play/play.js?v=arco-demo-v1"></script>
+<script type="module" src="assets/play/echo-demo.js?v=20261209-isolamento"></script>
 </body>
 </html>

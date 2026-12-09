@@ -10484,8 +10484,7 @@ var ot = {
 	lens: "Lente",
 	underFire: "Minuta sob confronto",
 	result: "resultado",
-	tDoc: "Minuta sob confronto | caso 0012345",
-	tCta: "Continuar no CERNE"
+	tDoc: "Minuta sob confronto | caso 0012345"
 }, ht = {
 	back: "Back",
 	fwd: "Forward",
@@ -10572,8 +10571,7 @@ var ot = {
 	lens: "Lens",
 	underFire: "Draft under confrontation",
 	result: "result",
-	tDoc: "Draft under confrontation | case 0012345",
-	tCta: "Continue in CERNE"
+	tDoc: "Draft under confrontation | case 0012345"
 }, gt = () => pt() === "en" ? ht : mt, _t = () => pt() === "en" ? {
 	...ot,
 	...st
@@ -10876,10 +10874,8 @@ function Nt(e) {
 							"aria-hidden": !0,
 							className: "w-5 @3xl:w-8"
 						}),
-						/* @__PURE__ */ (0, L.jsx)("button", {
-							type: "button",
-							onClick: () => e.onChapter?.("CERNE"),
-							className: "min-h-8 border-b-2 border-transparent pb-1.5 pt-1 text-(--ink)/45 hover:text-(--ink)",
+						/* @__PURE__ */ (0, L.jsx)("span", {
+							className: "inline-flex min-h-8 items-center border-b-2 border-transparent pb-1.5 pt-1 text-(--ink)/45",
 							children: "CERNE"
 						}),
 						i && /* @__PURE__ */ (0, L.jsx)("button", {
@@ -11517,7 +11513,7 @@ function Xt() {
 		]
 	});
 }
-function Zt({ onChapter: e, onClose: t }) {
+function Zt({ onClose: t }) {
 	let n = gt(), r = yt(), i = (0, l.useMemo)(() => [...r.lentes.map((e) => ({
 		ia: `${n.contra}: ${e.contra}`,
 		extra: 6
@@ -11540,7 +11536,6 @@ function Zt({ onChapter: e, onClose: t }) {
 		rail: s,
 		eyebrow: o ? `${n.lens} ${s[a.k].num} | ${n.underFire}: ${r.tese}` : `${n.underFire} | ${n.result}`,
 		title: o ? o.nome : r.encaminhamento.nome,
-		onChapter: e,
 		onClose: t,
 		doc: {
 			label: n.tDoc,
@@ -11556,10 +11551,12 @@ function Zt({ onChapter: e, onClose: t }) {
 				l: o,
 				r: a
 			}) : /* @__PURE__ */ (0, L.jsx)(Xt, {})
-		}), a.fim && /* @__PURE__ */ (0, L.jsx)(Ft, {
-			text: r.fimNota,
-			cta: n.tCta,
-			onClick: () => e?.("CERNE")
+		}), a.fim && /* @__PURE__ */ (0, L.jsx)("div", {
+			className: "mt-[2px] flex flex-wrap items-center gap-3 bg-paper/[0.06] p-4 @3xl:p-5",
+			children: /* @__PURE__ */ (0, L.jsx)("p", {
+				className: "text-[0.84rem] text-paper/70",
+				children: r.fimNota
+			})
 		})] })
 	});
 }
@@ -11568,14 +11565,11 @@ function Zt({ onChapter: e, onClose: t }) {
 var Qt = (e) => {
 	let t = String(e || "").split("@")[0].toUpperCase();
 	return t === "RATIO" || t === "TROIA" ? t : "ATRIO";
-}, $t = null;
-function en({ inicio: e, fecha: t, troca: n }) {
+};
+function en({ inicio: e, fecha: t }) {
 	let [r, i] = (0, l.useState)(Qt(e));
-	(0, l.useEffect)(() => ($t = i, () => {
-		$t = null;
-	}), []);
 	let a = {
-		onChapter: (e) => e === "CERNE" ? n("cerne") : i(e),
+		onChapter: i,
 		onClose: t
 	};
 	return r === "ATRIO" ? /* @__PURE__ */ (0, L.jsx)(Ut, { ...a }, "A") : r === "RATIO" ? /* @__PURE__ */ (0, L.jsx)(Kt, { ...a }, "R") : /* @__PURE__ */ (0, L.jsx)(Zt, { ...a }, "T");
@@ -11585,12 +11579,12 @@ function tn() {
 	let e = document.createElement("style");
 	e.id = "arco-replays-fonte", e.textContent = `@font-face{font-family:"Mozilla Text";src:url("${new URL("../../fonts/mozilla-text-latin.woff2", "" + import.meta.url).href}") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}`, document.head.append(e);
 }
-function nn({ sup: e, inicio: t, fecha: n, troca: r, en: i }) {
+function nn({ sup: e, inicio: t, fecha: n, en: i }) {
 	tn();
 	let a = document.createElement("div");
-	a.style.cssText = "display:block;width:100%;height:100%", e.replaceChildren(a);
+	a.style.cssText = "display:block;width:100%;height:100%", a.tabIndex = -1, e.replaceChildren(a);
 	let o = a.attachShadow({ mode: "open" }), s = document.createElement("style");
-	s.textContent = d.replace(/:root/g, ":host") + "/* ARCO mobile R1: document visible in the existing replay; no timing changes. */\n:host { display:block; height:100%; container-type:inline-size; }\n@container (width < 48rem) {\n  .arco-replay-shell { height:100%; min-height:0; overflow:hidden; }\n  .arco-replay-shell > header { position:relative; top:auto; flex:none; padding-top:12px; }\n  .arco-replay-shell > header > div > div:first-child { justify-self:start; }\n  .arco-replay-shell > header nav { flex-wrap:wrap; overflow:visible; gap:0; }\n  .arco-replay-shell > header button { min-height:36px; }\n  .arco-replay-shell > header button:focus-visible { outline:1px solid var(--atrio); outline-offset:2px; }\n  .arco-replay-workspace { min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; align-content:start; gap:12px; padding-top:12px; padding-bottom:16px; }\n  .arco-replay-workspace > ol { order:-2; }\n  .arco-replay-workspace > ol button { height:24px; background-clip:content-box; padding-block:9px; }\n  .arco-replay-document { display:block; order:-1; min-width:0; }\n  .arco-replay-document > div { max-height:clamp(112px,30dvh,260px); overflow:auto; overscroll-behavior:contain; }\n  .arco-replay-document article { overflow-wrap:anywhere; }\n  .arco-replay-doc-toggle, .arco-replay-doc-overlay { display:none !important; }\n  .arco-replay-workspace main { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-workspace main dl { max-width:100%; }\n  .arco-replay-workspace main dl > * { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-shell > footer { position:relative; bottom:auto; flex:none; gap:8px; }\n  .arco-replay-shell > footer > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; }\n}\n/* ARCO D1 (01/12/2026): a superfície (.ld, overflow:hidden) é o contêiner de referência do cabeçalho sticky; top:var(--rail-h) o deslocava para dentro da própria superfície, cobrindo o topo da área de trabalho. A reprodução passa a ocupar exatamente a superfície, com rolagem própria em cada coluna; o documento ganha largura de objeto central. Dados, ordem e tempos inalterados. */\n.arco-replay-shell > header { top:0; }\n.arco-replay-workspace main .truncate { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }\n@container (width >= 48rem) {\n  .arco-replay-shell { height:100%; min-height:0; overflow:hidden; }\n  .arco-replay-shell > header, .arco-replay-shell > footer { position:relative; top:auto; bottom:auto; flex:none; }\n  .arco-replay-workspace { flex:1 1 auto; min-height:0; grid-template-rows:minmax(0,1fr); padding-bottom:0; }\n  .arco-replay-workspace:has(> aside) { grid-template-columns:minmax(0,11.5rem) minmax(0,1.2fr) minmax(21rem,1fr); }\n  .arco-replay-workspace:has(> aside)[class*='27rem'] { grid-template-columns:minmax(0,11.5rem) minmax(0,1.15fr) minmax(27rem,1fr); }\n  .arco-replay-workspace > ol, .arco-replay-workspace > main { max-height:100%; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(252,252,252,.22) transparent; }\n  .arco-replay-workspace > main { padding-right:6px; padding-bottom:24px; }\n  .arco-replay-document { display:flex; flex-direction:column; min-height:0; max-height:100%; padding-bottom:24px; }\n  .arco-replay-document > div { flex:1 1 auto; min-height:0; max-height:none; overscroll-behavior:contain; scrollbar-width:thin; }\n  .arco-replay-document > p { flex:none; }\n}\n";
+	s.textContent = d.replace(/:root/g, ":host") + "/* ARCO mobile R1: document visible in the existing replay; no timing changes. */\n:host { display:block; height:100%; container-type:inline-size; }\n@container (width < 48rem) {\n  .arco-replay-shell { height:100%; min-height:0; overflow:hidden; }\n  .arco-replay-shell > header { position:relative; top:auto; flex:none; padding-top:12px; }\n  .arco-replay-shell > header > div > div:first-child { justify-self:start; }\n  .arco-replay-shell > header nav { flex-wrap:wrap; overflow:visible; gap:0; }\n  .arco-replay-shell > header button { min-height:36px; }\n  .arco-replay-shell > header button:focus-visible { outline:1px solid var(--atrio); outline-offset:2px; }\n  .arco-replay-workspace { min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; align-content:start; gap:12px; padding-top:12px; padding-bottom:16px; }\n  .arco-replay-workspace > ol { order:-2; }\n  .arco-replay-workspace > ol button { height:24px; background-clip:content-box; padding-block:9px; }\n  .arco-replay-document { display:block; order:-1; min-width:0; }\n  .arco-replay-document > div { max-height:clamp(112px,calc(var(--host-height, 100dvh) * .30),260px); overflow:auto; overscroll-behavior:contain; }\n  .arco-replay-document article { overflow-wrap:anywhere; }\n  .arco-replay-doc-toggle, .arco-replay-doc-overlay { display:none !important; }\n  .arco-replay-workspace main { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-workspace main dl { max-width:100%; }\n  .arco-replay-workspace main dl > * { min-width:0; overflow-wrap:anywhere; }\n  .arco-replay-shell > footer { position:relative; bottom:auto; flex:none; gap:8px; }\n  .arco-replay-shell > footer > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; }\n}\n/* ARCO D1 (01/12/2026): a superfície (.ld, overflow:hidden) é o contêiner de referência do cabeçalho sticky; top:var(--rail-h) o deslocava para dentro da própria superfície, cobrindo o topo da área de trabalho. A reprodução passa a ocupar exatamente a superfície, com rolagem própria em cada coluna; o documento ganha largura de objeto central. Dados, ordem e tempos inalterados. */\n.arco-replay-shell > header { top:0; }\n.arco-replay-workspace main .truncate { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }\n@container (width >= 48rem) {\n  .arco-replay-shell { height:100%; min-height:0; overflow:hidden; }\n  .arco-replay-shell > header, .arco-replay-shell > footer { position:relative; top:auto; bottom:auto; flex:none; }\n  .arco-replay-workspace { flex:1 1 auto; min-height:0; grid-template-rows:minmax(0,1fr); padding-bottom:0; }\n  .arco-replay-workspace:has(> aside) { grid-template-columns:minmax(0,11.5rem) minmax(0,1.2fr) minmax(21rem,1fr); }\n  .arco-replay-workspace:has(> aside)[class*='27rem'] { grid-template-columns:minmax(0,11.5rem) minmax(0,1.15fr) minmax(27rem,1fr); }\n  .arco-replay-workspace > ol, .arco-replay-workspace > main { max-height:100%; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(252,252,252,.22) transparent; }\n  .arco-replay-workspace > main { padding-right:6px; padding-bottom:24px; }\n  .arco-replay-document { display:flex; flex-direction:column; min-height:0; max-height:100%; padding-bottom:24px; }\n  .arco-replay-document > div { flex:1 1 auto; min-height:0; max-height:none; overscroll-behavior:contain; scrollbar-width:thin; }\n  .arco-replay-document > p { flex:none; }\n}\n";
 	let c = document.createElement("div");
 	c.style.height = "100%";
 	o.append(s, c);
@@ -11599,8 +11593,7 @@ function nn({ sup: e, inicio: t, fecha: n, troca: r, en: i }) {
 		value: f,
 		children: /* @__PURE__ */ (0, L.jsx)(en, {
 			inicio: t,
-			fecha: n,
-			troca: r
+			fecha: n
 		})
 	}));
 	/* ARCO D1: o documento acompanha a marcação. A cada etapa, a folha volta ao
@@ -11621,7 +11614,6 @@ function nn({ sup: e, inicio: t, fecha: n, troca: r, en: i }) {
 	}, v = new MutationObserver(() => { h || (h = requestAnimationFrame(_)); });
 	v.observe(o, { childList: !0, subtree: !0, characterData: !0, attributes: !0, attributeFilter: ["class"] });
 	return {
-		vai: (e) => $t?.(Qt(e)),
 		foca: () => a.focus({ preventScroll: !0 }),
 		destroi: () => { v.disconnect(), h && cancelAnimationFrame(h), l.unmount(); }
 	};

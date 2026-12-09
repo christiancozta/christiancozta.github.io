@@ -1,10 +1,12 @@
 /* ECHO: o playbook a partir do metrônomo. Em repouso, o metrônomo, entre
    "Abrir partitura" e "Abrir montador" (o balanço é de arco-metronomo.js). O
    clique num botão abre um modal em que a folha sai do botão e cresce até a
-   tela. Só então o PLAY (play.html?estante) é carregado. As abas trocam a
+   tela. Só então o ECHO é carregado. As abas trocam a
    vista do PLAY (partitura em folha única, montador em duas folhas, o
    desdobramento dela). Ao fechar, a folha volta ao botão e o PLAY é
    descarregado. */
+import { embed } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
+
 (() => {
   "use strict";
   const raiz = document.querySelector("[data-hm-partitura]");
@@ -31,8 +33,9 @@
   const FOLGA = 16;            /* margem da folha aberta */
   const LEGIVEL = 0.72;        /* abaixo desta escala, o quadro fixo fica ilegível */
 
-  let pendente;
-  let ligada;
+  let vistaAtual;
+  let link;
+  let pronta;
   let modo = "";
 
   function marca(vista) {
@@ -44,19 +47,10 @@
     });
   }
 
-  function embutido() {
-    const doc = quadro.contentDocument;
-    return doc?.documentElement.classList.contains("echo-embutido") ? doc : null;
-  }
-
   function mostra(vista) {
+    vistaAtual = vista;
     marca(vista);
-    const doc = embutido();
-    if (!doc) { pendente = vista; return; }
-    const janela = quadro.contentWindow;
-    const montador = doc.body.classList.contains("com-camada");
-    if (vista === "montador" && !montador) janela.location.hash = "templates";
-    if (vista === "partitura" && montador) janela.location.hash = "";
+    if (pronta) link.send("view", vista);
   }
 
   abas.forEach((aba, i) => {
@@ -70,28 +64,6 @@
       mostra(abas[destino].dataset.vista);
     });
   });
-
-  /* O modo do PLAY acompanha o enquadramento: quadro fixo ou folha que rola. */
-  function ajustaDoc() {
-    const doc = embutido();
-    if (doc) doc.documentElement.classList.toggle("echo-quadro", modo === "quadro");
-  }
-
-  function liga() {
-    const doc = embutido();
-    if (!doc || doc === ligada) return;
-    ligada = doc;
-    ajustaDoc();
-    quadro.contentWindow.addEventListener("play:estante", () => {
-      marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
-    });
-    if (pendente) {
-      mostra(pendente);
-      pendente = undefined;
-    } else {
-      marca(doc.body.classList.contains("com-camada") ? "montador" : "partitura");
-    }
-  }
 
   /* ---------- enquadramento: a folha, sem a estante ---------- */
   function px(v) { return Math.round(v * 100) / 100 + "px"; }
@@ -122,7 +94,7 @@
     s.setProperty("--zw", px(zw));
     s.setProperty("--zh", px(zh));
     modal.dataset.modo = modo;
-    ajustaDoc();
+    if (pronta) link.send("format", modo);
   }
 
   /* A retícula do palco continua a da página: mesma origem, já rolada. */
@@ -172,22 +144,28 @@
   async function abre(vista = "partitura", el) {
     if (modal.open) return;
     origem = el && el.tagName === "BUTTON" ? el : botoes[0];
-    marca(vista);
-    pendente = vista === "montador" ? "montador" : undefined;
+    mostra(vista);
     alinhaReticula();
     modal.showModal();
     trava(true);
     enquadra();
     modal.dataset.anima = "abre";
     botoes.forEach(b => b.setAttribute("aria-expanded", String(b === origem)));
-    if (!quadro.getAttribute("src") || quadro.getAttribute("src") === "about:blank") {
-      quadro.removeAttribute("data-pronto");
-      ligada = undefined;
-      quadro.src = quadro.dataset.src;
-    }
+    link = embed(quadro, quadro.dataset.src, (tipo, valor) => {
+      if (fechando) return;
+      if (tipo === "ready") {
+        pronta = true;
+        link.send("format", modo);
+        link.send("view", vistaAtual);
+        quadro.dataset.pronto = "";
+      }
+      if (tipo === "view") { vistaAtual = valor; marca(valor); }
+      if (tipo === "close") fecha();
+    });
     await voo(false);
+    if (!modal.open || fechando) return;
     delete modal.dataset.anima;
-    (abas.find(a => a.dataset.vista === vista) || abas[0]).focus({ preventScroll: true });
+    (abas.find(a => a.dataset.vista === vistaAtual) || abas[0]).focus({ preventScroll: true });
   }
 
   let fechando = false;
@@ -195,14 +173,16 @@
     if (!modal.open || fechando) return;
     fechando = true;
     modal.dataset.anima = "fecha";
+    link.send("stop");
     await voo(true);
     caixa.getAnimations().forEach(a => a.cancel());
     modal.close();
     delete modal.dataset.anima;
     trava(false);
     quadro.removeAttribute("data-pronto");
-    quadro.src = "about:blank";
-    ligada = undefined;
+    link.dispose();
+    pronta = false;
+    quadro.removeAttribute("src");
     botoes.forEach(b => b.setAttribute("aria-expanded", "false"));
     origem?.focus({ preventScroll: true });
     fechando = false;
@@ -222,8 +202,4 @@
   gatilhos.forEach(g => g.addEventListener("click", () => abre(g.dataset.vista || "partitura", g)));
   raiz.querySelector("[data-hm-part-fecha]").addEventListener("click", fecha);
   addEventListener("resize", enquadra, { passive: true });
-  quadro.addEventListener("load", () => {
-    if (embutido()) quadro.dataset.pronto = "";
-    liga();
-  });
 })();
