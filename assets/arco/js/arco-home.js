@@ -841,7 +841,7 @@
   function go(id, {push = true, focus = null} = {}){
     const target = isHomeTarget(id);
     if (!target) return;
-    if (push && location.hash !== "#" + id) history.pushState({view:"home"}, "", "#" + id);
+    if (push && location.hash !== "#" + id) history.pushState({view:"home"}, "", location.pathname + location.search + "#" + id);
     target.scrollIntoView({block:"start", behavior: reduce ? "instant" : "smooth"});
     if (focus) focus.focus({preventScroll:true});
   }

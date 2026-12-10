@@ -72,7 +72,7 @@
     const hash = location.hash.slice(1);
     const alias = aliases.get(hash);
     const alvo = document.getElementById(alias || hash);
-    if (alias) history.replaceState(history.state, "", "#" + alias);
+    if (alias) history.replaceState(history.state, "", location.pathname + location.search + "#" + alias);
     if (alvo) {
       alvo.scrollIntoView({ block:"start", behavior:"instant" });
       stage.focus({ preventScroll:true });
@@ -116,7 +116,7 @@
   document.querySelectorAll("[data-anchor]").forEach(el =>
     el.addEventListener("click", () => {
       const id = el.dataset.anchor;
-      if (location.hash !== "#" + id) history.pushState({view:"home"}, "", "#" + id);
+      if (location.hash !== "#" + id) history.pushState({view:"home"}, "", location.pathname + location.search + "#" + id);
       const target = document.getElementById(id);
       target?.scrollIntoView({block:"start", behavior: reduce ? "auto" : "smooth"});
     }));

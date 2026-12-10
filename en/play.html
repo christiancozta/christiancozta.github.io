@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="x-default" href="https://christiancozta.github.io/play.html">
 <!-- /i18n:alternates -->
 <script>
-const demo = location.hash || [...new URLSearchParams(location.search).keys()].some(key => key !== "vitrine");
-location.replace(demo ? "echo.html" + location.search + location.hash : "arco.html#legal-operations");
+const demo = location.hash || [...new URLSearchParams(location.search).keys()].some(key => !["vitrine","analytics","utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"].includes(key));
+((destination)=>{const next=new URL(destination,location.href);const incoming=new URLSearchParams(location.search);for(const k of ["analytics","utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"])if(incoming.has(k)&&!next.searchParams.has(k))next.searchParams.set(k,incoming.get(k));window.__arcoRedirecting=true;location.replace(next.href);})(demo ? "echo.html" + location.search + location.hash : "arco.html#legal-operations");
 </script>
 </head>
 <body><a href="arco.html#legal-operations">ECHO</a></body>

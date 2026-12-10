@@ -9,10 +9,11 @@
 /* Fragmentos vão à mesa dos 17 atos. A visita direta, fora do ARCO e sem ?avulso, volta ao painel de AI Governance. */
 (() => {
   const busca = new URLSearchParams(location.search);
-  if (location.hash) location.replace("cerne-mesa.html" + location.hash);
-  else if (window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#ai-governance");
+  if (location.hash) ((destination)=>{const next=new URL(destination,location.href);const incoming=new URLSearchParams(location.search);for(const k of ["analytics","utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"])if(incoming.has(k)&&!next.searchParams.has(k))next.searchParams.set(k,incoming.get(k));window.__arcoRedirecting=true;location.replace(next.href);})("cerne-mesa.html" + location.hash);
+  else if (window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) ((destination)=>{const next=new URL(destination,location.href);const incoming=new URLSearchParams(location.search);for(const k of ["analytics","utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"])if(incoming.has(k)&&!next.searchParams.has(k))next.searchParams.set(k,incoming.get(k));window.__arcoRedirecting=true;location.replace(next.href);})("arco.html#ai-governance");
 })();
 </script>
+<script src="/assets/arco/js/arco-analytics-bootstrap.js?v=20261210-v2"></script>
 <title>CERNE</title>
 <!-- i18n:alternates -->
 <link rel="canonical" href="https://christiancozta.github.io/en/cerne.html">
