@@ -35,7 +35,7 @@ function fala(txt, cls = "") {
   return { html: `<p class="pt-fala ${cls}" data-at="0">${ws.join(" ")}</p>`, ms: t + 500 };
 }
 const sem = (s) => String(s).replace(/RI_(\d\d)/g, "$1");
-const rot = (txt, sq = false, extra = "") => `<p class="pt-rot" ${extra}>${sq ? '<i class="pt-sq" aria-hidden="true"></i>' : ""}${esc(txt)}</p>`;
+const rot = (txt, sq = false, cls = "") => `<p class="pt-rot ${cls}">${sq ? '<i class="pt-sq" aria-hidden="true"></i>' : ""}${esc(txt)}</p>`;
 
 export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   const L = en ? EN : PT;
@@ -136,9 +136,9 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
       <tbody>${estado === "surge" ? ordem.map(() => '<tr class="vaga"><td><br></td><td><br></td></tr>').join("") : cofreLinhas}</tbody></table>
       ${estado === "fecha" ? `<p class="pa-nota" data-ate="1">${esc(A.cofreSub)}</p><p class="pa-nota" data-at="1">${esc(u.vaultClosed)}</p>` : `<p class="pa-nota">${esc(A.cofreSub)}</p>`}</div>`;
     let fora = "";
-    if (i === 1) fora = `${rot(u.aFound7, false, 'class="pt-rot pa-aba"')}<ul class="pa-chips" data-at="1">${ordem.map((key, n) => chip(key, n, "loc")).join("")}</ul>`;
-    if (i === 3) fora = `${rot(u.aOrigOut, false, 'class="pt-rot pa-aba"')}<ul class="pa-chips sai" data-at="1">${ordem.map((key, n) => chip(key, n)).join("")}</ul>`;
-    if (i === 4) fora = `${rot(u.aOrigOut, false, 'class="pt-rot pa-aba"')}<ul class="pa-chips">${ordem.map((key, n) => chip(key, n)).join("")}</ul>${cofre("surge")}`;
+    if (i === 1) fora = `${rot(u.aFound7, false, "pa-aba")}<ul class="pa-chips" data-at="1">${ordem.map((key, n) => chip(key, n, "loc")).join("")}</ul>`;
+    if (i === 3) fora = `${rot(u.aOrigOut, false, "pa-aba")}<ul class="pa-chips sai" data-at="1">${ordem.map((key, n) => chip(key, n)).join("")}</ul>`;
+    if (i === 4) fora = `${rot(u.aOrigOut, false, "pa-aba")}<ul class="pa-chips">${ordem.map((key, n) => chip(key, n)).join("")}</ul>${cofre("surge")}`;
     if (i === 5) fora = cofre("enche");
     if (i === 6) fora = cofre("fecha");
     if (i >= 7) fora = `<div class="pa-backend ${i === 7 ? "desce" : ""}" ${i === 7 ? 'data-at="1"' : ""}><p class="pt-rot pa-aba">Backend</p>
