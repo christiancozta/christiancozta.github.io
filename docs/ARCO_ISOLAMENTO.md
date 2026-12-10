@@ -51,7 +51,7 @@ O reset de incorporação ocorre pelo descarte da instância e uma nova URL ao r
 | Área | Arquivos e destino |
 | --- | --- |
 | Apresentação | `arco.html`, `arco-shell.js`, `arco-home.js`, `arco-partitura.js`, `arco.css`, `arco-home.css` e `repouso.css`. `arco-demonstracoes.js` coordena as superfícies do relógio e do foróptero. |
-| Execução do ATRIO | `atrio.html` e `atrio-demo.js`. `demonstracao.js` mantém a adaptação visual do artefato `replays.js`. |
+| Execução do ATRIO | `atrio.html` e `atrio-demo.js`. `demonstracao.js` é o motor da reprodução (três campos, desde 10/12/2026), com estilo em `partida.css` e conteúdo em `partida-dados.js`. |
 | Execução do CERNE | `cerne.html`, `cerne-demo.js`, `cerne-casos.js`, `cerne-replay.js`, `cerne.js`, `cerne-historicos.js`, `demonstracao.css` e `cerne.css`. `cerne-lentes.js` ficou com a apresentação do foróptero. O replay retém o formato público da rodada e o Rastro. |
 | Execução do ECHO | `echo.html`, `echo-demo.js`, fontes do build em `assets/play/fonte/build/` e saída `play.js` e `play.css`. `play.html` tornou-se um redirecionador leve. |
 | Apoio | `demo-frame.js`, `pagina.css`, variantes EN e catálogos i18n. |

@@ -1,5 +1,18 @@
 # Demonstração de Legal Engineering (ATRIO → RATIO → TROIA) e o 4º estado (CERNE)
 
+## Desenho atual: três campos (10/12/2026)
+
+`replays.js` (artefato compilado do laboratório) foi substituído por um motor próprio, sem framework: `demonstracao.js` (motor), `partida.css` (estilo) e `partida-dados.js` (conteúdo PT e EN, extraído sem alteração do artefato anterior). O contrato com o ARCO (`demo-frame.js`, mensagens `open`, `stop`, `focus`, `layout`, `ready`, `close`, `face`) não mudou.
+
+- Cada módulo tem campo, cor e código de leitura próprios; a paleta é a mesma (#2C2C2C, #FCFCFC, terracota do ATRIO). Papel é registro, grafite é processamento.
+- ATRIO, a antessala: chão terracota com a retícula da home, documento fixo, cofre e backend em grafite. Índice em 3 × 3, as nove casas do rei.
+- RATIO, o tabuleiro: chão grafite, relógio IA | Humano, coluna de seis casas (a linha da rainha). A jogada da IA (Martian Mono) e a resposta humana registrada (papel) dividem a tela fixa; no Parecer, as rotas não seguidas aparecem como variantes.
+- TROIA, o tabuleiro virado: chão papel, fileiras quadriculadas em cima e embaixo, minuta ao lado com o trecho marcado, julgadores em casas (terracota derruba, hachura não derruba). Índice no salto do cavalo.
+- Troca de módulo: batida do relógio (ATRIO → RATIO) e giro do tabuleiro (RATIO → TROIA), seguidos da abertura do capítulo. O sinal `face` agora acompanha quem age (IA ou humano), não apenas a troca de etapa.
+- Mantidos: avanço automático, pausar e retomar, retroceder e avançar, índice clicável, teclado (espaço, setas, Esc), pausa fora de vista, movimento reduzido, revelação por palavras (5 por segundo) e a rolagem da folha até o trecho confrontado.
+
+## Registro histórico
+
 > Registro histórico do desenho da demonstração anterior ao isolamento. Consulte [a arquitetura atual](ARCO_ISOLAMENTO.md) para integração, rotas e execução.
 
 Substitui a jornada gamificada (tabuleiro, peças, registradora, escolhas certas e erradas). A metáfora fica no repouso; o raciocínio assume o movimento.
