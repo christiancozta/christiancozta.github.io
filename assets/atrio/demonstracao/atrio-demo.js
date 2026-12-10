@@ -1,5 +1,5 @@
-import { acceptHost } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
-import { cria } from "./demonstracao.js?v=20261210-tabuleiro-2";
+import { acceptHost } from "../../shared/js/demo-frame.js?v=20261210-analytics-v2";
+import { cria } from "./demonstracao.js?v=20261210-analytics-v2";
 
 const sup = document.querySelector(".ld-sup");
 const controles = document.querySelector(".demo-controls");

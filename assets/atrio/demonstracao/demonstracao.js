@@ -245,6 +245,7 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   }
 
   /* ---------- motor ---------- */
+  const telemetry=(kind,id,mode,module)=>window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind,id,mode,module}}));
   function desenha(p, pleno) {
     const { cap, i } = T[p];
     pos = p; k = 0; t = 0; fim = false;
@@ -290,18 +291,20 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
     if (t < beats[k]) return;
     t = 0; k += 1;
     if (k < beats.length) { aplica(); return; }
-    if (pos === T.length - 1) { fim = true; tocando = false; rotulo(); return; }
+    if (pos === T.length - 1) { fim = true; tocando = false; rotulo(); telemetry('complete','terminal','automatic','troia'); return; }
     vai(pos + 1);
   }
-  async function vai(p, { pleno = !tocando } = {}) {
+  async function vai(p, { pleno = !tocando, manual = false } = {}) {
     if (ocupado) return;
     p = Math.max(0, Math.min(T.length - 1, p));
     const inicio = !campo.firstElementChild;
+    const registra = () => telemetry('progress','phase-'+p,manual?'manual':'automatic',T[p].cap.toLowerCase());
     if ((inicio || T[p].cap !== T[pos].cap) && !pleno) {
       ocupado = true;
       raiz.classList.add("coberto");
       await cobre(inicio ? null : T[pos].cap, T[p].cap);
       desenha(p, false);
+      registra();
       await espera(reduz ? 700 : 1000);
       $(".pt-abre").classList.replace("vai", "sai");
       await espera(reduz ? 0 : 420);
@@ -311,6 +314,7 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
       return;
     }
     desenha(p, pleno);
+    registra();
   }
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   async function cobre(de, para) {
@@ -331,25 +335,25 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   raiz.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || !raiz.contains(b)) return;
-    if (b.dataset.ir) return vai(+b.dataset.ir, { pleno: !tocando });
-    if (b.dataset.cap) return vai(primeiro(b.dataset.cap), { pleno: !tocando });
+    if (b.dataset.ir) return vai(+b.dataset.ir, { pleno: !tocando, manual: true });
+    if (b.dataset.cap) return vai(primeiro(b.dataset.cap), { pleno: !tocando, manual: true });
     const ac = b.dataset.ac;
     if (ac === "close") return fecha();
-    if (ac === "back") return vai(pos - 1, { pleno: !tocando });
-    if (ac === "fwd") return vai(pos + 1, { pleno: !tocando });
+    if (ac === "back") return vai(pos - 1, { pleno: !tocando, manual: true });
+    if (ac === "fwd") return vai(pos + 1, { pleno: !tocando, manual: true });
     if (ac === "toggle") alterna();
   });
   function alterna() {
     auto = false;
-    if (fim) { tocando = true; fim = false; rotulo(); return vai(0, { pleno: false }); }
+    if (fim) { telemetry('restart','restart','manual','atrio'); tocando = true; fim = false; rotulo(); return vai(0, { pleno: false, manual: true }); }
     tocando = !tocando;
     if (tocando && raiz.classList.contains("pleno")) desenha(pos, false);
     rotulo();
   }
   raiz.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); fecha(); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); vai(pos + 1, { pleno: !tocando }); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); vai(pos - 1, { pleno: !tocando }); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); vai(pos + 1, { pleno: !tocando, manual: true }); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); vai(pos - 1, { pleno: !tocando, manual: true }); }
     else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); alterna(); }
   });
   const pausaAuto = (fora) => {

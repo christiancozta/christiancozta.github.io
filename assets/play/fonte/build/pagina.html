@@ -5,20 +5,11 @@
 /* A visita direta sem fragmento, fora do ARCO e sem ?avulso, volta ao painel de Legal Operations. */
 (() => {
   const busca = new URLSearchParams(location.search);
-  if (!location.hash && window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) location.replace("arco.html#legal-operations");
+  if (!location.hash && window.top === window.self && !busca.has("arco-frame") && !busca.has("avulso")) ((destination)=>{const next=new URL(destination,location.href);const incoming=new URLSearchParams(location.search);for(const k of ["analytics","utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"])if(incoming.has(k)&&!next.searchParams.has(k))next.searchParams.set(k,incoming.get(k));window.__arcoRedirecting=true;location.replace(next.href);})("arco.html#legal-operations");
 })();
 </script>
 <meta name="robots" content="noindex">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GD0Q3Z4KQ9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  /* na home do ARCO (vitrine ou partitura inteira) a folha à vista não é visita */
-  if (!/[?&](vitrine|inteira|estante)\b/.test(location.search)) gtag('config', 'G-GD0Q3Z4KQ9');
-</script>
+<script src="/assets/arco/js/arco-analytics-bootstrap.js?v=20261210-v2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ECHO | Playbook</title>
@@ -261,6 +252,6 @@ FINISH: unreviewed and undocumented is unfinished; DESIGN.md registra este siste
   <button type="button" class="eco-virada" data-eco-voltar>← Voltar à Partitura</button>
 </div>
 <script src="assets/play/play.js?v=arco-demo-v1"></script>
-<script type="module" src="assets/play/echo-demo.js?v=20261209-isolamento"></script>
+<script type="module" src="assets/play/echo-demo.js?v=20261210-analytics-v2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { acceptHost } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
+import { acceptHost } from "../../shared/js/demo-frame.js?v=20261210-analytics-v2";
 import { PADRAO } from "./cerne-casos.js?v=20261209-isolamento";
 
 const sup = document.querySelector(".ld-sup");
@@ -37,8 +37,8 @@ function fecha() {
 }
 
 async function prepara(id) {
-  if (id === PADRAO) return { motor: await import("../../atrio/demonstracao/cerne-replay.js?v=20261209-isolamento") };
-  const motor = await import("./cerne-historicos.js?v=20261209-isolamento");
+  if (id === PADRAO) return { motor: await import("../../atrio/demonstracao/cerne-replay.js?v=20261210-analytics-v2") };
+  const motor = await import("./cerne-historicos.js?v=20261210-analytics-v2");
   return { motor, dados: await motor.carrega(id) };
 }
 

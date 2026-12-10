@@ -155,7 +155,7 @@ function monta(doc, d, en, fecha) {
     textoAto.focus({ preventScroll: true });
   }
 
-  $("#btnAto").addEventListener("click", () => mostraAto());
+  $("#btnAto").addEventListener("click", () => { telemetry("interaction","source-document","manual"); mostraAto(); });
   $("#docFechar").addEventListener("click", () => dlg.close());
   $("#docAnt").addEventListener("click", () => ir(pagina - 1));
   $("#docProx").addEventListener("click", () => ir(pagina + 1));
@@ -185,8 +185,8 @@ function monta(doc, d, en, fecha) {
     for (const [k, v] of Object.entries({ viewBox: "0 0 16 16", width: "16", height: "16", "aria-hidden": "true" })) seta.setAttribute(k, v);
     path.setAttribute("d", "M6 3.5L10.5 8L6 12.5"); path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "2.2");
     seta.append(path); tog.prepend(seta);
-    ver.addEventListener("click", () => mostraAto(q.paragrafo));
-    tog.addEventListener("click", () => { trecho.hidden = !trecho.hidden; tog.setAttribute("aria-expanded", String(!trecho.hidden)); });
+    ver.addEventListener("click", () => { telemetry("interaction","source-excerpt","manual"); mostraAto(q.paragrafo); });
+    tog.addEventListener("click", () => { trecho.hidden = !trecho.hidden; if (!trecho.hidden) telemetry("interaction","finding","manual"); tog.setAttribute("aria-expanded", String(!trecho.hidden)); });
     $("#pqs").append(h("li", { class: "pq" }, h("span", { class: "n" }, String(q.n)),
       h("div", { class: "meta" }, h("span", { class: "est" }, par)), h("p", { class: "tx", lang: "pt-BR" }, q.texto), tog, trecho));
   }
@@ -263,7 +263,9 @@ function monta(doc, d, en, fecha) {
     slip.classList.add("mk");
   }
 
-  function conclui() {
+  const telemetry=(kind,id,mode)=>window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind,id,mode,module:"cerne"}}));
+  function conclui(mode = "automatic") {
+    if (!concluida) telemetry("complete","terminal",mode);
     win.cancelAnimationFrame(raf);
     tocando = pausa = false;
     concluida = true;
@@ -343,8 +345,8 @@ function monta(doc, d, en, fecha) {
     if (!pausa) { anterior = win.performance.now(); raf = win.requestAnimationFrame(quadro); }
     render(); controles();
   });
-  $("#btnSkip").addEventListener("click", () => { conclui(); $("#btnPlay").focus(); });
-  $("#btnPlay").addEventListener("click", () => { inicia(); (reduz.matches ? $("#btnPlay") : $("#btnPause")).focus(); });
+  $("#btnSkip").addEventListener("click", () => { conclui("skip"); $("#btnPlay").focus(); });
+  $("#btnPlay").addEventListener("click", () => { telemetry("restart","restart","manual"); inicia(); (reduz.matches ? $("#btnPlay") : $("#btnPause")).focus(); });
   $("#btnFechar").addEventListener("click", () => fecha());
   op.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dlg.open) fecha(); });
   inicia();

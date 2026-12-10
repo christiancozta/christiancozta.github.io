@@ -225,6 +225,7 @@ export function cria({ sup, en, inicio, fecha }) {
     opLinha.textContent = CE.linha;
     contador.textContent = U.etapa + " " + dois(k + 1) + " / " + dois(PASSOS.length);
     avisa();
+    window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind:"progress",id:"phase-"+k,mode:"automatic",module:"cerne"}}));
   }
   function poeModo(m) {
     modo = m;
@@ -283,6 +284,7 @@ export function cria({ sup, en, inicio, fecha }) {
 
   let saltado = false;
   function termina() {
+    window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind:"complete",id:"terminal",mode:saltado?"skip":"automatic",module:"cerne"}}));
     continua = null;
     poeModo("fim");
     const nota = saltado;
@@ -367,6 +369,7 @@ export function cria({ sup, en, inicio, fecha }) {
   /* ---------- controles ---------- */
   function vai(k) {
     k = Math.max(0, Math.min(fim, k));
+    window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind:"interaction",id:"phase-"+k,mode:"manual",module:"cerne"}}));
     if (modo === "pausado") { mostraPronto(k); return; }
     poeModo("tocando");
     roda(k, true);
@@ -395,7 +398,7 @@ export function cria({ sup, en, inicio, fecha }) {
     else tempo.retoma();
   }
   function alterna() {
-    if (modo === "fim") { poeModo("tocando"); roda(0, true); return; }
+    if (modo === "fim") { window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind:"restart",id:"restart",mode:"manual",module:"cerne"}})); poeModo("tocando"); roda(0, true); return; }
     if (modo === "pausado") retoma(); else pausa(false);
   }
 

@@ -1,5 +1,5 @@
 /* Apresentação das superfícies entre os painéis e na retícula do ARCO. */
-import { embed } from "../../shared/js/demo-frame.js?v=20261209-isolamento";
+import { embed } from "../../shared/js/demo-frame.js?v=20261210-analytics-v2";
 import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js?v=20261209-isolamento";
 import { preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261209-isolamento";
 

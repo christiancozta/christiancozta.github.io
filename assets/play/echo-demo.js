@@ -1,4 +1,4 @@
-import { acceptHost } from "../shared/js/demo-frame.js?v=20261209-isolamento";
+import { acceptHost } from "../shared/js/demo-frame.js?v=20261210-analytics-v2";
 
 const root = document.documentElement;
 function view() {
