@@ -2576,16 +2576,23 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
    texto, fora do fluxo (não empurram nada) e não se movem. GABINETE fica
    acima do primeiro texto e ACERVO sai da direita dele, desalinhadas e
    vazando a margem;
-   DECISÕES, da direita do texto do ATRIO, no meio dele; GOVERNANÇA, a única
-   que não traduz, no vão do interlúdio do meio, com o sinal no eixo */
+   DECISÕES, da direita do texto do ATRIO, no meio dele; ASSOCIAÇÃO ≠
+   CAUSALIDADE, no vão do interlúdio do meio, com o sinal no eixo */
 .hm-ins{ position:absolute; z-index:0; margin:0; pointer-events:none; }
-.hm-es .hm-ins__l{
+.hm-es .hm-ins__l,
+.hm-fund .hm-ins__l{
   display:block; margin:0; white-space:nowrap;
   font-family:"Schibsted Grotesk", var(--f-body); font-weight:700; text-transform:uppercase;
   font-size:var(--ins-fs, calc(var(--cell) * .27)); line-height:1; letter-spacing:-.01em;
   color:rgba(44,44,44,.07); text-box:trim-both cap alphabetic;
 }
-.hm-es .hm-ins__l .hm-eq__x{ margin:0 .42em; }
+.hm-es .hm-ins__l .hm-eq__x,
+.hm-fund .hm-ins__l .hm-eq__x{ margin:0 .42em; }
+/* Fundamento: inscrição na linha do título, fora do fluxo, na mesma voz do Rastro. */
+.hm-fund__head{ position:relative; align-self:flex-start; width:max-content; }
+.hm-fund__head .hm-fund__t{ margin:0; }
+.hm-ins--fund{ left:calc(100% + var(--cell) * .22); bottom:0; }
+.hm-ins--fund .hm-eq__x{ color:rgba(79,107,255,.07); }
 /* GABINETE pousa logo acima da primeira linha (o texto começa 20px abaixo
    do topo do bloco, no padding de .hm-es__tx) */
 .hm-ins--cab{ top:20px; right:calc(var(--cell) * -.55); transform:translateY(calc(-100% - var(--cell) * .06)); }
