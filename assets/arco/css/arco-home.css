@@ -1905,23 +1905,23 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* "Errar não é só humano.": como na página do CERNE, o "não" e o "só"
    entram depois, quando o bloco chega à tela. Sem JS ou com movimento
    reduzido, a frase já aparece inteira (o script só arma a animação). */
-.hm-res__q .hm-ins{ display:inline-grid; grid-template-columns:1fr; vertical-align:bottom; }
-.hm-res__q .hm-ins > span{ min-width:0; overflow:hidden; white-space:nowrap; }
-.hm-res__q .hm-ins em{ display:inline-block; padding-left:.24em; font-style:italic; color:var(--cerne); }
-.hm-res--cerne.is-armada .hm-ins{ grid-template-columns:0fr; }
-.hm-res--cerne.is-armada .hm-ins em{ opacity:0; }
-.hm-res--cerne.is-vista .hm-ins--1{ animation:hm-abre .9s var(--ease) 1.2s forwards; }
-.hm-res--cerne.is-vista .hm-ins--1 em{ animation:hm-fundo 1.1s var(--ease) 1.5s forwards; }
-.hm-res--cerne.is-vista .hm-ins--2{ animation:hm-abre .9s var(--ease) 2.7s forwards; }
-.hm-res--cerne.is-vista .hm-ins--2 em{ animation:hm-fundo 1.1s var(--ease) 3s forwards; }
+.hm-res__q .hm-quote-ins{ display:inline-grid; grid-template-columns:1fr; vertical-align:bottom; }
+.hm-res__q .hm-quote-ins > span{ min-width:0; overflow:hidden; white-space:nowrap; }
+.hm-res__q .hm-quote-ins em{ display:inline-block; padding-left:.24em; font-style:italic; color:var(--cerne); }
+.hm-res--cerne.is-armada .hm-quote-ins{ grid-template-columns:0fr; }
+.hm-res--cerne.is-armada .hm-quote-ins em{ opacity:0; }
+.hm-res--cerne.is-vista .hm-quote-ins--1{ animation:hm-abre .9s var(--ease) 1.2s forwards; }
+.hm-res--cerne.is-vista .hm-quote-ins--1 em{ animation:hm-fundo 1.1s var(--ease) 1.5s forwards; }
+.hm-res--cerne.is-vista .hm-quote-ins--2{ animation:hm-abre .9s var(--ease) 2.7s forwards; }
+.hm-res--cerne.is-vista .hm-quote-ins--2 em{ animation:hm-fundo 1.1s var(--ease) 3s forwards; }
 @keyframes hm-abre{ to{ grid-template-columns:1fr; } }
 @keyframes hm-fundo{
   from{ opacity:0; transform:translateY(.3em) scale(.6); filter:blur(10px); }
   to{ opacity:1; transform:none; filter:blur(0); }
 }
 @media (prefers-reduced-motion: reduce){
-  .hm-res--cerne .hm-ins{ grid-template-columns:1fr!important; animation:none!important; }
-  .hm-res--cerne .hm-ins em{ opacity:1!important; animation:none!important; }
+  .hm-res--cerne .hm-quote-ins{ grid-template-columns:1fr!important; animation:none!important; }
+  .hm-res--cerne .hm-quote-ins em{ opacity:1!important; animation:none!important; }
 }
 
 /* posição nos painéis (desktop): colunas 2 a 7, como as fichas */
@@ -2794,3 +2794,8 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-guia p{ font-size:clamp(.95rem, 4.1vw, 1.05rem); }
   .hm-guia p + p{ font-size:clamp(1.05rem, 4.6vw, 1.2rem); }
 }
+
+/* CERNE 6: inscrição de abertura, no trilho da ficha e antes do foróptero. */
+.hm-proj--cerne .hm-cerne-intro{ padding:calc(var(--u) * 2) var(--g); text-align:left; }
+.hm .hm-cerne-intro p{ text-wrap:normal; }
+.cl__historico{ font:500 .625rem/1.35 var(--f-micro,"Martian Mono",monospace); color:#515151; text-align:center; }
