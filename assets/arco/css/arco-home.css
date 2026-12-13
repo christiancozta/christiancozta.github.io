@@ -382,8 +382,8 @@
 .hm-ix__tag[aria-pressed="true"]{ color:#2C2C2C; border-bottom-color:#2C2C2C; }
 .hm-ix__tag:hover{ color:#2C2C2C; }
 
-/* o papel da tabela deixa a retícula aparecer pela metade */
-.hm-ix{ width:100%; border-collapse:collapse; background:rgba(252,252,252,.5); }
+/* o papel da tabela atenua a retícula em 60%; as divisórias internas também recuam */
+.hm-ix{ width:100%; border-collapse:collapse; background:rgba(252,252,252,.6); }
 /* colunas fixas: a tabela não muda de desenho ao abrir ou fechar um local */
 .hm-ix{ table-layout:fixed; }
 .hm-ix__c1{ width:14%; }
@@ -398,13 +398,13 @@
 /* uma só tabela, um só cabeçalho, preso sob o cordão */
 .hm-ix thead th{
   position:sticky; top:var(--rail-h, 54px); z-index:1; background:transparent;
-  padding:var(--u) var(--u) var(--u) 0; text-align:left; border-bottom:1px solid #2C2C2C;
+  padding:var(--u) var(--u) var(--u) 0; text-align:left; border-bottom:1px solid rgba(44,44,44,.4);
   font-family:var(--f-micro); font-size:.504rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
   color:rgba(44,44,44,.6);
 }
 .hm-ix td{
   padding:calc(var(--u) * 1.1) var(--u) calc(var(--u) * 1.1) 0; vertical-align:baseline;
-  border-bottom:1px solid rgba(44,44,44,.12); transition:opacity .2s ease;
+  border-bottom:1px solid rgba(44,44,44,.048); transition:opacity .2s ease;
 }
 .hm-ix__v{ font-family:var(--f-display); font-size:1.008rem; font-weight:800; letter-spacing:-.015em; white-space:nowrap; }
 .hm-ix__o{ font-family:var(--f-body); font-size:.756rem; line-height:1.35; }
@@ -620,7 +620,7 @@
   width:100%; margin:0; padding:calc(var(--u) * 1.25) var(--g);
   /* divisória interna transparente: some, sem mudar a altura das linhas */
   border:0; border-bottom:1px solid transparent; border-radius:0;
-  background:rgba(252,252,252,.5); color:#2C2C2C; text-align:left;
+  background:rgba(252,252,252,.6); color:#2C2C2C; text-align:left;
   font-family:var(--f-display); font-weight:700; font-size:.9rem; line-height:1.25;
   letter-spacing:-.015em;
 }
@@ -646,8 +646,8 @@
 }
 
 /* terceira coluna: só a tag e, abaixo, o texto, na mesma margem esquerda;
-   o papel deixa a retícula aparecer pela metade, como nas listas */
-.lx__ev{ background:rgba(252,252,252,.5); }
+   o papel atenua a retícula em 60%, como nas listas */
+.lx__ev{ background:rgba(252,252,252,.6); }
 .lx__e{ padding:calc(var(--u) * 1.25) var(--g) calc(var(--u) * 1.5); border-bottom:1px solid transparent; }
 .lx__e p{
   margin:var(--u) 0 0;
@@ -769,7 +769,7 @@
   .hm-ix, .hm-ix tbody{ display:block; }
   .hm-ix tr{
     display:grid; grid-template-columns:minmax(4.95rem, auto) minmax(0, 1fr); column-gap:var(--g); row-gap:4px;
-    padding:var(--u) 0; border-bottom:1px solid rgba(44,44,44,.12);
+    padding:var(--u) 0; border-bottom:1px solid rgba(44,44,44,.048);
   }
   .hm-ix td{ padding:0; border:0; }
   .hm-ix__v{ grid-row:1 / 5; }
@@ -778,7 +778,7 @@
   .hm-rastro:not(.is-tabbed) .hm-ix__more{ display:none!important; }
   /* os ordenadores ficam numa faixa só, acima das linhas */
   .hm-rastro.is-tabbed .hm-ix thead{ display:block; }
-  .hm-ix thead tr{ display:flex; flex-wrap:wrap; gap:0 var(--g); padding:var(--u) 0; border-bottom:1px solid #2C2C2C; }
+  .hm-ix thead tr{ display:flex; flex-wrap:wrap; gap:0 var(--g); padding:var(--u) 0; border-bottom:1px solid rgba(44,44,44,.4); }
   .hm-ix thead th{ position:static; padding:0; border:0; background:none; }
   .hm-ix.is-preso thead th{ background:none; }
   .hm-ix__ord{ min-height:36px; }
