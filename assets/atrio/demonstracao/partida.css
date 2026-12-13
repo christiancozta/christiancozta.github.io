@@ -36,7 +36,18 @@
 .pt-percurso button[aria-current] { opacity: 1; font-weight: 700; }
 .pt-percurso span { opacity: .5; }
 .pt-percurso .pt-cerne { margin-left: 8px; }
-.pt-ctl { display: flex; align-items: center; }
+.pt-comandos { position: relative; }
+.pt-ctl { display: flex; align-items: center; transition: transform .18s ease; }
+.pt-pausa-cursor {
+  display: none; position: absolute; inset-inline: 0; top: calc(100% - 6px);
+  font: 500 10px/13px var(--text); text-align: center; pointer-events: none;
+}
+.pt.pausado .pt-topo { position: relative; z-index: 7; }
+.pt[data-pausa-cursor] .pt-ctl { transform: translateY(-6px); }
+.pt[data-pausa-cursor] .pt-pausa-cursor { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .pt[data-pausa-cursor] .pt-ctl { transform: none; }
+}
 .pt-ctl button { min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
 .pt-ctl .pt-tog { gap: 8px; padding: 0 10px; font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .pt-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 0 24px; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }

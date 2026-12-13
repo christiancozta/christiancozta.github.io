@@ -3,7 +3,10 @@
    O conteúdo vem de partida-dados.js, extraído sem alteração da reprodução anterior. */
 import { PT, EN } from "./partida-dados.js?v=20261210-tabuleiro";
 
-const V = "20261210-tabuleiro";
+const V = "20261213-pausa-cursor";
+const INTERVALO = 100;
+const RETOMADA_MS = 3200;
+const LIMIAR_CURSOR_PX = 4;
 const SIMB = {
   ATRIO: new URL("../brand/atrio-rei.svg?v=20261201-brand", import.meta.url).href,
   RATIO: new URL("../brand/ratio-simbolo.svg?v=20261201-brand", import.meta.url).href,
@@ -41,6 +44,8 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   const L = en ? EN : PT;
   const u = L.ui;
   const humanoCurto = u.human.split(" | ")[0];
+  const pausaTexto = en ? "Paused by interaction." : "Pausada pela interação.";
+  const retomaTexto = (n) => en ? `Resumes in ${n}…` : `Retoma em ${n}…`;
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const css = document.createElement("link");
@@ -63,24 +68,32 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
         ${CAPS.map((c, i) => `<button type="button" data-cap="${c}">${c}</button>${i < 2 ? '<span aria-hidden="true">→</span>' : ""}`).join("")}
         <span class="pt-cerne">CERNE</span>
       </nav>
-      <nav class="pt-ctl" aria-label="${en ? "Replay controls" : "Controles da reprodução"}">
-        <button type="button" data-ac="back" aria-label="${esc(u.back)}">${ICON.back}</button>
-        <button type="button" data-ac="toggle" class="pt-tog"></button>
-        <button type="button" data-ac="fwd" aria-label="${esc(u.fwd)}">${ICON.fwd}</button>
-        <button type="button" data-ac="close" aria-label="${esc(u.close)}">${ICON.close}</button>
-      </nav>
+      <div class="pt-comandos">
+        <nav class="pt-ctl" aria-label="${en ? "Replay controls" : "Controles da reprodução"}">
+          <button type="button" data-ac="back" aria-label="${esc(u.back)}">${ICON.back}</button>
+          <button type="button" data-ac="toggle" class="pt-tog"></button>
+          <button type="button" data-ac="fwd" aria-label="${esc(u.fwd)}">${ICON.fwd}</button>
+          <button type="button" data-ac="close" aria-label="${esc(u.close)}">${ICON.close}</button>
+        </nav>
+        <p class="pt-pausa-cursor" aria-hidden="true">${pausaTexto} <span></span></p>
+      </div>
     </header>
     <main class="pt-campo"></main>
     <footer class="pt-casca pt-pe"><p><i class="pt-sq" aria-hidden="true"></i>${esc(u.footer)}</p><p class="pt-etapa"></p></footer>
     <p class="pt-sr" aria-live="polite"></p>
+    <p class="pt-sr" data-pt-pausa role="status"></p>
     <div class="pt-troca" aria-hidden="true"></div>
     <div class="pt-abre" aria-hidden="true"></div>`;
   sup.replaceChildren(raiz);
   const $ = (s) => raiz.querySelector(s);
   const campo = $(".pt-campo");
   const tog = $(".pt-tog");
+  const contagem = $(".pt-pausa-cursor span");
+  const avisoPausa = $("[data-pt-pausa]");
 
-  let pos = 0, k = 0, t = 0, beats = [], faces = [], tocando = true, auto = false, fim = false, ocupado = false, faceAtual = "";
+  let pos = 0, k = 0, t = 0, beats = [], faces = [], tocando = true, fim = false, ocupado = false, faceAtual = "";
+  let pausaManual = false, foraDaVista = false, retomaEm = 0, cursor = null;
+  let esperaTransicao = null;
   let relogio = null;
 
   /* ---------- documento: recurso e minuta ---------- */
@@ -248,6 +261,7 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   const telemetry=(kind,id,mode,module)=>window.dispatchEvent(new CustomEvent("arco:demo-analytics",{detail:{kind,id,mode,module}}));
   function desenha(p, pleno) {
     const { cap, i } = T[p];
+    if (fim && pleno) pausaManual = true;
     pos = p; k = 0; t = 0; fim = false;
     const c = cap === "ATRIO" ? atrio(i) : cap === "RATIO" ? ratio(i) : troia(i);
     beats = c.beats; faces = c.faces;
@@ -281,13 +295,44 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
   }
   function face(v) { if (v !== faceAtual) { faceAtual = v; sinalizaFace?.(v); } }
   function rotulo() {
-    const txt = fim ? u.restart : tocando ? u.pause : u.resume;
-    tog.innerHTML = `${fim ? ICON.restart : tocando ? ICON.pause : ICON.play}<span>${esc(txt.replace(/^[^\p{L}]+/u, ""))}</span>`;
+    const txt = fim ? u.restart : pausaManual ? u.resume : u.pause;
+    const icon = fim ? ICON.restart : pausaManual ? ICON.play : ICON.pause;
+    tog.innerHTML = `${icon}<span>${esc(txt.replace(/^[^\p{L}]+/u, ""))}</span>`;
     raiz.classList.toggle("pausado", !tocando);
   }
+  function sincroniza() {
+    tocando = !(fim || pausaManual || retomaEm || foraDaVista || document.hidden);
+    if (tocando && raiz.classList.contains("pleno")) desenha(pos, false);
+    else rotulo();
+  }
+  function limpaPausaCursor() {
+    retomaEm = 0;
+    contagem.textContent = "";
+    avisoPausa.textContent = "";
+    raiz.removeAttribute("data-pausa-cursor");
+  }
+  function contaRetomada() {
+    if (!retomaEm) return;
+    const restante = retomaEm - performance.now();
+    if (restante <= 0) {
+      limpaPausaCursor();
+      sincroniza();
+      return;
+    }
+    const n = Math.ceil(restante / 1000);
+    const texto = n <= 3 ? retomaTexto(n) : "";
+    if (contagem.textContent !== texto) contagem.textContent = texto;
+  }
   function tique() {
-    if (!tocando || ocupado || fim) return;
-    t += 100;
+    contaRetomada();
+    if (!tocando) return;
+    if (esperaTransicao) {
+      esperaTransicao.restante -= INTERVALO;
+      if (esperaTransicao.restante <= 0) liberaTransicao(true);
+      return;
+    }
+    if (ocupado) return;
+    t += INTERVALO;
     if (t < beats[k]) return;
     t = 0; k += 1;
     if (k < beats.length) { aplica(); return; }
@@ -302,12 +347,12 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
     if ((inicio || T[p].cap !== T[pos].cap) && !pleno) {
       ocupado = true;
       raiz.classList.add("coberto");
-      await cobre(inicio ? null : T[pos].cap, T[p].cap);
+      if (!await cobre(inicio ? null : T[pos].cap, T[p].cap)) return;
       desenha(p, false);
       registra();
-      await espera(reduz ? 700 : 1000);
+      if (!await espera(reduz ? 700 : 1000)) return;
       $(".pt-abre").classList.replace("vai", "sai");
-      await espera(reduz ? 0 : 420);
+      if (!await espera(reduz ? 0 : 420)) return;
       $(".pt-abre").className = "pt-abre";
       raiz.classList.remove("coberto");
       ocupado = false;
@@ -316,19 +361,28 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
     desenha(p, pleno);
     registra();
   }
-  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  function espera(ms) {
+    if (!ms) return Promise.resolve(true);
+    return new Promise((resolve) => { esperaTransicao = { restante: ms, resolve }; });
+  }
+  function liberaTransicao(concluida) {
+    const { resolve } = esperaTransicao;
+    esperaTransicao = null;
+    resolve(concluida);
+  }
   async function cobre(de, para) {
     const ov = $(".pt-troca"), ab = $(".pt-abre");
     if (de && !reduz) {
       ov.className = `pt-troca ${de.toLowerCase()}-${para.toLowerCase()}`;
       void ov.offsetWidth;
       ov.classList.add("vai");
-      await espera(de === "RATIO" && para === "TROIA" ? 760 : 560);
+      if (!await espera(de === "RATIO" && para === "TROIA" ? 760 : 560)) return false;
     }
     ab.dataset.cap = para.toLowerCase();
     ab.innerHTML = `<p class="pt-wm">${WM[para]}</p><p class="pt-linha">${esc(para === "ATRIO" ? u.aLinha : para === "RATIO" ? u.rLinha : u.tLinha)}</p>`;
     ab.className = "pt-abre vai";
     ov.className = "pt-troca";
+    return true;
   }
 
   /* ---------- eventos ---------- */
@@ -344,11 +398,16 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
     if (ac === "toggle") alterna();
   });
   function alterna() {
-    auto = false;
-    if (fim) { telemetry('restart','restart','manual','atrio'); tocando = true; fim = false; rotulo(); return vai(0, { pleno: false, manual: true }); }
-    tocando = !tocando;
-    if (tocando && raiz.classList.contains("pleno")) desenha(pos, false);
-    rotulo();
+    if (fim) {
+      telemetry('restart','restart','manual','atrio');
+      fim = false;
+      sincroniza();
+      return vai(0, { pleno: false, manual: true });
+    }
+    pausaManual = !pausaManual;
+    limpaPausaCursor();
+    cursor = null;
+    sincroniza();
   }
   raiz.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.preventDefault(); fecha(); }
@@ -356,27 +415,51 @@ export function cria({ sup, inicio, en, fecha, sinalizaFace }) {
     else if (e.key === "ArrowLeft") { e.preventDefault(); vai(pos - 1, { pleno: !tocando, manual: true }); }
     else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); alterna(); }
   });
-  const pausaAuto = (fora) => {
-    if (fora && tocando) { auto = true; tocando = false; rotulo(); }
-    else if (!fora && auto) { auto = false; tocando = true; rotulo(); }
-  };
-  const io = new IntersectionObserver(([ent]) => pausaAuto(ent.intersectionRatio < 0.3), { threshold: [0, 0.3, 0.6, 1] });
+  /* Pausa de leitura: só deslocamento do mouse ou trackpad dentro do player. */
+  const ponto = ({ clientX, clientY }) => [clientX, clientY];
+  raiz.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") cursor = ponto(e); });
+  raiz.addEventListener("pointerleave", () => { cursor = null; });
+  raiz.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || pausaManual || fim || foraDaVista || document.hidden) return;
+    const [x, y] = ponto(e);
+    if (!cursor) { cursor = [x, y]; return; }
+    if (Math.hypot(x - cursor[0], y - cursor[1]) < LIMIAR_CURSOR_PX) return;
+    cursor = [x, y];
+    const jaPausado = retomaEm > 0;
+    retomaEm = performance.now() + RETOMADA_MS;
+    if (jaPausado) {
+      contagem.textContent = "";
+      return;
+    }
+    raiz.setAttribute("data-pausa-cursor", "");
+    avisoPausa.textContent = pausaTexto;
+    sincroniza();
+  }, { passive: true });
+  const io = new IntersectionObserver(([ent]) => {
+    foraDaVista = ent.intersectionRatio < 0.3;
+    sincroniza();
+  }, { threshold: [0, 0.3, 0.6, 1] });
   io.observe(raiz);
-  const vis = () => pausaAuto(document.hidden);
+  const vis = () => {
+    cursor = null;
+    contaRetomada();
+    sincroniza();
+  };
   document.addEventListener("visibilitychange", vis);
 
   /* ---------- início ---------- */
   const cap0 = CAPS.find((c) => c.toLowerCase() === String(inicio || "").toLowerCase()) || "ATRIO";
   pos = primeiro(cap0);
-  rotulo();
+  sincroniza();
   vai(pos, { pleno: false });
-  relogio = setInterval(tique, 100);
+  relogio = setInterval(tique, INTERVALO);
   raiz.focus({ preventScroll: true });
 
   return {
     foca() { raiz.focus({ preventScroll: true }); },
     destroi() {
       clearInterval(relogio);
+      if (esperaTransicao) liberaTransicao(false);
       io.disconnect();
       document.removeEventListener("visibilitychange", vis);
       css.remove();
