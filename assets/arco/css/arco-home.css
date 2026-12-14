@@ -1462,9 +1462,7 @@ html:has(body > .hm-feixe):has(.view[data-view="home"][data-active="true"]) body
   font-size:4.2vw; line-height:.95; letter-spacing:-.045em;
   text-align:left; white-space:nowrap; color:var(--hero-paper);
 }
-/* as três frentes, sob o nome: cada uma marcada na cor do seu feixe, com
-   o traço das frentes do painel seguinte (.hm-fr__mk), que corta o pé das
-   letras */
+/* As três frentes, sob o nome: caixas justas na cor de cada feixe. */
 .hm-feixe__fr{
   grid-row:2; align-self:start;
   display:flex; flex-wrap:wrap; gap:.5rem 1.5rem;
@@ -1473,17 +1471,22 @@ html:has(body > .hm-feixe):has(.view[data-view="home"][data-active="true"]) body
 .hm-feixe__f{
   font-family:var(--f-display); font-weight:700; letter-spacing:-.015em;
   font-size:calc(clamp(1rem, 1.2vw, 1.25rem) * var(--hm-ks, 1)); line-height:1.2; white-space:nowrap;
-  color:var(--hero-paper);
-  text-decoration-line:underline; text-decoration-style:solid; text-decoration-color:var(--fc);
-  text-decoration-thickness:.26em; text-underline-offset:-.1em; text-decoration-skip-ink:none;
+  color:var(--fi);
+  text-decoration:none;
 }
-.hm-feixe__f--echo{ --fc:var(--echo); }
-.hm-feixe__f--atrio{ --fc:var(--atrio); }
-.hm-feixe__f--cerne{ --fc:var(--cerne); }
+.hm-feixe__f--echo{ --fc:var(--echo); --fi:#2c2c2c; }
+.hm-feixe__f--atrio{ --fc:var(--atrio); --fi:#fcfcfc; }
+.hm-feixe__f--cerne{ --fc:var(--cerne); --fi:#fcfcfc; }
+.hm-feixe__f .hm-feixe__go{
+  display:inline-block; padding:.04em .18em;
+  background:var(--fc); color:var(--fi); text-decoration:none;
+}
+.hm-feixe__f .hm-feixe__go:hover,
+.hm-feixe__f .hm-feixe__go:focus-visible{ text-decoration:none; }
+.hm-feixe__f .hm-feixe__go:focus-visible{ outline:1px solid var(--hero-paper); outline-offset:2px; }
 
-/* a síntese, entre as frentes e os contatos: corpo de texto, e as três
-   palavras-eixo marcadas na cor do feixe, na mesma posição do traço das
-   frentes (.hm-fr__mk), mas mais fino, para o corpo de texto */
+/* A síntese, entre as frentes e os contatos: três termos em caixas
+   cromáticas, com a mesma tinta das respectivas frentes. */
 .hm-feixe__bio{
   grid-row:3; align-self:start;
   margin:0; padding:calc(var(--u) * 3.5) 0 0; max-width:56ch;
@@ -1495,9 +1498,14 @@ html:has(body > .hm-feixe):has(.view[data-view="home"][data-active="true"]) body
   text-decoration-line:underline; text-decoration-style:solid; text-decoration-color:var(--fc);
   text-decoration-thickness:.16em; text-underline-offset:-.06em; text-decoration-skip-ink:none;
 }
-.hm-feixe__m--echo{ --fc:var(--echo); }
-.hm-feixe__m--atrio{ --fc:var(--atrio); }
-.hm-feixe__m--cerne{ --fc:var(--cerne); }
+.hm-feixe__m--echo{ --fc:var(--echo); --fi:#2c2c2c; }
+.hm-feixe__m--atrio{ --fc:var(--atrio); --fi:#fcfcfc; }
+.hm-feixe__m--cerne{ --fc:var(--cerne); --fi:#fcfcfc; }
+/* Só a síntese do hero recebe caixas; as demais marcações mantêm o traço. */
+.hm-feixe__bio .hm-feixe__m{
+  background:var(--fc); color:var(--fi);
+  padding:.04em .18em; text-decoration:none; white-space:nowrap;
+}
 
 /* idioma: o cordão some no hero, então a troca vem para o alto dele, na
    mesma letra e no mesmo lugar do idioma do cordão */
