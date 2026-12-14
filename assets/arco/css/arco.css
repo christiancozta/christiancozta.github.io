@@ -2475,3 +2475,11 @@ body{
   .rail:has(:where(.rail__nav > [data-proj="atrio"][aria-current="location"])) .rail__kicker::before{ content:"ATRIO"; }
   .rail:has(:where(.rail__nav > [data-proj="cerne"][aria-current="location"])) .rail__kicker::before{ content:"CERNE"; }
 }
+
+/* Cordão: nomes por extenso em telas largas; siglas preservam o respiro nas demais. */
+.rail--competencias .rail__label-full{ display:none; }
+.rail--competencias .rail__label-short{ display:inline; }
+@media (min-width:1101px){
+  .rail--competencias .rail__label-full{ display:inline; }
+  .rail--competencias .rail__label-short{ display:none; }
+}
