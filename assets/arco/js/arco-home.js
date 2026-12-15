@@ -229,7 +229,17 @@
           pick((i + d + tabs.length) % tabs.length, true);
         });
       });
-      pick(0);
+      const pickHash = () => {
+        const i = tabs.findIndex(t => "#" + t.id === location.hash || "#" + t.getAttribute("aria-controls") === location.hash);
+        if (i >= 0) pick(i);
+        return i;
+      };
+      if (pickHash() < 0) pick(0);
+      addEventListener("hashchange", pickHash);
+      home.querySelectorAll('a[href="#rx-tab-fin"]').forEach(a => a.addEventListener("click", () => {
+        const i = tabs.findIndex(t => t.id === "rx-tab-fin");
+        if (i >= 0) pick(i);
+      }));
     }
     /* A seta no fim da tabela mostra ou recolhe os indicadores adicionais. */
     rastro.querySelectorAll(".hm-ix__more button").forEach(b => b.addEventListener("click", () => {
@@ -798,6 +808,14 @@
       el.style.setProperty("--es-snap", Math.max(0, d).toFixed(2) + "px");
     });
     snap(narro);
+    const inscricao = narro.querySelector(".hm-ins--fin");
+    const ato = narro.querySelector(".hm-es__st--atrio .hm-es__ato");
+    const interludio = inscricao?.closest("[data-es-in]");
+    const fio = interludio?.querySelector(".hm-es__fio");
+    if (inscricao && ato && fio){
+      const meio = (ato.getBoundingClientRect().bottom + fio.getBoundingClientRect().top) / 2;
+      inscricao.style.setProperty("--ins-fin-y", (meio - interludio.getBoundingClientRect().top) + "px");
+    }
   }
   if (narro && !reduce && "IntersectionObserver" in window){
     const es = narro.querySelector(".hm-es");
