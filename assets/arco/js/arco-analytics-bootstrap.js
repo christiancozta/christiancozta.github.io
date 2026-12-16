@@ -15,7 +15,7 @@
   }
   if(!["on","off","test"].includes(mode))mode="off";
   const enabled=!embedded && !window.__arcoRedirecting && mode!=="off" &&
-    location.hostname==="christiancozta.github.io" &&
+    ["christiancozta.github.io","christian-pro.is-a.dev"].includes(location.hostname) &&
     !["vitrine","inteira","estante"].some(k=>url.searchParams.has(k));
   const clean=new URL(url.origin+url.pathname);
   for(const k of campaign){const v=url.searchParams.get(k);if(valid(v))clean.searchParams.set(k,v);}
