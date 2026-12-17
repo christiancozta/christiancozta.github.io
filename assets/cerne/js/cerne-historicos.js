@@ -1,32 +1,38 @@
-import { carregaRegistro } from "./cerne-casos.js?v=20261209-isolamento";
+import { carregaRegistro } from "./cerne-casos.js?v=20261217-linha6";
 
-/* Monta a impressora e a timeline da mesa 5.0.0 com um único registro do ARCO. */
+/* Monta a impressora e a timeline de uma rodada do CERNE 6 (lentes, confronto e perguntas) com um único registro do ARCO. */
 const url = (path) => new URL(path, import.meta.url);
 const NS = "http://www.w3.org/2000/svg";
-const DEMO = "CERNE 5.1.0";
+const DEMO = "CERNE 6";
 const textos = {
   pt: {
     cerca: (n, total) => "parágrafo " + n + " de " + total,
-    paragrafos: (n) => "em " + n + " parágrafos", crivo: " no crivo",
-    formadas: [" dúvida formada", " dúvidas formadas"], achados: [" achado", " achados"],
-    afastados: [" afastado", " afastados"], perguntas: [" pergunta", " perguntas"],
+    paragrafos: (n) => "em " + n + " parágrafos", crivo: " no confronto",
+    formadas: [" dúvida formada", " dúvidas formadas"], unidas: [" unida", " unidas"],
+    dissolvidas: [" dissolvida", " dissolvidas"], perguntas: [" pergunta", " perguntas"],
+    lentes: (n) => n === 1 ? "1 lente" : n + " lentes", fonte: "integridade da fonte",
+    depois: "Depois dos embargos", gabarito: "Conferência com o gabarito", registrado: "Ponto registrado antes da rodada",
+    proc: "Processo:", caso: "Caso:",
     pausa: "Pausar", retoma: "Continuar", trecho: "Trecho do ato", ver: "Ver no ato",
     final: "Impressão concluída.", feita: "a quem responde pelo ato", portal: "Consultar no portal",
     apos: "Embargos", comparar: "Perguntas desta rodada",
-    ponto: "Nenhuma pergunta desta rodada incidiu sobre o ponto corrigido.",
+    ponto: "Nenhuma pergunta desta rodada incidiu sobre o ponto registrado.",
     pergunta: "Pergunta", copiar: "Copiado", demo: "Demonstração",
     registro: (data, versao) => "Rodada de " + data + " · registrada no " + versao,
     paginas: "Páginas", mostrar: "Mostrar tudo", de: " de "
   },
   en: {
     cerca: (n, total) => "paragraph " + n + " of " + total,
-    paragrafos: (n) => "in " + n + " paragraphs", crivo: " at screening",
-    formadas: [" doubt formed", " doubts formed"], achados: [" finding", " findings"],
-    afastados: [" dismissed", " dismissed"], perguntas: [" question", " questions"],
+    paragrafos: (n) => "in " + n + " paragraphs", crivo: " in the confrontation",
+    formadas: [" doubt formed", " doubts formed"], unidas: [" joined", " joined"],
+    dissolvidas: [" dissolved", " dissolved"], perguntas: [" question", " questions"],
+    lentes: (n) => n === 1 ? "1 lens" : n + " lenses", fonte: "source integrity",
+    depois: "After the motions", gabarito: "Checked against the answer key", registrado: "Point recorded before the round",
+    proc: "Case no.:", caso: "Case:",
     pausa: "Pause", retoma: "Resume", trecho: "Excerpt from the ruling", ver: "View in ruling",
     final: "Printing complete.", feita: "for whoever answers for the ruling", portal: "Open court portal",
     apos: "Motion for clarification", comparar: "Questions from this round",
-    ponto: "The questions from this round did not address the point corrected.",
+    ponto: "The questions from this round did not address the recorded point.",
     pergunta: "Question", copiar: "Copied", demo: "Demonstration",
     registro: (data, versao) => "Round from " + data + " · recorded with " + versao,
     paginas: "Pages", mostrar: "Show all", de: " of "
@@ -42,7 +48,7 @@ async function busca(path) {
 let moldes;
 export async function carrega(id) {
   if (!moldes) {
-    moldes = busca("../reproducao.html?v=20261201-papel").then((r) => r.text()).then((html) =>
+    moldes = busca("../reproducao.html?v=20261217-linha6").then((r) => r.text()).then((html) =>
       new DOMParser().parseFromString(html, "text/html"));
     moldes.catch(() => { moldes = null; });
   }
@@ -67,7 +73,9 @@ function monta(doc, d, en, fecha) {
   };
   const txt = (s, valor) => { $(s).textContent = valor; };
   const plural = (n, labels) => n + labels[n === 1 ? 0 : 1];
-  const c = d.contagens, total = c.formadas, np = d.ato.length;
+  const rotuloLentes = (ls = []) => ls.length && ls.every((x) => x === "SOURCE_INTEGRITY") ? L.fonte : L.lentes(ls.length);
+  const c = d.contagens, total = c.formadas, np = d.ato.length, dePe = total - c.dissolvidas;
+  const pular = new Set([...(d.conferencia ? [] : ["of"]), ...(d.dissolvidas?.length ? [] : ["ox"])]);
   const op = $("#op"), imp = $("#imp"), folha = $("#folha"), painel = $("#painel");
   const feeds = Object.fromEntries($$(".feed").map((el) => [el.dataset.f, el]));
   const estados = $$(".op-etapas li");
@@ -76,8 +84,8 @@ function monta(doc, d, en, fecha) {
   txt("#opAto", meta.titulo);
   txt("#opMeta", meta.especie.split(" · ")[0] + " · " + np + " " + (en ? "paragraphs" : "parágrafos") + " · " + data);
   $("#headTx").replaceChildren(h("strong", {}, L.demo + " · " + DEMO), h("br", {}), L.registro(data, d.versao));
-  txt("#cA", c.achados);
-  txt("#cF", c.afastadas);
+  txt("#cA", d.perguntas.length);
+  txt("#cF", c.dissolvidas);
   $("#progBarra").classList.toggle("densa", np > 24);
   const regua = d.ato.map((p, i) =>
     h("li", {}, h("i", {}), h("span", {}, np <= 20 || i === 0 || (i + 1) % 10 === 0 ? p.id.slice(1) : "")));
@@ -188,15 +196,25 @@ function monta(doc, d, en, fecha) {
     ver.addEventListener("click", () => { telemetry("interaction","source-excerpt","manual"); mostraAto(q.paragrafo); });
     tog.addEventListener("click", () => { trecho.hidden = !trecho.hidden; if (!trecho.hidden) telemetry("interaction","finding","manual"); tog.setAttribute("aria-expanded", String(!trecho.hidden)); });
     $("#pqs").append(h("li", { class: "pq" }, h("span", { class: "n" }, String(q.n)),
-      h("div", { class: "meta" }, h("span", { class: "est" }, par)), h("p", { class: "tx", lang: "pt-BR" }, q.texto), tog, trecho));
+      h("div", { class: "meta" }, h("span", { class: "est" }, par), h("span", { class: "lnt" }, rotuloLentes(q.lentes))),
+      h("p", { class: "tx", lang: "pt-BR" }, q.texto), tog, trecho));
   }
+  (d.dissolvidas || []).forEach((z, i) => {
+    $("#dis").append(h("li", { class: "pq" }, h("span", { class: "n" }, String(i + 1)),
+      h("div", { class: "meta" }, h("span", { class: "est" }, "§ " + z.paragrafo.slice(1)),
+        h("span", { class: "lnt" }, en ? z.lente_en : z.lente), h("span", { class: "lnt" }, en ? z.motivo_en : z.motivo)),
+      h("p", { class: "tx", lang: "pt-BR" }, z.razao)));
+  });
 
   const perguntaEmbargos = d.perguntas.find((q) => q.n === d.pergunta_embargos);
   txt("#dLinha", meta.linha);
   txt("#dQk", perguntaEmbargos ? L.pergunta + " " + perguntaEmbargos.n : L.comparar);
   txt("#dQ", perguntaEmbargos?.texto || L.ponto);
   if (perguntaEmbargos) $("#dQ").lang = "pt-BR";
-  txt("#dEk", L.apos + (meta.data_embargos ? L.de + meta.data_embargos : ""));
+  const porGabarito = d.conferencia === "gabarito";
+  txt("#dTit", porGabarito ? L.gabarito : L.depois);
+  txt("#dEk", porGabarito ? L.registrado : L.apos + (meta.data_embargos ? L.de + meta.data_embargos : ""));
+  txt("#dProcK", porGabarito ? L.caso : L.proc);
   txt("#dE", d.trecho_embargos);
   $("#dE").lang = "pt-BR";
   txt("#dSelo", meta.selo);
@@ -206,7 +224,9 @@ function monta(doc, d, en, fecha) {
   }
   txt("#dProc", d.processo);
   txt("#dPortal", L.portal);
-  $("#btnPortal").href = d.portal;
+  if (d.portal) $("#btnPortal").href = d.portal;
+  $("#btnPortal").hidden = !d.portal;
+  pular.forEach((id) => { feeds[id].hidden = true; });
   $("#btnCopy").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(d.processo);
@@ -226,9 +246,9 @@ function monta(doc, d, en, fecha) {
   function render() {
     const linhas = [
       fase > 1 ? [plural(total, L.formadas), L.paragrafos(np)] : [L.cerca(Math.max(1, paragrafados), np), plural(formadas(), L.formadas)],
-      fase > 2 ? [plural(c.achados, L.achados), plural(c.afastadas, L.afastados)] : [crivados + L.crivo, plural(Math.max(0, crivados - c.achados), L.afastados)],
+      fase > 2 ? [plural(c.unidas, L.unidas), plural(c.dissolvidas, L.dissolvidas)] : [crivados + L.crivo, plural(Math.max(0, crivados - dePe), L.dissolvidas)],
       [contagemPerguntas(consolidados)],
-      concluida ? [meta.selo] : [contagemPerguntas(d.perguntas.length), L.feita]
+      concluida ? [meta.selo || contagemPerguntas(d.perguntas.length)] : [contagemPerguntas(d.perguntas.length), L.feita]
     ];
     estados.forEach((li, i) => {
       li.className = concluida || fase > i + 1 ? "feita" : fase === i + 1 ? "on" : "off";
@@ -270,7 +290,7 @@ function monta(doc, d, en, fecha) {
     tocando = pausa = false;
     concluida = true;
     ativos = [];
-    Object.values(feeds).forEach((f) => { f.classList.add("on"); f.style.height = "auto"; });
+    Object.entries(feeds).forEach(([id, f]) => { if (!pular.has(id)) { f.classList.add("on"); f.style.height = "auto"; } });
     folha.classList.add("fim");
     fase = 4; paragrafados = np; crivados = total;
     while (consolidados < d.perguntas.length) marca(d.perguntas[consolidados++]);
@@ -301,7 +321,8 @@ function monta(doc, d, en, fecha) {
     for (const q of d.perguntas) { em(() => { marca(q); consolidados++; render(); }); t += 750; }
     t += 250; em(() => { fase = 4; render(); txt("#vzLive", $("b", estados[3]).textContent); });
     t += 200;
-    for (const [id, dur] of [["o0", 450], ["oe", 1000], ["od", 700], ["of", 1000], ["og", 450]]) {
+    for (const [id, dur] of [["o0", 450], ["oe", 1000], ["ox", 700], ["od", 700], ["of", 1000], ["og", 450]]) {
+      if (pular.has(id)) continue;
       imprime(id, dur); t += dur + 90;
     }
     t += 150; em(conclui);
@@ -357,7 +378,7 @@ function monta(doc, d, en, fecha) {
 export function cria({ sup, en, fecha, dados }) {
   const lang = en ? "en" : "pt-BR";
   const template = dados.modelo.querySelector('template[data-lang="' + lang + '"]');
-  const css = url("../css/cerne-historico.css?v=20261201-papel").href;
+  const css = url("../css/cerne-historico.css?v=20261217-linha6").href;
   const frame = document.createElement("iframe");
   frame.className = "cerne-reproducao";
   const locale = en ? "en" : "pt";

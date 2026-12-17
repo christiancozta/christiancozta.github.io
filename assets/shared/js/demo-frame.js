@@ -46,7 +46,7 @@ function connect(peer, token, incoming, outgoing, receive) {
 function identity(url) {
   const project={"echo.html":"echo","atrio.html":"atrio","cerne.html":"cerne"}[url.pathname.split("/").pop()];
   if(!project)return null;
-  const allowed=["seguro-protecao-financeira","stj-sfh-atraso-obra","honorarios-recorrida-revel","ms-gratuidade-nao-apreciada"];
+  const allowed=["stf-provido-ou-desprovido","stf-teto-rpv-ampliado","stf-indenizacao-previa-saneamento","voto-multa-locacao-transferencia","voto-suspensao-alvara-decreto"];
   const selected=url.searchParams.get("caso");
   return {project,section:{"echo":"legal-operations","atrio":"legal-engineering","cerne":"ai-governance"}[project],
     demo:{"echo":"playbook","atrio":"journey","cerne":"round"}[project],

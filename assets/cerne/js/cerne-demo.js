@@ -1,5 +1,5 @@
 import { acceptHost } from "../../shared/js/demo-frame.js?v=20261210-analytics-v2";
-import { PADRAO } from "./cerne-casos.js?v=20261209-isolamento";
+import { PADRAO } from "./cerne-casos.js?v=20261217-linha6";
 
 const sup = document.querySelector(".ld-sup");
 const controles = document.querySelector(".demo-controls");
@@ -37,20 +37,12 @@ function fecha() {
 }
 
 async function prepara(id) {
-  if (id === PADRAO) return { motor: await import("../../atrio/demonstracao/cerne-replay.js?v=20261210-analytics-v2") };
-  const motor = await import("./cerne-historicos.js?v=20261210-analytics-v2");
+  const motor = await import("./cerne-historicos.js?v=20261217-linha6");
   return { motor, dados: await motor.carrega(id) };
 }
 
 function executa(id, { motor, dados }) {
-  let passo = 0;
-  if (id === PADRAO) {
-    try { passo = JSON.parse(sessionStorage.getItem(chave))?.k ?? 0; } catch {}
-  }
-  controle = motor.cria({
-    raiz: sup, sup, en, inicio: (Number.isInteger(passo) && passo > 0 && passo < 6 ? passo : 0),
-    dados, fecha
-  });
+  controle = motor.cria({ raiz: sup, sup, en, inicio: 0, dados, fecha });
 }
 
 function falha() {

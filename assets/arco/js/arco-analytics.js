@@ -22,7 +22,7 @@
     document.addEventListener("visibilitychange",()=>since.clear());
     addEventListener("scroll",sample,{passive:true});addEventListener("resize",sample,{passive:true});
   }
-  const cases=new Set(["seguro-protecao-financeira","stj-sfh-atraso-obra","honorarios-recorrida-revel","ms-gratuidade-nao-apreciada","0012345"]);
+  const cases=new Set(["stf-provido-ou-desprovido","stf-teto-rpv-ampliado","stf-indenizacao-previa-saneamento","voto-multa-locacao-transferencia","voto-suspensao-alvara-decreto","0012345"]);
   const project=v=>["echo","atrio","cerne"].includes(v)?v:undefined;
   document.addEventListener("click",event=>{
     if(!event.isTrusted||!(event.target instanceof Element))return;

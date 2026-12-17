@@ -4,7 +4,7 @@ export async function carregaRegistro(id) {
   const resposta = await fetch(new URL("../casos/" + encodeURIComponent(id) + ".json", import.meta.url));
   if (!resposta.ok) throw new Error("CERNE: " + resposta.status);
   const dados = await resposta.json();
-  if (dados.id !== id || dados.versao !== "CERNE 5.0.0" || !dados.ato.length || !dados.previa.length) {
+  if (dados.id !== id || !String(dados.versao).startsWith("CERNE 6") || !dados.ato.length || !dados.previa.length) {
     throw new Error("CERNE: registro indisponível");
   }
   return dados;
