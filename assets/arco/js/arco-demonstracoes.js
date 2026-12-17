@@ -1,11 +1,11 @@
 /* Apresentação das superfícies entre os painéis e na retícula do ARCO. */
-import { embed } from "../../shared/js/demo-frame.js?v=20261210-analytics-v2";
+import { embed } from "../../shared/js/demo-frame.js?v=20261217-gaveta";
 import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js?v=20261217-linha6";
-import { preparaLentes } from "../../cerne/js/cerne-lentes.js?v=20261209-isolamento";
+import { preparaLentes, fechaGaveta } from "../../cerne/js/cerne-lentes.js?v=20261217-gaveta";
 
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
-  cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-menu] summary") }
+  cerne: { raiz: document.querySelector("[data-ld-cerne]"), gatilho: document.querySelector("[data-cl-menu] .cl-gav__faixa") }
 };
 
 if (SUP.jornada.raiz && SUP.jornada.gatilho) {
@@ -190,7 +190,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
   document.querySelectorAll("[data-cl-caso]").forEach((botao) => {
     botao.addEventListener("click", () => {
       if (atual && atual.estado !== "aberta") return;
-      botao.closest("details").open = false;
+      fechaGaveta();
       SUP.cerne.gatilho.focus({ preventScroll: true });
       abre("cerne", botao.dataset.clCaso);
     });

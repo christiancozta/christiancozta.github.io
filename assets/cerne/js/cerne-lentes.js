@@ -3,7 +3,7 @@ const fig = document.querySelector("[data-cl]");
 const janela = fig?.querySelector("[data-cl-trechos]");
 const legenda = fig?.querySelector("[data-cl-legenda]");
 const olho = fig?.querySelector(".cl__olho");
-const resumo = fig?.querySelector("[data-cl-menu] summary");
+const gaveta = fig?.querySelector("[data-cl-menu]");
 const status = fig?.querySelector("[data-cl-status]");
 const reduz = matchMedia("(prefers-reduced-motion: reduce)");
 const en = document.documentElement.lang.toLowerCase().startsWith("en");
@@ -100,19 +100,42 @@ export async function preparaLentes(id, carga) {
   }
 }
 
+/* Gaveta das rodadas: fechada, só a chamada; a escolha fecha a gaveta e
+   abre a esteira (arco-demonstracoes.js). A altura muda: o painel recompõe
+   as fileiras da retícula (arco-home.js, "arco:medida"). */
+const remede = () => gaveta.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
+export function fechaGaveta() {
+  const faixa = gaveta?.querySelector(".cl-gav__faixa");
+  if (!faixa) return;
+  gaveta.querySelector(".cl-gav__corpo").hidden = true;
+  faixa.setAttribute("aria-expanded", "false");
+  remede();
+}
+
 if (fig && originais.length) {
   trechos(originais);
-  resumo.parentElement.hidden = false;
-  const menu = resumo.parentElement;
-  menu.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape" && menu.open) {
-      menu.open = false;
-      resumo.focus();
+  const faixa = gaveta.querySelector(".cl-gav__faixa");
+  const corpo = gaveta.querySelector(".cl-gav__corpo");
+  gaveta.hidden = false;
+  faixa.addEventListener("click", () => {
+    const abre = corpo.hidden;
+    corpo.hidden = !abre;
+    faixa.setAttribute("aria-expanded", String(abre));
+    remede();
+  });
+  gaveta.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && !corpo.hidden) {
+      fechaGaveta();
+      faixa.focus();
     }
   });
-  document.addEventListener("click", (ev) => {
-    if (menu.open && !menu.contains(ev.target)) menu.open = false;
-  });
+  const filtros = [...gaveta.querySelectorAll("[data-cl-f]")];
+  const itens = [...gaveta.querySelectorAll(".cl-ix li")];
+  filtros.forEach((filtro) => filtro.addEventListener("click", () => {
+    filtros.forEach((f) => f.setAttribute("aria-pressed", String(f === filtro)));
+    itens.forEach((li) => { li.hidden = filtro.dataset.clF !== "todas" && li.dataset.f !== filtro.dataset.clF; });
+    remede();
+  }));
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; roda(); }).observe(janela);
   } else {

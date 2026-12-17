@@ -1,4 +1,4 @@
-import { acceptHost } from "../shared/js/demo-frame.js?v=20261210-analytics-v2";
+import { acceptHost } from "../shared/js/demo-frame.js?v=20261217-gaveta";
 
 const root = document.documentElement;
 function view() {
