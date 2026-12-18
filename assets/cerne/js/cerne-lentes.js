@@ -114,8 +114,8 @@ const remede = () => gaveta?.dispatchEvent(new CustomEvent("arco:medida", { bubb
 const POR_PAGINA = 10;
 let linhaAberta = null;
 
-/* Gavetas de consulta sob a das rodadas (hoje, "Método firme"): faixa
-   contornada, um corpo por gaveta. Abrir uma fecha as outras e a das
+/* Gavetas de consulta sob a das rodadas ("Versões" e "Compare"): uma
+   faixa e um corpo por gaveta. Abrir uma fecha as outras e a das
    rodadas, e vice-versa. Depois da primeira abertura, o quadro aparece
    pronto ("ja" desliga o desenho). */
 const consultas = [...(fig?.querySelectorAll("[data-cl-ver]") || [])];
@@ -372,3 +372,21 @@ if (fig && originais.length) {
   document.addEventListener("visibilitychange", roda);
   reduz.addEventListener("change", roda);
 }
+
+/* Gavetas de consulta fora do foróptero (versões do ATRIO, do RATIO e do
+   TROIA, no fecho do Legal Engineering): a mesma faixa; Esc fecha; a altura
+   recompõe as fileiras do painel (arco-home.js, "arco:medida"). */
+document.querySelectorAll("[data-gv]").forEach((v) => {
+  const vf = v.querySelector(".cl-ver__faixa");
+  const vc = v.querySelector(".cl-ver__corpo");
+  if (!vf || !vc) return;
+  const mede = () => v.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
+  const poe = (abre) => { vc.hidden = !abre; vf.setAttribute("aria-expanded", String(abre)); mede(); };
+  v.hidden = false;
+  mede();
+  vf.addEventListener("click", () => poe(vc.hidden));
+  v.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape" || vc.hidden) return;
+    poe(false); vf.focus();
+  });
+});

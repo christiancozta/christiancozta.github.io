@@ -257,8 +257,8 @@
 
 /* ==========================================================================
    Gaveta "Método firme" (18/12/2026)
-   Irmã da gaveta das rodadas, com peso menor: faixa contornada, porque se
-   consulta. Aberta, o comparativo das três últimas versões: as onze lentes
+   Terceira gaveta sob o foróptero, em tinta como a das rodadas (a do meio,
+   "Versões", vai em accent). Aberta, o comparativo das três últimas versões: as onze lentes
    numa faixa contínua, a etapa depois delas em três blocos separados e o
    resultado num fio contínuo que nasce do "11 de 12". A primeira abertura
    desenha a faixa, os blocos e o fio; as seguintes mostram o quadro pronto.
@@ -269,15 +269,18 @@
   appearance:none; -webkit-appearance:none; box-sizing:border-box;
   display:flex; align-items:center; justify-content:space-between; gap:var(--g, 16px);
   width:100%; min-height:56px; margin:0; padding:0 var(--g, 16px); border:0; border-radius:0;
-  background:#FCFCFC; color:#2C2C2C; box-shadow:inset 0 0 0 1.5px #2C2C2C; cursor:pointer; text-align:left;
+  background:#2C2C2C; color:#FCFCFC; cursor:pointer; text-align:left;
   font:600 .612rem/1.3 var(--f-micro, "Martian Mono", monospace); letter-spacing:.14em; text-transform:uppercase;
-  transition:box-shadow .3s cubic-bezier(.32,.72,0,1);
+  transition:background-color .3s cubic-bezier(.32,.72,0,1);
 }
-.cl-ver__faixa:hover, .cl-ver__faixa[aria-expanded="true"]{ box-shadow:inset 0 0 0 1.5px #4F6BFF; }
+/* "Compare": tinta como "Escolha"; o hover passa ao accent e a gaveta aberta segue em tinta */
+.cl-ver__faixa:hover, .cl-ver__faixa:focus-visible{ background:#4F6BFF; }
+.cl-ver__faixa[aria-expanded="true"]{ background:#2C2C2C; }
 .cl-ver__faixa:focus-visible{ outline:2px solid #2C2C2C; outline-offset:2px; }
-.cl-ver__faixa .cl-gav__seta{ transition:background-color .3s cubic-bezier(.32,.72,0,1), border-color .3s cubic-bezier(.32,.72,0,1), color .3s cubic-bezier(.32,.72,0,1); }
-.cl-ver__faixa[aria-expanded="true"] .cl-gav__seta{ background:#4F6BFF; border-color:#4F6BFF; color:#FCFCFC; }
 .cl-ver__faixa[aria-expanded="true"] .cl-gav__seta::before{ transform:rotate(180deg); }
+/* gavetas de versões: accent com texto em papel; hover e aberta em tinta (18/12/2026) */
+.cl-ver--ac .cl-ver__faixa{ background:#4F6BFF; }
+.cl-ver--ac .cl-ver__faixa:hover, .cl-ver--ac .cl-ver__faixa:focus-visible, .cl-ver--ac .cl-ver__faixa[aria-expanded="true"]{ background:#2C2C2C; }
 .cl-ver__corpo{ padding:calc(var(--u, 8px) * 6) 0 calc(var(--u, 8px) * 3); background:rgba(252,252,252,.6); }
 
 .cl-mf{
@@ -356,5 +359,106 @@
 }
 @media (prefers-reduced-motion: reduce), print{
   .cl-ver .cl-mf *, .cl-ver .cl-mf__n{ animation:none!important; }
-  .cl-ver__faixa, .cl-ver__faixa .cl-gav__seta{ transition:none; }
+  .cl-ver__faixa{ transition:none; }
+}
+
+/* ==========================================================================
+   Gaveta "Versões" do CERNE (18/12/2026)
+   Entre a das rodadas e a do "Compare". Uma linha vertical com um marco por
+   versão, na numeração original; na 5.1.0, o ramo do TROIA; a 6.0.0, atual,
+   com o marco cheio. Sem movimento: é gaveta de consulta.
+   ========================================================================== */
+.cl-ver__corpo--hist{ padding-top:calc(var(--u, 8px) * 4.5); }
+.cl-hv{ list-style:none; margin:0; padding:0; }
+.cl-hv li{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 3fr); }
+.cl-hv p{ margin:0; }
+.cl-hv__v{ padding:14px 0; }
+.cl-hv__v b{ display:block; font:800 1rem/1.2 var(--f-micro, "Martian Mono", monospace); letter-spacing:-.02em; }
+.cl-hv__v span, .cl-hv__ramo span, .cl-hv__ramo p + p, .cl-hv__nota, .at-v__gr, .at-v__lt span, .at-v__rc, .at-v__nota{
+  font-family:var(--f-micro, "Martian Mono", monospace); font-size:.656rem; font-weight:500; font-stretch:112.5%; line-height:1.45;
+}
+.cl-hv__t{ position:relative; padding:14px 0 14px 32px; border-left:1.5px solid #2C2C2C; }
+.cl-hv__t > p{ max-width:66ch; font:400 .9375rem/1.45 var(--f-body, "Mozilla Text", sans-serif); }
+.cl-hv__no{ position:absolute; left:-6.75px; top:18px; width:12px; height:12px; box-sizing:border-box; border:1.5px solid #2C2C2C; background:#FCFCFC; }
+.cl-hv li.is-atual .cl-hv__no{ background:#2C2C2C; }
+.cl-hv li:first-child .cl-hv__t, .cl-hv li:last-child .cl-hv__t{ border-left-color:transparent; }
+.cl-hv li:first-child .cl-hv__t::before{ content:""; position:absolute; left:-1.5px; top:18px; bottom:0; border-left:1.5px solid #2C2C2C; }
+.cl-hv li:last-child .cl-hv__t::before{ content:""; position:absolute; left:-1.5px; top:0; height:18px; border-left:1.5px solid #2C2C2C; }
+.cl-hv__ramo{ display:flex; align-items:center; margin:16px 0 2px -32px; }
+.cl-hv__ramo::before{ content:""; flex:none; width:56px; height:1.5px; background:#2C2C2C; }
+.cl-hv__ramo > div{ padding:9px 14px; background:#FCFCFC; box-shadow:inset 0 0 0 1.5px #2C2C2C; }
+.cl-hv__ramo b{ font:700 .6875rem/1.3 var(--f-micro, "Martian Mono", monospace); font-stretch:87.5%; letter-spacing:.055em; }
+.cl-hv__ramo p + p{ margin-top:4px; }
+.cl-hv__nota{ margin:calc(var(--u, 8px) * 4.5) 0 0; color:rgba(44,44,44,.85); }
+
+/* ==========================================================================
+   Gaveta das versões do ATRIO, do RATIO e do TROIA (18/12/2026)
+   No painel de fecho do Legal Engineering, depois da demonstração. Três
+   colunas: cada linha legada desce até um fio horizontal, a reclassificação
+   de nov/2026, comum às três; abaixo dele, a 1.0.0 de cada sistema.
+   ========================================================================== */
+@media (min-width:901px){
+  .hm-fecho .at-gv{ grid-column:2 / 8; grid-row:1; margin-top:calc(var(--u, 8px) * 5); padding:0 var(--g, 16px); box-sizing:border-box; }
+  .hm-fecho .at-gv ~ .hm-res{ grid-row:2; }
+}
+.at-gv__corpo{ padding-top:calc(var(--u, 8px) * 5); }
+.at-v{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:repeat(5, auto); }
+.at-v p{ margin:0; }
+.at-v__col{ grid-row:1 / 6; display:grid; grid-template-rows:subgrid; min-width:0; }
+.at-v__col:nth-of-type(1){ grid-column:1; }
+.at-v__col:nth-of-type(2){ grid-column:2; }
+.at-v__col:nth-of-type(3){ grid-column:3; }
+.at-v__sis{ grid-row:1; margin:0 0 24px; font:800 1.375rem/1 var(--f-display, "Schibsted Grotesk", sans-serif); letter-spacing:-.015em; }
+.at-v__leg{ grid-row:2; align-self:end; }
+.at-v__gr{ margin:0 0 10px 28px!important; }
+.at-v__lt{ list-style:none; margin:0; padding:0; }
+.at-v__lt li{ position:relative; margin-left:5px; padding:5px 0 5px 23px; border-left:1.5px solid #2C2C2C; }
+.at-v__lt li::after{ content:""; position:absolute; left:-6.25px; top:7px; width:11px; height:11px; box-sizing:border-box; border:1.5px solid #2C2C2C; background:#FCFCFC; }
+.at-v__lt li:first-child{ border-left-color:transparent; }
+.at-v__lt li:first-child::before{ content:""; position:absolute; left:-1.5px; top:12px; bottom:0; border-left:1.5px solid #2C2C2C; }
+.at-v__lt li:last-child{ padding-bottom:18px; }
+.at-v__lt b{ font:700 .75rem/1.3 var(--f-micro, "Martian Mono", monospace); font-stretch:87.5%; letter-spacing:.03em; }
+.at-v__lt--2l span{ display:block; }
+.at-v__linha{ grid-column:1 / -1; grid-row:3; position:relative; height:1.5px; background:#2C2C2C; }
+.at-v__linha i{ position:absolute; top:-5.25px; width:12px; height:12px; background:#2C2C2C; }
+.at-v__linha i:nth-child(1){ left:-.25px; }
+.at-v__linha i:nth-child(2){ left:calc(33.333% - .25px); }
+.at-v__linha i:nth-child(3){ left:calc(66.667% - .25px); }
+.at-v__rc{ grid-column:1 / -1; grid-row:4; margin:14px 0 0 28px!important; }
+.at-v__um{ grid-row:5; padding:22px var(--g, 16px) 0 28px; }
+.at-v__um b{ display:block; font:800 1rem/1.2 var(--f-micro, "Martian Mono", monospace); letter-spacing:-.02em; }
+.at-v__um p + p{ max-width:34ch; margin-top:8px; font:400 .906rem/1.45 var(--f-body, "Mozilla Text", sans-serif); }
+.at-v__dt{ display:none; }
+.at-v__nota{ margin:calc(var(--u, 8px) * 5) 0 0; color:rgba(44,44,44,.85); }
+
+@media (max-width:900px){
+  .cl-hv li{ display:block; position:relative; margin-left:6px; padding:12px 0 12px 28px; border-left:1.5px solid #2C2C2C; }
+  .cl-hv li:first-child, .cl-hv li:last-child{ border-left-color:transparent; }
+  .cl-hv li:first-child::before{ content:""; position:absolute; left:-1.5px; top:15px; bottom:0; border-left:1.5px solid #2C2C2C; }
+  .cl-hv li:last-child::before{ content:""; position:absolute; left:-1.5px; top:0; height:15px; border-left:1.5px solid #2C2C2C; }
+  .cl-hv li .cl-hv__t::before{ display:none; }
+  .cl-hv__v{ padding:0; }
+  .cl-hv__v b{ display:inline; font-size:.875rem; }
+  .cl-hv__v span::before{ content:"| "; }
+  .cl-hv__v span{ margin-left:.35em; }
+  .cl-hv__t{ position:static; padding:0; border:0; }
+  .cl-hv__t > p{ margin-top:4px; font-size:.875rem; }
+  .cl-hv__no{ top:15px; }
+  .cl-hv__ramo{ margin:14px 0 2px -28px; }
+  .cl-hv__ramo::before{ width:28px; }
+
+  .hm-fecho .at-gv{ margin-top:calc(var(--u, 8px) * 4); padding:0 var(--g, 16px); box-sizing:border-box; }
+  .at-gv__corpo{ padding-top:calc(var(--u, 8px) * 3.5); }
+  .at-v{ display:flex; flex-direction:column; gap:32px; }
+  .at-v__col{ display:block; }
+  .at-v__sis{ margin:0 0 14px; font-size:1.25rem; }
+  .at-v__linha{ display:none; }
+  .at-v__lt li:last-child{ padding-bottom:5px; }
+  .at-v__um{ position:relative; margin-left:5px; padding:14px 0 0 23px; }
+  .at-v__um::before{ content:""; position:absolute; left:-1.5px; top:0; height:21px; border-left:1.5px solid #2C2C2C; }
+  .at-v__um::after{ content:""; position:absolute; left:-6.75px; top:16px; width:12px; height:12px; background:#2C2C2C; }
+  .at-v__um b{ display:inline; font-size:.875rem; }
+  .at-v__dt{ display:inline; font-family:var(--f-micro, "Martian Mono", monospace); font-size:.656rem; font-stretch:112.5%; }
+  .at-v__um p + p{ font-size:.875rem; }
+  .at-v__rc{ margin:0!important; }
 }

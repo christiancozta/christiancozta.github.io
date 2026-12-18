@@ -1,7 +1,7 @@
 /* Apresentação das superfícies entre os painéis e na retícula do ARCO. */
 import { embed } from "../../shared/js/demo-frame.js?v=20261217-seletor";
 import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js?v=20261217-linha6";
-import { preparaLentes, fechaGaveta, abreGaveta } from "../../cerne/js/cerne-lentes.js?v=20261218-firme";
+import { preparaLentes, fechaGaveta, abreGaveta } from "../../cerne/js/cerne-lentes.js?v=20261218-gavetas";
 
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
