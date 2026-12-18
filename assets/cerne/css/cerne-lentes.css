@@ -253,7 +253,7 @@
   .cl-doc__vp{ margin:14px 12px 0; }
   .cl-doc.continuo .cl-doc__fluxo{ padding:20px 18px 32px; }
 }
-@media (prefers-reduced-motion: reduce){ .cl-gav__faixa, .cl-gav__seta::before, .cl-ix__i, .cl-ix__ch{ transition:none; } }
+@media (prefers-reduced-motion: reduce){ .cl-gav__faixa, .cl-gav__seta, .cl-gav__seta::before, .cl-ix__i, .cl-ix__ch{ transition:none; } }
 
 /* ==========================================================================
    Gaveta "Método firme" (18/12/2026)
@@ -278,11 +278,19 @@
 .cl-ver__faixa[aria-expanded="true"]{ background:#2C2C2C; }
 .cl-ver__faixa:focus-visible{ outline:2px solid #2C2C2C; outline-offset:2px; }
 .cl-ver__faixa[aria-expanded="true"] .cl-gav__seta::before{ transform:rotate(180deg); }
-/* gavetas de versões: accent com texto em papel; hover e aberta em tinta (18/12/2026) */
-.cl-ver--ac .cl-ver__faixa{ background:#4F6BFF; }
-.cl-ver--ac .cl-ver__faixa:hover, .cl-ver--ac .cl-ver__faixa:focus-visible, .cl-ver--ac .cl-ver__faixa[aria-expanded="true"]{ background:#2C2C2C; }
-/* no Legal Engineering, o accent do ATRIO; hover e aberta seguem em tinta */
-.at-gv .cl-ver__faixa{ background:var(--atrio, #D94F2D); }
+/* gavetas de versões: a faixa fica no accent em todos os estados (fechada,
+   aberta, sob o ponteiro, com foco e no retorno à posição fechada); o
+   retorno visual do hover e do foco é a seta, que inverte para papel com a
+   flecha na cor da gaveta (18/12/2026) */
+.cl-ver--ac{ --gv-cor:#4F6BFF; }
+.at-gv{ --gv-cor:var(--atrio, #D94F2D); }
+.cl-ver--ac .cl-ver__faixa,
+.cl-ver--ac .cl-ver__faixa:hover,
+.cl-ver--ac .cl-ver__faixa:focus-visible,
+.cl-ver--ac .cl-ver__faixa[aria-expanded="true"]{ background:var(--gv-cor); color:#FCFCFC; }
+.cl-ver--ac .cl-ver__faixa .cl-gav__seta{ transition:background-color .3s cubic-bezier(.32,.72,0,1), color .3s cubic-bezier(.32,.72,0,1), border-color .3s cubic-bezier(.32,.72,0,1); }
+.cl-ver--ac .cl-ver__faixa:hover .cl-gav__seta,
+.cl-ver--ac .cl-ver__faixa:focus-visible .cl-gav__seta{ background:#FCFCFC; border-color:#FCFCFC; color:var(--gv-cor); }
 .cl-ver__corpo{ padding:calc(var(--u, 8px) * 6) 0 calc(var(--u, 8px) * 3); background:rgba(252,252,252,.6); }
 
 .cl-mf{
