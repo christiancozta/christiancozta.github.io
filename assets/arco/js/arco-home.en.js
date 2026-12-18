@@ -840,6 +840,20 @@
     }
   }
 
+  /* CERNE 6: os estratos sob o foróptero entram como os interlúdios do
+     Narro, uma vez: o fio corre da borda e cada número aparece quando o fio
+     chega (tempos em arco-home.css). */
+  const estratos = home.querySelector("[data-cl-tx]");
+  if (estratos && !reduce && "IntersectionObserver" in window){
+    estratos.classList.add("is-armed");
+    const txIo = new IntersectionObserver((entries, obs) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      obs.disconnect();
+      requestAnimationFrame(() => requestAnimationFrame(() => estratos.classList.add("is-in")));
+    }, {threshold:0, rootMargin:"0px 0px -14% 0px"});
+    txIo.observe(estratos);
+  }
+
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => layout()); };
   addEventListener("resize", schedule, {passive:true});
   if ("ResizeObserver" in window && heroRoot) new ResizeObserver(schedule).observe(heroRoot);
