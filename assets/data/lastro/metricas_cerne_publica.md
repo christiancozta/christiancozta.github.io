@@ -118,3 +118,40 @@ Ficam fora dos artefatos públicos o banco de rodadas, os prompts, a composiçã
 3. Crivo por dúvida: média de `crivo_medio_s` ponderada por `duvidas_formadas`.
 4. Linha de base: soma de `cobertura` nas linhas cuja `classificacao_regua` não começa por "Fora".
 5. Cada ato aponta para a página da demonstração, onde a rodada pode ser reproduzida passo a passo, com hash do texto examinado.
+
+## 7. Mesmo resultado em três versões (11 de 12)
+
+O ARCO publica, sob o demonstrativo do CERNE, o número **11 de 12**: atos reais com o mesmo resultado nas versões 5.0, 5.1 e 6.0. Esta seção dá o cálculo.
+
+**Recorte.** Os 12 pares de embargos de declaração acolhidos que entraram no teste da seção 3, do TJPR e do STJ, lidos pela mesma régua desde 19/10/2026. A régua classifica cada rodada em Correspondência, Achado corroborado ou Não alcançado. Na tabela "Por ato", "Não alcançado, com achado corroborado" corresponde a Achado corroborado.
+
+**Versões.** As onze lentes são as mesmas nas três. Muda a etapa seguinte:
+
+- 5.0: tribunal. Resultados da tabela "Por ato" desta página.
+- 5.1: tribunal multimodelo, com o cânone das lentes congelado em 27/10/2026.
+- 6.0: matriz de confrontos, com o mesmo cânone. A matriz operou sobre as dúvidas formadas na 5.1. Resultados publicados no demonstrativo do ARCO.
+
+**Cálculo.** Um ato conta quando a classificação é a mesma nas três versões.
+
+| Ato | Tribunal | 5.0 | 5.1 | 6.0 | Mesmo resultado |
+|---|---|---|---|---|---|
+| P01 | TJPR | Correspondência | Correspondência | Correspondência | sim |
+| P02 | TJPR | Correspondência | Correspondência | Correspondência | sim |
+| P03 | TJPR | Correspondência | Correspondência | Correspondência | sim |
+| P07 | TJPR | Correspondência | Não alcançado | Não alcançado | não |
+| P08 | TJPR | Não alcançado | Não alcançado | Não alcançado | sim |
+| P11 | TJPR | Não alcançado | Não alcançado | Não alcançado | sim |
+| P12 | TJPR | Correspondência | Correspondência | Correspondência | sim |
+| S01 | STJ | Correspondência | Correspondência | Correspondência | sim |
+| S02 | STJ | Achado corroborado | Achado corroborado | Achado corroborado | sim |
+| S03 | STJ | Correspondência | Correspondência | Correspondência | sim |
+| S05 | STJ | Não alcançado | Não alcançado | Não alcançado | sim |
+| S06 | STJ | Achado corroborado | Achado corroborado | Achado corroborado | sim |
+
+Total: 11 de 12.
+
+**Limites.**
+
+- Leitura do autor, sem cegamento, como na seção 4.
+- O número descreve a repetição do resultado entre versões neste recorte. Não compara a qualidade das versões.
+- A estabilidade entre rodadas do mesmo ato, na mesma versão, não foi medida.

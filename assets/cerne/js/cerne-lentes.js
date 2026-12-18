@@ -114,6 +114,21 @@ const remede = () => gaveta?.dispatchEvent(new CustomEvent("arco:medida", { bubb
 const POR_PAGINA = 10;
 let linhaAberta = null;
 
+/* Gavetas de consulta sob a das rodadas (hoje, "Método firme"): faixa
+   contornada, um corpo por gaveta. Abrir uma fecha as outras e a das
+   rodadas, e vice-versa. Depois da primeira abertura, o quadro aparece
+   pronto ("ja" desliga o desenho). */
+const consultas = [...(fig?.querySelectorAll("[data-cl-ver]") || [])];
+function fechaConsulta(v) {
+  const corpo = v.querySelector(".cl-ver__corpo");
+  if (corpo.hidden) return false;
+  corpo.hidden = true;
+  v.querySelector(".cl-ver__faixa").setAttribute("aria-expanded", "false");
+  v.classList.add("ja");
+  return true;
+}
+const fechaConsultas = (exceto) => consultas.filter((v) => v !== exceto).map(fechaConsulta).some(Boolean);
+
 export function fechaGaveta() {
   const faixa = gaveta?.querySelector(".cl-gav__faixa");
   if (!faixa) return;
@@ -126,6 +141,7 @@ export function fechaGaveta() {
 export function abreGaveta() {
   const faixa = gaveta?.querySelector(".cl-gav__faixa");
   if (!faixa) return null;
+  fechaConsultas();
   gaveta.querySelector(".cl-gav__corpo").hidden = false;
   faixa.setAttribute("aria-expanded", "true");
   remede();
@@ -277,9 +293,28 @@ if (fig && originais.length) {
   gaveta.hidden = false;
   faixa.addEventListener("click", () => {
     const abre = corpo.hidden;
+    if (abre) fechaConsultas();
     corpo.hidden = !abre;
     faixa.setAttribute("aria-expanded", String(abre));
     remede();
+  });
+  consultas.forEach((v) => {
+    const vf = v.querySelector(".cl-ver__faixa");
+    const vc = v.querySelector(".cl-ver__corpo");
+    v.hidden = false;
+    vf.addEventListener("click", () => {
+      if (vc.hidden) {
+        fechaConsultas(v);
+        if (!corpo.hidden) fechaGaveta();
+        vc.hidden = false;
+        vf.setAttribute("aria-expanded", "true");
+      } else fechaConsulta(v);
+      remede();
+    });
+    v.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape" || vc.hidden) return;
+      fechaConsulta(v); remede(); vf.focus();
+    });
   });
   gaveta.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape" || corpo.hidden) return;

@@ -44,6 +44,7 @@ Reconstrói, a partir das rodadas oficiais do CERNE 6.0.0.dev1, os 51 registros 
 | ordem da gaveta, rótulos, filtros, tempo de reprodução | `montar_gaveta.py`, depois passo 3 |
 | nova rodada oficial de um caso | passo 1 a 4 |
 | motor da reprodução (linha do tempo, esteira) | `assets/cerne/js/cerne-historicos.js`; o tempo exibido na gaveta replica essa linha do tempo em `reproducao()` |
+| gaveta "Método firme" (as três últimas versões, 11 de 12) | à mão em `arco.html`, entre `<!-- cl-ver:inicio -->` e `<!-- cl-ver:fim -->`, fora do trecho que `montar_gaveta.py` reescreve; estilo e comportamento em `cerne-lentes.css` e `cerne-lentes.js` (`.cl-ver`, `.cl-mf`); o cálculo do número em `assets/data/lastro/metricas_cerne_publica.md`, seção 7; depois `node i18n/build.mjs` |
 
 ## Garantias
 
