@@ -1,4 +1,4 @@
-import { acceptHost } from "../../shared/js/demo-frame.js?v=20261217-gaveta";
+import { acceptHost } from "../../shared/js/demo-frame.js?v=20261217-seletor";
 import { PADRAO } from "./cerne-casos.js?v=20261217-linha6";
 
 const sup = document.querySelector(".ld-sup");
@@ -37,12 +37,18 @@ function fecha() {
 }
 
 async function prepara(id) {
-  const motor = await import("./cerne-historicos.js?v=20261217-linha6");
+  const motor = await import("./cerne-historicos.js?v=20261217-seletor");
   return { motor, dados: await motor.carrega(id) };
 }
 
+/* na esteira do ARCO, volta ao seletor de rodadas no estado em que ficou */
+function volta() {
+  para();
+  host.send("back");
+}
+
 function executa(id, { motor, dados }) {
-  controle = motor.cria({ raiz: sup, sup, en, inicio: 0, dados, fecha });
+  controle = motor.cria({ raiz: sup, sup, en, inicio: 0, dados, fecha, volta: host ? volta : null });
 }
 
 function falha() {

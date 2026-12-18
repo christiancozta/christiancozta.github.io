@@ -1,4 +1,4 @@
-import { acceptHost } from "../../shared/js/demo-frame.js?v=20261217-gaveta";
+import { acceptHost } from "../../shared/js/demo-frame.js?v=20261217-seletor";
 import { cria } from "./demonstracao.js?v=20261213-pausa-cursor";
 
 const sup = document.querySelector(".ld-sup");

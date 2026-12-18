@@ -48,7 +48,7 @@ async function busca(path) {
 let moldes;
 export async function carrega(id) {
   if (!moldes) {
-    moldes = busca("../reproducao.html?v=20261217-linha6").then((r) => r.text()).then((html) =>
+    moldes = busca("../reproducao.html?v=20261217-seletor").then((r) => r.text()).then((html) =>
       new DOMParser().parseFromString(html, "text/html"));
     moldes.catch(() => { moldes = null; });
   }
@@ -58,7 +58,7 @@ export async function carrega(id) {
   return { ...dados, modelo };
 }
 
-function monta(doc, d, en, fecha) {
+function monta(doc, d, en, fecha, volta) {
   const win = doc.defaultView;
   const reduz = win.matchMedia("(prefers-reduced-motion: reduce)");
   const L = textos[en ? "en" : "pt"];
@@ -369,16 +369,27 @@ function monta(doc, d, en, fecha) {
   $("#btnSkip").addEventListener("click", () => { conclui("skip"); $("#btnPlay").focus(); });
   $("#btnPlay").addEventListener("click", () => { telemetry("restart","restart","manual"); inicia(); (reduz.matches ? $("#btnPlay") : $("#btnPause")).focus(); });
   $("#btnFechar").addEventListener("click", () => fecha());
+  if (volta) {
+    $("#btnVolta").hidden = false;
+    $("#btnVolta").addEventListener("click", () => volta());
+  }
+  /* o painel lateral acompanha a folha; se for mais alto que a janela, desce
+     com ela até mostrar o fim (controles) e então fica preso pelo pé */
+  const lado = $(".op-lado");
+  const prende = () => { lado.style.top = Math.min(0, win.innerHeight - lado.offsetHeight) + "px"; };
+  if ("ResizeObserver" in win) new win.ResizeObserver(prende).observe(lado);
+  win.addEventListener("resize", prende);
+  prende();
   op.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dlg.open) fecha(); });
   inicia();
   painel.focus({ preventScroll: true });
   return () => win.cancelAnimationFrame(raf);
 }
 
-export function cria({ sup, en, fecha, dados }) {
+export function cria({ sup, en, fecha, volta = null, dados }) {
   const lang = en ? "en" : "pt-BR";
   const template = dados.modelo.querySelector('template[data-lang="' + lang + '"]');
-  const css = url("../css/cerne-historico.css?v=20261217-linha6").href;
+  const css = url("../css/cerne-historico.css?v=20261217-seletor").href;
   const frame = document.createElement("iframe");
   frame.className = "cerne-reproducao";
   const locale = en ? "en" : "pt";
@@ -386,7 +397,7 @@ export function cria({ sup, en, fecha, dados }) {
   frame.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
   frame.srcdoc = '<!doctype html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="' + css + '"></head><body>' + template.innerHTML + "</body></html>";
   let destroi = null;
-  frame.addEventListener("load", () => { destroi = monta(frame.contentDocument, dados, en, fecha); }, { once: true });
+  frame.addEventListener("load", () => { destroi = monta(frame.contentDocument, dados, en, fecha, volta); }, { once: true });
   sup.replaceChildren(frame);
   return {
     foca() { frame.focus(); },

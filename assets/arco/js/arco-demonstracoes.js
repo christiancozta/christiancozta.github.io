@@ -1,7 +1,7 @@
 /* Apresentação das superfícies entre os painéis e na retícula do ARCO. */
-import { embed } from "../../shared/js/demo-frame.js?v=20261217-gaveta";
+import { embed } from "../../shared/js/demo-frame.js?v=20261217-seletor";
 import { PADRAO, previaLentes } from "../../cerne/js/cerne-casos.js?v=20261217-linha6";
-import { preparaLentes, fechaGaveta } from "../../cerne/js/cerne-lentes.js?v=20261217-gaveta";
+import { preparaLentes, fechaGaveta, abreGaveta } from "../../cerne/js/cerne-lentes.js?v=20261217-seletor";
 
 const SUP = {
   jornada: { raiz: document.querySelector("[data-ld]"), gatilho: document.querySelector("[data-ld-gatilho]") },
@@ -128,6 +128,7 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
       }
       if (mensagem === "error") falha(sessao);
       if (mensagem === "close") fecha(sessao);
+      if (mensagem === "back" && tipo === "cerne") volta(sessao);
       if (mensagem === "face" && tipo === "jornada") relogio.dataset.vez = valor;
     });
     /* Aos 15 s sem resposta, o aviso oferece a saída. Falha é o documento
@@ -155,6 +156,18 @@ if (SUP.jornada.raiz && SUP.jornada.gatilho) {
     desce.cancel();
     if (!sessao.pronta && !sessao.falhou) sessao.lento = setTimeout(() => { aviso.hidden = false; }, 120);
     inicia(sessao);
+  }
+
+  /* "Voltar ao seletor", na esteira: fecha a rodada e reabre a gaveta das
+     rodadas como estava (aba, página e caso aberto) */
+  async function volta(sessao) {
+    await fecha(sessao, true);
+    const alvo = abreGaveta();
+    const faixa = SUP.cerne.gatilho;
+    requestAnimationFrame(() => {
+      rola(faixa.getBoundingClientRect().top + scrollY - railH() - 16);
+      (alvo || faixa).focus({ preventScroll: true });
+    });
   }
 
   async function fecha(sessao, troca = false) {

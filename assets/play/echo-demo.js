@@ -1,4 +1,4 @@
-import { acceptHost } from "../shared/js/demo-frame.js?v=20261217-gaveta";
+import { acceptHost } from "../shared/js/demo-frame.js?v=20261217-seletor";
 
 const root = document.documentElement;
 function view() {

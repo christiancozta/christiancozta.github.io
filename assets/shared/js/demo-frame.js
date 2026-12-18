@@ -16,7 +16,7 @@ const analytics = value => value && typeof value === "object" && Object.keys(val
   ["manual","automatic","skip"].includes(value.mode) && ["echo","atrio","ratio","troia","cerne"].includes(value.module);
 const toHost = {
   analytics,
-  ready: empty, close: empty, error: empty,
+  ready: empty, close: empty, error: empty, back: empty,
   face: oneOf("humano", "ia"),
   view: toDemo.view
 };
