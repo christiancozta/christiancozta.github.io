@@ -935,7 +935,8 @@
      mais de uma competência marca todas. O accent da segunda coluna (data-p
      no botão do termo): CERNE, se estiver na evidência do termo; senão, o
      projeto da competência pela qual se chegou, se estiver na evidência;
-     senão, o primeiro projeto da evidência. O ECHO cobre mais competências e
+     senão, o primeiro projeto da evidência (o 1º grau, fora dos sistemas,
+     entra como "grau", em tinta). O ECHO cobre mais competências e
      o CERNE, menos: assim a cor se distribui com paridade, sem prender o
      termo à competência. No celular, a lista
      desce sob a competência e a evidência sob o termo. */

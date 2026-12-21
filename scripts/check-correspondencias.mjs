@@ -1,16 +1,16 @@
 // Integridade do Lastro (arco.html e en/arco.html): índice relacional
 // competência → termo de mercado → projeto e evidência.
-// - dez competências, cada uma com projeto (data-p) e lista própria de termos;
+// - onze competências, cada uma com projeto (data-p) e lista própria de termos;
 // - todo termo citado tem um bloco de evidência, e todo bloco é alcançável;
-// - cada evidência traz uma tag de projeto e um texto;
+// - cada evidência traz uma tag (projeto ou 1º grau) e um texto;
 // - a versão EN tem a mesma estrutura, na mesma ordem, com as mesmas tags.
 // Rodar: node scripts/check-correspondencias.mjs
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const COMPETENCIAS = 10;
+const COMPETENCIAS = 11;
 const PROJETOS = new Set(["data", "echo", "atrio", "cerne"]);
-const TAGS = new Set(["echo", "atrio", "ratio", "troia", "cerne"]);
+const TAGS = new Set(["echo", "atrio", "ratio", "troia", "cerne", "grau"]);
 
 function check(file) {
   const html = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");

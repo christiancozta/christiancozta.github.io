@@ -632,10 +632,13 @@
 /* o termo toma o accent pela sua evidência: CERNE, se estiver nela; senão,
    o projeto da competência de chegada, se estiver nela; senão, o primeiro
    da evidência (data-p no botão; regra em arco-home.js). A cor se distribui
-   com paridade entre os projetos, sem prender o termo à competência */
+   com paridade entre os projetos, sem prender o termo à competência. O termo
+   provado só no 1º grau, fora dos sistemas, fica em tinta (grau) */
 .lx__i[data-p="echo"],  .lx__l .lx__i[data-p="echo"]  { --lx-bg:#FFB627; --lx-fg:#2C2C2C; }
 .lx__i[data-p="atrio"], .lx__l .lx__i[data-p="atrio"] { --lx-bg:var(--atrio); --lx-fg:#FCFCFC; }
 .lx__i[data-p="cerne"], .lx__l .lx__i[data-p="cerne"] { --lx-bg:#4F6BFF; --lx-fg:#FCFCFC; }
+/* 1º grau: realização fora dos sistemas, na operação judicial; em tinta */
+.lx__i[data-p="grau"],  .lx__l .lx__i[data-p="grau"]  { --lx-bg:#2C2C2C; --lx-fg:#FCFCFC; }
 .lx__c--1 .lx__i{ --lx-bg:#2C2C2C; --lx-fg:#FCFCFC; }
 /* busca: o que não corresponde recua, sem sair do lugar */
 .lx__i.is-fora{ color:rgba(44,44,44,.3); }
@@ -663,6 +666,7 @@
 .lx__tag--ratio,
 .lx__tag--troia{ background:var(--atrio); color:#FCFCFC; }
 .lx__tag--cerne{ background:#4F6BFF; color:#FCFCFC; }
+.lx__tag--grau{ background:#2C2C2C; color:#FCFCFC; }
 
 .hm-tag{
   display:inline-block; padding:.18em .5em .14em;
@@ -1348,7 +1352,7 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
   font-size:.6875rem; /* raiz a 100%: .6875rem = 11px */
 }
 @media (min-width:901px){
-  /* com o corpo ajustado a "AI Governance & Evaluation", o título das frentes
+  /* com o corpo ajustado a "AI Evaluation & Governance", o título das frentes
      pousa sobre a lista: um respiro de meio quadrado entre os dois */
   .hm--dossie .hm-fr{ padding-top:calc(var(--cell) * .45); }
   /* o mesmo respiro entre o título do lastro e o índice */
