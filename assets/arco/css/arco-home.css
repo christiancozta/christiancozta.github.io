@@ -739,8 +739,8 @@
   .hm-title{ font-size:11vw; padding-top:var(--g); }
   .hm-marca{ margin-bottom:calc(.22em + 16px); }
   .hm-marca::before{ margin-right:20px; }
-  .hm-marca img{ width:18px; height:18px; }
-  .hm-marca__wm{ margin-left:10px; }
+  .hm-marca img{ width:20.7px; height:20.7px; }
+  .hm .hm-marca__wm{ margin-left:11.5px; }
   .hm-lede{ padding-top:var(--u); }
   /* o hero em coluna simples: assinatura, a distinção, as obras e os
      contatos; o painel inteiro se arredonda em quadrados (arco-home.js) */
@@ -1302,14 +1302,14 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
   content:""; flex:none; align-self:stretch; width:.9em; margin-right:32px;
   background:var(--proj, var(--ink));
 }
-.hm-marca img{ display:block; flex:none; width:20px; height:20px; }
+.hm-marca img{ display:block; flex:none; width:23px; height:23px; }
 .hm .hm-marca__wm{
-  margin-left:12px; white-space:nowrap; color:var(--ink);
-  font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:.95rem;
+  margin-left:14px; white-space:nowrap; color:var(--ink);
+  font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:1.0925rem;
   line-height:1; letter-spacing:.04em; text-transform:none;
 }
-.hm .hm-marca__wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:.84rem; letter-spacing:.03em; }
-.hm .hm-marca__wm--echo{ font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight:800; font-size:1.02rem; letter-spacing:.02em; }
+.hm .hm-marca__wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:.966rem; letter-spacing:.03em; }
+.hm .hm-marca__wm--echo{ font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight:800; font-size:1.173rem; letter-spacing:.02em; }
 .hm .hm-ficha__b .hm-tese{
   margin:0 0 .495rem;
   font-family:var(--f-display); font-weight:700; font-stretch:100%;
@@ -2789,6 +2789,7 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
   .hm-es__st, .hm-es__in{ display:block; }
   /* como as inequações do Rastro, as inscrições não vão ao celular */
   .hm-ins{ display:none; }
+  .cl-tx__x{ display:none; }
   .hm-es__sp{ position:static; padding:18px var(--g) 8px calc(var(--g) + 26px); }
   .hm-es__bl{ margin:0; }
   .hm-es__cor{ height:40px; }
@@ -2867,6 +2868,23 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 .cl-tx__fio{ display:block; height:1.5px; background:var(--ink); transform-origin:left center; }
 .cl-tx__fio--borda{ grid-column:1 / 4; margin-left:calc(-1 * var(--cell)); }
 .cl-tx__n{ min-width:0; }
+/* x̄ (21/12/2026): a média das 50 provas das três métricas (42 ÷ 50), a mesma
+   taxa de êxito do Rastro. Inscrição, como as distinções, em corpo maior:
+   pousa na linha de base dos números (0,89 do corpo deles) e ocupa a margem
+   direita até a borda da página, no corpo que cabe entre o 100% e a borda
+   (até 1,8 vez o das distinções). O traço do x̄ é desenhado (a fonte não
+   posiciona o mácron combinante). Não se move e não vai ao celular */
+.cl-tx{ position:relative; z-index:0; }
+.cl-tx__x{
+  position:absolute; z-index:-1; right:calc(-1 * var(--cell)); top:calc(clamp(2.2rem, 3.1vw, 2.9rem) * .89);
+  transform:translateY(-100%); margin:0; pointer-events:none; white-space:nowrap;
+  font-family:"Schibsted Grotesk", var(--f-body); font-weight:700; text-transform:none;
+  font-size:min(calc(var(--ins-fs, calc(var(--cell) * .27)) * 1.8), calc(var(--cell) * .36)); line-height:1; letter-spacing:-.01em;
+  color:rgba(44,44,44,.07); text-box:trim-both cap alphabetic;
+}
+@media (max-width:1100px){ .cl-tx__x{ font-size:min(calc(var(--ins-fs, calc(var(--cell) * .27)) * 1.8), calc(var(--cell) * .31)); } }
+.cl-tx__xb{ position:relative; display:inline-block; margin-right:.22em; }
+.cl-tx__xb::before{ content:""; position:absolute; left:.04em; right:.04em; top:.12em; height:.085em; background:currentColor; }
 .cl-tx__lin{ display:flex; align-items:baseline; margin:0; padding-left:var(--tx-g); }
 .cl-tx__lin .cl-tx__fio{ flex:1 1 auto; min-width:0; margin-left:var(--tx-g); }
 .cl-tx__lg{
