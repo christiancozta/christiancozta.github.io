@@ -737,10 +737,6 @@
   .hm-panel > .hm-kick{ grid-column:1 / -1!important; grid-row:1!important; }
 
   .hm-title{ font-size:11vw; padding-top:var(--g); }
-  .hm-marca{ margin-bottom:calc(.22em + 16px); }
-  .hm-marca::before{ margin-right:20px; }
-  .hm-marca img{ width:20.7px; height:20.7px; }
-  .hm .hm-marca__wm{ margin-left:11.5px; }
   .hm-lede{ padding-top:var(--u); }
   /* o hero em coluna simples: assinatura, a distinção, as obras e os
      contatos; o painel inteiro se arredonda em quadrados (arco-home.js) */
@@ -1296,20 +1292,30 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
    que segue ancorado na retícula pela linha de base */
 .hm-marca{
   display:flex; align-items:center; height:max(3px, .055em);
-  margin:0 0 calc(.22em + 18px); overflow:visible; pointer-events:none;
+  margin:0 0 calc(.22em + max(22px, .22em)); overflow:visible; pointer-events:none;
 }
 .hm-marca::before{
-  content:""; flex:none; align-self:stretch; width:.9em; margin-right:32px;
+  content:""; flex:none; align-self:stretch; width:.9em; margin-right:max(32px, .3em);
   background:var(--proj, var(--ink));
 }
-.hm-marca img{ display:block; flex:none; width:23px; height:23px; }
+/* símbolo e nome crescem com o título (em do título), com piso no tamanho anterior */
+.hm-marca img{ display:block; flex:none; width:max(30px, .32em); height:max(30px, .32em); }
 .hm .hm-marca__wm{
-  margin-left:14px; white-space:nowrap; color:var(--ink);
-  font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:1.0925rem;
+  margin-left:max(16px, .12em); white-space:nowrap; color:var(--ink);
+  font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:max(1.4rem, .245em);
   line-height:1; letter-spacing:.04em; text-transform:none;
 }
-.hm .hm-marca__wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:.966rem; letter-spacing:.03em; }
-.hm .hm-marca__wm--echo{ font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight:800; font-size:1.173rem; letter-spacing:.02em; }
+.hm .hm-marca__wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:max(1.24rem, .216em); letter-spacing:.03em; }
+.hm .hm-marca__wm--echo{ font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight:800; font-size:max(1.5rem, .263em); letter-spacing:.02em; }
+/* no celular, depois das regras acima (antes ficavam num bloco anterior e perdiam para elas) */
+@media (max-width:900px){
+  .hm-marca::before{ margin-right:20px; }
+  .hm-marca{ margin-bottom:calc(.22em + 18px); }
+  .hm-marca img{ width:26px; height:26px; }
+  .hm .hm-marca__wm{ margin-left:12px; font-size:1.2rem; }
+  .hm .hm-marca__wm--cerne{ font-size:1.06rem; }
+  .hm .hm-marca__wm--echo{ font-size:1.29rem; }
+}
 .hm .hm-ficha__b .hm-tese{
   margin:0 0 .495rem;
   font-family:var(--f-display); font-weight:700; font-stretch:100%;
@@ -2550,6 +2556,10 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* fechamentos das seções sem número: a citação ocupa a linha, na largura
    que tinha ao lado do número */
 .hm-res > .hm-res__c:first-child{ grid-column:1 / -1; max-width:44rem; }
+/* citação em uma frase por linha (21/12/2026): sem o limite de largura, cada
+   frase cabe na sua linha; no celular, a linha longa ainda pode quebrar */
+.hm-res > .hm-res__c:first-child:has(.hm-res__q--linhas){ max-width:none; }
+.hm .hm-res__q--linhas p{ text-wrap:pretty; }
 
 /* ==========================================================================
    NARRO: a esteira do gabinete (09/12/2026)
@@ -2625,8 +2635,12 @@ html.hm-veu-on.hm-veu:has(.view[data-view="home"][data-active="true"]) .rail:not
 /* GABINETE pousa logo acima da primeira linha (o texto começa 20px abaixo
    do topo do bloco, no padding de .hm-es__tx) */
 .hm-ins--cab{ top:20px; right:calc(var(--cell) * -.55); transform:translateY(calc(-100% - var(--cell) * .06)); }
-.hm-ins--ini, .hm-ins--atrio{ top:50%; transform:translateY(-50%); }
-.hm-ins--ini{ right:calc(var(--cell) * -.17); }
+.hm-ins--atrio{ top:50%; transform:translateY(-50%); }
+/* ACERVO = ESTOQUE: entre o primeiro texto e o bloco do ECHO (21/12/2026),
+   no vão aberto para ela embaixo do texto (a altura das maiúsculas e 20px
+   de cada lado); sai da direita, vazando a margem */
+.hm-ins--ini{ top:auto; bottom:2px; right:calc(var(--cell) * -.17); }
+@media (min-width:901px){ .hm-es__st--ini .hm-es__tx{ padding-bottom:calc(var(--ins-fs, calc(var(--cell) * .27)) * .72 + 22px); } }
 .hm-ins--atrio{ right:calc(var(--cell) * -.3); }
 .hm-ins--gov{ grid-column:1 / 6; grid-row:3; position:relative; align-self:stretch; }
 .hm-es .hm-ins--gov .hm-ins__l{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); }
