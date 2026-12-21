@@ -381,10 +381,10 @@ document.querySelectorAll("[data-gv]").forEach((v) => {
   const vc = v.querySelector(".cl-ver__corpo");
   if (!vf || !vc) return;
   const mede = () => v.dispatchEvent(new CustomEvent("arco:medida", { bubbles: true }));
-  /* descrições por sistema: uma coluna aberta por vez; fechar a gaveta
+  /* "Ver mais" por sistema: uma coluna aberta por vez; fechar a gaveta
      devolve as três colunas à cronologia (21/12/2026) */
   const ds = [...v.querySelectorAll("[data-at-ds]")];
-  const poeDs = (bt, abre) => { bt.setAttribute("aria-expanded", String(abre)); bt.closest(".at-v__col")?.classList.toggle("is-desc", abre); };
+  const poeDs = (bt, abre) => { bt.setAttribute("aria-expanded", String(abre)); bt.closest(".at-v__col")?.classList.toggle("is-mais", abre); };
   ds.forEach((bt) => bt.addEventListener("click", () => {
     const abre = bt.getAttribute("aria-expanded") !== "true";
     ds.forEach((o) => poeDs(o, o === bt && abre));
