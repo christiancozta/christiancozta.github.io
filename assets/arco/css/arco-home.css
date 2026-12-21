@@ -737,6 +737,10 @@
   .hm-panel > .hm-kick{ grid-column:1 / -1!important; grid-row:1!important; }
 
   .hm-title{ font-size:11vw; padding-top:var(--g); }
+  .hm-marca{ margin-bottom:calc(.22em + 16px); }
+  .hm-marca::before{ margin-right:20px; }
+  .hm-marca img{ width:18px; height:18px; }
+  .hm-marca__wm{ margin-left:10px; }
   .hm-lede{ padding-top:var(--u); }
   /* o hero em coluna simples: assinatura, a distinção, as obras e os
      contatos; o painel inteiro se arredonda em quadrados (arco-home.js) */
@@ -1286,10 +1290,26 @@ a.hm-cta--linha:hover{ background:var(--ink); color:var(--paper); }
 .hm-proj--atrio{ --proj:var(--atrio); }
 .hm-proj--cerne{ --proj:var(--cerne); }
 .hm-title--area{ text-transform:none; }
-.hm-title--area::before{
-  content:""; display:block; width:.9em; height:max(3px, .055em);
-  margin:0 0 .22em; background:var(--proj, var(--ink));
+/* o filete na cor do projeto e, ao lado dele, a marca do sistema (símbolo e
+   nome) como etiqueta (21/12/2026). A linha tem a altura do filete: a marca
+   vaza por cima e por baixo, centrada nele, sem alterar a altura do título,
+   que segue ancorado na retícula pela linha de base */
+.hm-marca{
+  display:flex; align-items:center; height:max(3px, .055em);
+  margin:0 0 calc(.22em + 18px); overflow:visible; pointer-events:none;
 }
+.hm-marca::before{
+  content:""; flex:none; align-self:stretch; width:.9em; margin-right:32px;
+  background:var(--proj, var(--ink));
+}
+.hm-marca img{ display:block; flex:none; width:20px; height:20px; }
+.hm .hm-marca__wm{
+  margin-left:12px; white-space:nowrap; color:var(--ink);
+  font-family:"Science Gothic", var(--f-display); font-weight:600; font-size:.95rem;
+  line-height:1; letter-spacing:.04em; text-transform:none;
+}
+.hm .hm-marca__wm--cerne{ font-family:"Unbounded", var(--f-display); font-weight:500; font-size:.84rem; letter-spacing:.03em; }
+.hm .hm-marca__wm--echo{ font-family:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; font-weight:800; font-size:1.02rem; letter-spacing:.02em; }
 .hm .hm-ficha__b .hm-tese{
   margin:0 0 .495rem;
   font-family:var(--f-display); font-weight:700; font-stretch:100%;
